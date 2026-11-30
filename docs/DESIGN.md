@@ -67,7 +67,9 @@ next data release:
   type their driver labels, the sample is *composed primarily of* (RO:0002473) it, as a
   Cluster is in vfb-scRNAseq (`cell_types.tsv`: author type -> FBbt).
 - **Expression:** `expresses` (RO:0002292) a gene, annotated with `expression_level`
-  (the authors' TPM) and `hide_in_terminfo` true. No extent (bulk RNA-seq).
+  (the authors' TPM, or CPM where the authors give counts) and `hide_in_terminfo` true.
+  No extent (bulk RNA-seq). The Dataset records the unit (`expression_unit`: `TPM` or
+  `CPM`, a node property in VFB), since levels compare only within a Dataset.
 
 Not yet modelled (todo): Assays (the SRA runs), `genotype_includes` (the FBco / FBtp
 of each driver and the UAS reporter), an assay type for TAPIN-seq / INTACT, and the 8

@@ -83,6 +83,12 @@ class IdLookup:
 # FBbt types get hasBulkRNAseq at release polishing, from the loaded Samples.
 DATASET_NEO_LABELS = ["DataSet", "BulkRNAseq_DataSet", "hasBulkRNAseq"]
 
+def expression_unit(cfg: dict) -> str:
+    """Unit of the expression levels: CPM where the table's counts are normalised, else
+    the authors' TPM."""
+    return "CPM" if cfg["expression"].get("normalise") == "cpm" else "TPM"
+
+
 # Sex as the FBbt organism a Sample is part of (vfb-scRNAseq schema `sex`, sex_options).
 SEX_ORGANISM = {"female": "FBbt:00007011", "male": "FBbt:00007004"}
 
@@ -93,7 +99,7 @@ def entities(cfg: dict, samples: list[Sample], ids: IdLookup) -> list[dict]:
     out = [{
         "type": "EPseqDataset", "id": ds_iri, "name": dataset_label(cfg), "title": ds["title"],
         "neo_label": DATASET_NEO_LABELS, "site": "vfb:GEO", "accession": src["geo_series"],
-        "publication": src["publication"],
+        "publication": src["publication"], "expression_unit": expression_unit(cfg),
         **({"licence": LICENCES[ds["licence"]]} if ds.get("licence") else {}),   # none where the paper states none
         **({"assay_type": ds["assay_type"]} if ds.get("assay_type") else {}),
         **({"expression_atlas_xref": src["expression_atlas"]} if src.get("expression_atlas") else {}),
