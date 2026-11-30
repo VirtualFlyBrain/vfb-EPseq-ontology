@@ -52,7 +52,11 @@ next data release:
   from Aso 2019 on; the isolation method goes in the description), optional assay type
   (`dataset.assay_type`, e.g. FBcv:0009018 *cell type-specific RNA-sequencing analysis*), description,
   publication, licence (where the paper states one), GEO and Expression Atlas xrefs. Node
-  label `DataSet`.
+  labels `DataSet`, `BulkRNAseq_DataSet` and `hasBulkRNAseq` (as vfb-scRNAseq's
+  `scRNAseq_DataSet` / `hasScRNAseq`), which VFBquery's bulk RNA-seq queries are offered on.
+  The genes the Samples express, their driver classes and their FBbt types (with parent
+  cell classes) get `hasBulkRNAseq` at release polishing (vfb-pipeline-polishing
+  `finalStep.py`), from the loaded Samples, as `hasScRNAseq` does for Clusters.
 - **Sample** (FBcv:0003024): one per driver-sorted GEO sample, label `<sample title>
   (<Author> <year>)`. Instance of the driver's `VFBexp_` expression pattern class (VFB
   links the sample to the driver through it); overlaps the dissected tissue; stage; the

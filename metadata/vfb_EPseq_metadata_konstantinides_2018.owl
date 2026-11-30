@@ -390,7 +390,9 @@
                 <someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/FBcv_0009018"/>
             </Restriction>
         </rdf:type>
+        <neo_property:nodeLabel>BulkRNAseq_DataSet</neo_property:nodeLabel>
         <neo_property:nodeLabel>DataSet</neo_property:nodeLabel>
+        <neo_property:nodeLabel>hasBulkRNAseq</neo_property:nodeLabel>
         <obo:IAO_0000115>Phenotypic Convergence: Distinct Transcription Factors Regulate Common Terminal Features</obo:IAO_0000115>
         <dc:references rdf:resource="http://flybase.org/reports/FBrf0239558"/>
         <oboInOwl:hasDbXref rdf:resource="http://virtualflybrain.org/reports/GEO"/>
