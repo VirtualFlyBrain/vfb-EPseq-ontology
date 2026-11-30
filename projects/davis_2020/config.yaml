@@ -22,6 +22,10 @@ samples:
   tissue_by_cell_type:
     Muscles_App: [FBbt:00007000]
   stage: FBdv:00005369
+  # "We did not sort the sex of flies when preparing TAPIN-seq libraries" (methods), except
+  # the T4/T5 female-vs-male comparison (T4.T5_d1_female_rep1 ...)
+  sex: mixed
+  sex_pattern: '_d1_(?P<sex>female|male)_rep'
   drivers: drivers.tsv
   driver_field: external driver id     # GEO characteristic naming the driver (drivers.tsv)
   driver_type_field: driver type

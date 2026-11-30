@@ -16,6 +16,7 @@ samples:
   # dissected adult brains (60-100 per sample; GEO extract protocol), adult females (GEO Sex: Female)
   tissue: FBbt:00003624
   stage: FBdv:00005369
+  # sex: GEO characteristic (Sex: Female)
   drivers: drivers.tsv
   driver_field: genetic driver
   cell_types: cell_types.tsv

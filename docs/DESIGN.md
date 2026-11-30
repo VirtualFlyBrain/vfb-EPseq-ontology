@@ -59,7 +59,10 @@ next data release:
   `finalStep.py`), from the loaded Samples, as `hasScRNAseq` does for Clusters.
 - **Sample** (FBcv:0003024): one per driver-sorted GEO sample, label `<sample title>
   (<Author> <year>)`. Instance of the driver's `VFBexp_` expression pattern class (VFB
-  links the sample to the driver through it); overlaps the dissected tissue; stage; the
+  links the sample to the driver through it); overlaps the dissected tissue; stage; sex
+  (*part of* the FBbt female / male organism, as in vfb-scRNAseq: from GEO's sex
+  characteristic, else the title via `samples.sex_pattern`, else `samples.sex`, confirmed
+  from the paper; `mixed` leaves it unset, and a sample with none fails the build); the
   dataset (`dc:source`); GEO (GSM) and BioSample xrefs. Where the authors give the cell
   type their driver labels, the sample is *composed primarily of* (RO:0002473) it, as a
   Cluster is in vfb-scRNAseq (`cell_types.tsv`: author type -> FBbt).

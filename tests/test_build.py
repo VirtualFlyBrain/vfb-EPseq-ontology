@@ -7,7 +7,7 @@ import pytest
 from vfb_scrnaseq.ingest import GeoSample, GeoSeries
 
 from vfb_epseq import build
-from vfb_epseq.project import SCHEMA, Sample, select_samples
+from vfb_epseq.project import SCHEMA, Sample, sample_sex, select_samples
 
 
 def _gsm(acc, title, dtype, driver):
@@ -26,7 +26,7 @@ def cfg(tmp_path):
             "dataset": {"label_prefix": "TAPIN-seq data from", "title": "t", "licence": "CC-BY-4.0"},
             "samples": {"tissue": "FBbt:00000004", "stage": "FBdv:00005369", "drivers": "drivers.tsv",
                         "driver_field": "external driver id", "driver_type_field": "driver type",
-                        "exclude_driver_types": {"control": "controls"}},
+                        "exclude_driver_types": {"control": "controls"}, "sex": "mixed"},
             "expression": {"samples_per_file": 1}}
 
 
@@ -58,7 +58,25 @@ def test_select_samples_cell_types(cfg):
         select_samples(series, cfg)
 
 
-SAMPLES = [Sample("a_rep1", "GSM1", "SAMN1", "SS1", "VFBexp_FBtp1FBtp2", "PAM-g5", ("FBbt:00111015",)),
+def test_sample_sex():
+    """GEO's sex characteristic, else the title (sex_pattern), else samples.sex;
+    mixed -> ''; none -> an error."""
+    geo = GeoSample("GSM1", "x_d1_male_rep1", characteristics={"sex": "Female"})
+    plain = GeoSample("GSM2", "x_d1_male_rep1")
+    other = GeoSample("GSM3", "y_rep1")
+    sc = {"sex": "mixed", "sex_pattern": "_d1_(?P<sex>female|male)_rep"}
+    assert sample_sex(geo, sc) == "female"
+    assert sample_sex(plain, sc) == "male"
+    assert sample_sex(other, sc) == ""
+    assert sample_sex(other, {"sex": "female"}) == "female"
+    with pytest.raises(ValueError, match="samples.sex"):
+        sample_sex(other, {})
+    with pytest.raises(ValueError, match="not one of"):
+        sample_sex(other, {"sex": "unknown"})
+
+
+SAMPLES = [Sample("a_rep1", "GSM1", "SAMN1", "SS1", "VFBexp_FBtp1FBtp2", "PAM-g5", ("FBbt:00111015",),
+                  sex="female"),
            Sample("b_rep1", "GSM2", "SAMN2", "SS1", "VFBexp_FBtp1FBtp2")]
 IDS = {("Dataset", "GSE1"): "VFBseq_00000001", ("Sample", "GSE1:a_rep1"): "VFBseq_00000002",
        ("Sample", "GSE1:b_rep1"): "VFBseq_00000003"}
@@ -87,6 +105,7 @@ def test_entities_emit(cfg, tmp_path):
                f"ClassAssertion(ObjectSomeValuesFrom(RO:0002131 FBbt:00007000) {s})",          # override
                "ClassAssertion(ObjectSomeValuesFrom(RO:0002131 FBbt:00000004) VFBseq:00000003)",
                f"ClassAssertion(ObjectSomeValuesFrom(RO:0002473 FBbt:00111015) {s})",
+               f"ClassAssertion(ObjectSomeValuesFrom(BFO:0000050 FBbt:00007011) {s})",   # sex
                f"AnnotationAssertion(dc:source {s} VFBseq:00000001)",
                f'AnnotationAssertion(rdfs:label {s} "a_rep1 (Davis 2020)")',
                'neo_custom:accession "SAMN1"', 'neo_custom:accession "E-GEOD-1"',
@@ -94,6 +113,7 @@ def test_entities_emit(cfg, tmp_path):
                "ClassAssertion(ObjectSomeValuesFrom(OBI:0000312 FBcv:0009018) VFBseq:00000001)"):
         assert ax in text, ax
     assert text.count("RO:0002473") == 1                       # b_rep1 has no cell type
+    assert text.count("BFO:0000050 FBbt:0000701") == 1         # b_rep1: mixed sexes
     for label in ("DataSet", "BulkRNAseq_DataSet", "hasBulkRNAseq"):   # VFBquery gates on these
         assert f'AnnotationAssertion(neo_property:nodeLabel VFBseq:00000001 "{label}")' in text, label
 

@@ -16,6 +16,9 @@ samples:
   # INTACT: nuclei affinity-purified (UNC84-2xGFP) from ~300 homogenised heads of 2-3 day old adults (GEO protocols)
   tissue: FBbt:00000004
   stage: FBdv:00005369
+  # "About 300 adult fly heads (from a mix of males and females) were collected for each
+  # sample" (methods)
+  sex: mixed
   drivers: drivers.tsv
   driver_field: genotype
   cell_types: cell_types.tsv
