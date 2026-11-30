@@ -78,12 +78,18 @@ class IdLookup:
         return self._get("Sample", f"{self.gse}:{s.name}")
 
 
+# Node labels of an EPseq Dataset, as vfb-scRNAseq's DATASET_NEO_LABELS (scRNAseq_DataSet,
+# hasScRNAseq): VFBquery offers the bulk RNA-seq queries on them. Genes, driver classes and
+# FBbt types get hasBulkRNAseq at release polishing, from the loaded Samples.
+DATASET_NEO_LABELS = ["DataSet", "BulkRNAseq_DataSet", "hasBulkRNAseq"]
+
+
 def entities(cfg: dict, samples: list[Sample], ids: IdLookup) -> list[dict]:
     src, ds, sc = cfg["source"], cfg["dataset"], cfg["samples"]
     ds_iri = VFB + ids.dataset()
     out = [{
         "type": "EPseqDataset", "id": ds_iri, "name": dataset_label(cfg), "title": ds["title"],
-        "neo_label": ["DataSet"], "site": "vfb:GEO", "accession": src["geo_series"],
+        "neo_label": DATASET_NEO_LABELS, "site": "vfb:GEO", "accession": src["geo_series"],
         "publication": src["publication"],
         **({"licence": LICENCES[ds["licence"]]} if ds.get("licence") else {}),   # none where the paper states none
         **({"assay_type": ds["assay_type"]} if ds.get("assay_type") else {}),

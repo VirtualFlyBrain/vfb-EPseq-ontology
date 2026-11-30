@@ -94,6 +94,8 @@ def test_entities_emit(cfg, tmp_path):
                "ClassAssertion(ObjectSomeValuesFrom(OBI:0000312 FBcv:0009018) VFBseq:00000001)"):
         assert ax in text, ax
     assert text.count("RO:0002473") == 1                       # b_rep1 has no cell type
+    for label in ("DataSet", "BulkRNAseq_DataSet", "hasBulkRNAseq"):   # VFBquery gates on these
+        assert f'AnnotationAssertion(neo_property:nodeLabel VFBseq:00000001 "{label}")' in text, label
 
 
 def test_expression(cfg, tmp_path):
