@@ -18,6 +18,9 @@ samples:
   # Methods); GEO source "Optic lobe neurons" names the cells, not the dissection; 3-6 day adults
   tissue: FBbt:00003624
   stage: FBdv:00005369
+  # "Female flies aged between 3 and 5 days after eclosion were used for bulk RNA
+  # sequencing" (methods)
+  sex: female
   drivers: drivers.tsv
   driver_field: cell type
   cell_types: cell_types.tsv

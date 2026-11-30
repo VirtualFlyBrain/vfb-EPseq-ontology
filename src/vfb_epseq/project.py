@@ -100,6 +100,7 @@ class Sample:
     cell_types: tuple[str, ...] = ()   # FBbt ids the sample is composed primarily of
     library: str = ""     # one library / replicate column of a GEO sample (samples.libraries, replicate_columns)
     column: str = ""      # expression table column, where not derived from the title
+    sex: str = ""         # female / male; '' for mixed sexes (`sample_sex`)
 
     @property
     def name(self) -> str:
@@ -113,6 +114,27 @@ def _author_cell_type(sc: dict, title: str, driver: str) -> str | None:
     pattern = sc["cell_type_pattern"].replace("{driver}", re.escape(driver))
     m = re.search(pattern, title)
     return m.group("cell_type").strip() if m else None
+
+
+SEXES = ("female", "male", "mixed")
+
+
+def sample_sex(s, sc: dict) -> str:
+    """female / male, or '' for mixed sexes: GEO's sex characteristic, else the title
+    (samples.sex_pattern, a regex with a `sex` group), else samples.sex (female / male /
+    mixed, curator-confirmed from the paper). Raises where none gives it, so no dataset
+    is left sexless unchecked (as vfb-scRNAseq's `sample_build.sex`)."""
+    val = (s.sex_hint or "").strip().lower()
+    if not val and sc.get("sex_pattern"):
+        m = re.search(sc["sex_pattern"], s.title)
+        val = m.group("sex").lower() if m else ""
+    val = val or sc.get("sex", "")
+    if val not in SEXES:
+        raise ValueError(f"{s.accession} {s.title!r}: sex {val!r} not one of {SEXES}"
+                         if val else
+                         f"{s.accession}: no sex in GEO; set samples.sex (female / male / mixed, "
+                         f"from the paper) or samples.sex_pattern")
+    return "" if val == "mixed" else val
 
 
 def needs_table(cfg: dict) -> bool:
@@ -165,8 +187,9 @@ def select_samples(series: GeoSeries, cfg: dict, table=None) -> tuple[list[Sampl
     A GEO sample in samples.libraries pools several libraries, each with its own table
     column, driver and cell type (from the table's metadata rows; needs `table`): it gives
     one Sample per library. With samples.replicate_columns, a GEO sample whose biological
-    replicates are separate table columns gives one Sample per replicate. Raises on a driver missing from drivers.tsv or an author cell
-    type missing from cell_types.tsv (new ones need curating)."""
+    replicates are separate table columns gives one Sample per replicate. Each Sample's sex
+    is from `sample_sex`. Raises on a driver missing from drivers.tsv or an author cell
+    type missing from cell_types.tsv (new ones need curating), or a sample with no sex."""
     sc = cfg["samples"]
     columns = cfg.get("expression", {}).get("sample_columns", {})
     drivers = read_drivers(cfg["_dir"] / sc["drivers"])
@@ -184,6 +207,7 @@ def select_samples(series: GeoSeries, cfg: dict, table=None) -> tuple[list[Sampl
             parts = _replicate_samples(s, sc, table)
         else:
             parts = [("", columns.get(s.accession, ""), (s.characteristic(sc["driver_field"]) or "").strip(), None)]
+        sex = sample_sex(s, sc)
         for library, column, driver_id, author in parts:
             name = f"{s.title}:{library}" if library else s.title
             if driver_id not in drivers:
@@ -202,7 +226,7 @@ def select_samples(series: GeoSeries, cfg: dict, table=None) -> tuple[list[Sampl
                     continue
                 fbbt = cell_types[author]
             keep.append(Sample(s.title, s.accession, s.relations.get("BioSample", ""), driver_id, vfbexp,
-                               author or "", fbbt, library, column))
+                               author or "", fbbt, library, column, sex))
     if missing:
         raise ValueError(f"drivers not in {sc['drivers']} (curate them): {sorted(missing)}")
     if missing_types:

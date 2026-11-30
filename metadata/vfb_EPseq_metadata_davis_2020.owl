@@ -94,6 +94,12 @@
     
 
 
+    <!-- http://purl.obolibrary.org/obo/BFO_0000050 -->
+
+    <ObjectProperty rdf:about="http://purl.obolibrary.org/obo/BFO_0000050"/>
+    
+
+
     <!-- http://purl.obolibrary.org/obo/OBI_0000312 -->
 
     <ObjectProperty rdf:about="http://purl.obolibrary.org/obo/OBI_0000312"/>
@@ -360,6 +366,18 @@
     <!-- http://purl.obolibrary.org/obo/FBbt_00007000 -->
 
     <Class rdf:about="http://purl.obolibrary.org/obo/FBbt_00007000"/>
+    
+
+
+    <!-- http://purl.obolibrary.org/obo/FBbt_00007004 -->
+
+    <Class rdf:about="http://purl.obolibrary.org/obo/FBbt_00007004"/>
+    
+
+
+    <!-- http://purl.obolibrary.org/obo/FBbt_00007011 -->
+
+    <Class rdf:about="http://purl.obolibrary.org/obo/FBbt_00007011"/>
     
 
 
@@ -11046,6 +11064,12 @@
         <rdf:type rdf:resource="http://virtualflybrain.org/reports/VFBexp_FBtp0121740FBtp0118967"/>
         <rdf:type>
             <Restriction>
+                <onProperty rdf:resource="http://purl.obolibrary.org/obo/BFO_0000050"/>
+                <someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/FBbt_00007004"/>
+            </Restriction>
+        </rdf:type>
+        <rdf:type>
+            <Restriction>
                 <onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002131"/>
                 <someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/FBbt_00000004"/>
             </Restriction>
@@ -11088,6 +11112,12 @@
     <NamedIndividual rdf:about="http://virtualflybrain.org/reports/VFBseq_00003503">
         <rdf:type rdf:resource="http://purl.obolibrary.org/obo/FBcv_0003024"/>
         <rdf:type rdf:resource="http://virtualflybrain.org/reports/VFBexp_FBtp0121740FBtp0118967"/>
+        <rdf:type>
+            <Restriction>
+                <onProperty rdf:resource="http://purl.obolibrary.org/obo/BFO_0000050"/>
+                <someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/FBbt_00007004"/>
+            </Restriction>
+        </rdf:type>
         <rdf:type>
             <Restriction>
                 <onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002131"/>
@@ -11134,6 +11164,12 @@
         <rdf:type rdf:resource="http://virtualflybrain.org/reports/VFBexp_FBtp0121740FBtp0118967"/>
         <rdf:type>
             <Restriction>
+                <onProperty rdf:resource="http://purl.obolibrary.org/obo/BFO_0000050"/>
+                <someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/FBbt_00007011"/>
+            </Restriction>
+        </rdf:type>
+        <rdf:type>
+            <Restriction>
                 <onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002131"/>
                 <someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/FBbt_00000004"/>
             </Restriction>
@@ -11176,6 +11212,12 @@
     <NamedIndividual rdf:about="http://virtualflybrain.org/reports/VFBseq_00003505">
         <rdf:type rdf:resource="http://purl.obolibrary.org/obo/FBcv_0003024"/>
         <rdf:type rdf:resource="http://virtualflybrain.org/reports/VFBexp_FBtp0121740FBtp0118967"/>
+        <rdf:type>
+            <Restriction>
+                <onProperty rdf:resource="http://purl.obolibrary.org/obo/BFO_0000050"/>
+                <someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/FBbt_00007011"/>
+            </Restriction>
+        </rdf:type>
         <rdf:type>
             <Restriction>
                 <onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002131"/>

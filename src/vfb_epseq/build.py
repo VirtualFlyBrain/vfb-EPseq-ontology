@@ -83,6 +83,9 @@ class IdLookup:
 # FBbt types get hasBulkRNAseq at release polishing, from the loaded Samples.
 DATASET_NEO_LABELS = ["DataSet", "BulkRNAseq_DataSet", "hasBulkRNAseq"]
 
+# Sex as the FBbt organism a Sample is part of (vfb-scRNAseq schema `sex`, sex_options).
+SEX_ORGANISM = {"female": "FBbt:00007011", "male": "FBbt:00007004"}
+
 
 def entities(cfg: dict, samples: list[Sample], ids: IdLookup) -> list[dict]:
     src, ds, sc = cfg["source"], cfg["dataset"], cfg["samples"]
@@ -101,6 +104,7 @@ def entities(cfg: dict, samples: list[Sample], ids: IdLookup) -> list[dict]:
             "associated_dataset": ds_iri, "neo_label": ["Sample"],
             "sample_tissue": sc.get("tissue_by_cell_type", {}).get(s.author_cell_type, [sc["tissue"]]),
             "stage": sc["stage"],
+            **({"sex": SEX_ORGANISM[s.sex]} if s.sex else {}),   # none for mixed sexes
             "expression_pattern": f"vfb:{s.expression_pattern}",
             **({"cell_type": list(s.cell_types)} if s.cell_types else {}),
             "geo_xref": [s.gsm], **({"biosample_xref": [s.biosample]} if s.biosample else {}),
