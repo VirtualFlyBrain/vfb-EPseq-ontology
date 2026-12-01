@@ -1,7 +1,7 @@
 # Konstantinides et al. 2018 (Cell 174:622), bulk RNA-seq of 17 FACS-sorted adult optic lobe neuron types,
 # a two-type line (R74G01: Tm1 + T1) and pan-neuronal control, 3 biological replicates each. The paper's
 # Drop-seq data (GSE103771) is a separate series, not loaded. No licence stated (Cell; the author is happy
-# for VFB to use the data). Not in a VFB release yet, so still open to change (docs/DESIGN.md).
+# for VFB to use the data), so the standard CC BY 4.0. Not in a VFB release yet, so still open to change (docs/DESIGN.md).
 project: konstantinides_2018
 source:
   geo_series: GSE103772
@@ -12,6 +12,7 @@ source:
 dataset:
   label_prefix: Bulk RNA-seq data from   # -> "Bulk RNA-seq data from Konstantinides (2018)"; FACS in the description
   assay_type: FBcv:0009018    # cell type-specific RNA-sequencing analysis
+  licence: CC-BY-4.0          # none stated with the data: the standard CC BY
   title: 'Phenotypic Convergence: Distinct Transcription Factors Regulate Common Terminal Features'
 samples:
   # GAL4 > UAS-RedStinger nuclei; "dissected brains were dissociated", labelled cells FACS-sorted (STAR

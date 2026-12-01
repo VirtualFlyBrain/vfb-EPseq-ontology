@@ -100,7 +100,7 @@ def entities(cfg: dict, samples: list[Sample], ids: IdLookup) -> list[dict]:
         "type": "EPseqDataset", "id": ds_iri, "name": dataset_label(cfg), "title": ds["title"],
         "neo_label": DATASET_NEO_LABELS, "site": "vfb:GEO", "accession": src["geo_series"],
         "publication": src["publication"], "expression_unit": expression_unit(cfg),
-        **({"licence": LICENCES[ds["licence"]]} if ds.get("licence") else {}),   # none where the paper states none
+        "licence": LICENCES[ds["licence"]],   # the stated one, else the standard CC BY (required)
         **({"assay_type": ds["assay_type"]} if ds.get("assay_type") else {}),
         **({"expression_atlas_xref": src["expression_atlas"]} if src.get("expression_atlas") else {}),
     }]

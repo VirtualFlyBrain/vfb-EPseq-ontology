@@ -51,7 +51,7 @@ next data release:
 - **Dataset** (FBcv:0003023): label `<method> data from <Author> (<year>)` (`Bulk RNA-seq`
   from Aso 2019 on; the isolation method goes in the description), optional assay type
   (`dataset.assay_type`, e.g. FBcv:0009018 *cell type-specific RNA-sequencing analysis*), description,
-  publication, licence (where the paper states one), GEO and Expression Atlas xrefs. Node
+  publication, licence (required: the one stated with the data, else the standard CC BY 4.0), GEO and Expression Atlas xrefs. Node
   labels `DataSet`, `BulkRNAseq_DataSet` and `hasBulkRNAseq` (as vfb-scRNAseq's
   `scRNAseq_DataSet` / `hasScRNAseq`), which VFBquery's bulk RNA-seq queries are offered on.
   The genes the Samples express, their driver classes and their FBbt types (with parent
@@ -282,7 +282,7 @@ GEO GSE113661 (BioProject PRJNA453551; SubSeries of GSE113663), FBrf0241444, PNA
 ## Konstantinides 2018 (`konstantinides_2018`; ids minted, not yet released)
 
 GEO GSE103772 (BioProject PRJNA406954), FBrf0239558, Cell 174:622. No licence stated (the
-author is happy for VFB to use the data; dataset loaded with no licence). 19 GEO samples
+author is happy for VFB to use the data), so the standard CC BY 4.0. 19 GEO samples
 x 3 biological replicates; 54 Samples loaded. The paper's Drop-seq series (GSE103771, 52
 clusters) is separate and not in VFB (a vfb-scRNAseq candidate). Not the Konstantinides
 2022 scRNAseq (GSE167266) already in vfb-scRNAseq.
