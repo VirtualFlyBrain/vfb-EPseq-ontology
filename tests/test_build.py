@@ -116,6 +116,8 @@ def test_entities_emit(cfg, tmp_path):
     assert text.count("BFO:0000050 FBbt:0000701") == 1         # b_rep1: mixed sexes
     for label in ("DataSet", "BulkRNAseq_DataSet", "hasBulkRNAseq"):   # VFBquery gates on these
         assert f'AnnotationAssertion(neo_property:nodeLabel VFBseq:00000001 "{label}")' in text, label
+    assert 'AnnotationAssertion(neo_custom:expression_unit VFBseq:00000001 "TPM")' in text
+    assert build.expression_unit({"expression": {"normalise": "cpm"}}) == "CPM"
 
 
 def test_expression(cfg, tmp_path):

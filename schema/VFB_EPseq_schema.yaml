@@ -17,8 +17,18 @@ default_range: string
 classes:
   EPseqDataset:
     is_a: Dataset
-    description: A Dataset, with an extra cross-reference to Expression Atlas where it has one.
+    description: >-
+      A Dataset, with the unit of its Samples' expression levels and an extra
+      cross-reference to Expression Atlas where it has one.
     attributes:
+      expression_unit:
+        slot_uri: neo_custom:expression_unit
+        description: >-
+          Unit of the expression_level on the Dataset's Samples' expresses edges: TPM
+          (the authors' TPM) or CPM (counts per million, from the authors' counts).
+        range: string
+        annotations:
+          owl: AnnotationProperty
       expression_atlas_xref:
         slot_uri: oboInOwl:hasDbXref
         description: Expression Atlas experiment accession (E-GEOD-...).

@@ -31,8 +31,8 @@ Named by project (`<author>_<year>`), as in vfb-scRNAseq:
 
 - `metadata/vfb_EPseq_metadata_<project>.owl`: the Dataset and Samples. Each Sample is typed by its
   driver's expression pattern class (`VFBexp_...`), with tissue, stage, dataset and xrefs.
-- `expression/vfb_EPseq_expression_<project>_<n>.owl.gz`: per-sample gene expression (TPM as
-  `expression_level`, `hide_in_terminfo` true), up to 100 samples per file.
+- `expression/vfb_EPseq_expression_<project>_<n>.owl.gz`: per-sample gene expression (TPM or CPM,
+  as the Dataset's `expression_unit`, as `expression_level`, `hide_in_terminfo` true), up to 100 samples per file.
 - `expression/FBgn_list_<project>.txt`: the genes in a project's expression output;
   `expression/FBgn_list.txt`: their union, every project's genes (for
   vfb-scRNAseq-gene-annotations).
