@@ -118,6 +118,10 @@ def test_entities_emit(cfg, tmp_path):
         assert f'AnnotationAssertion(neo_property:nodeLabel VFBseq:00000001 "{label}")' in text, label
     assert 'AnnotationAssertion(neo_custom:expression_unit VFBseq:00000001 "TPM")' in text
     assert build.expression_unit({"expression": {"normalise": "cpm"}}) == "CPM"
+    # the pub is declared as a :pub node, so the load links the Dataset to it
+    pub = build.entities(cfg, SAMPLES, build.IdLookup(cfg, IDS))[1]
+    assert pub == {"type": "Publication", "id": cfg["source"]["publication"], "neo_label": ["pub"]}
+    assert f'neo_property:nodeLabel {cfg["source"]["publication"]} "pub")' in text
 
 
 def test_expression(cfg, tmp_path):

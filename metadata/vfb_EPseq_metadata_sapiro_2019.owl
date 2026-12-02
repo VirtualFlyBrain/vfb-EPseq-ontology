@@ -290,6 +290,14 @@
     
 
 
+    <!-- http://flybase.org/reports/FBrf0241444 -->
+
+    <NamedIndividual rdf:about="http://flybase.org/reports/FBrf0241444">
+        <neo_property:nodeLabel>pub</neo_property:nodeLabel>
+    </NamedIndividual>
+    
+
+
     <!-- http://virtualflybrain.org/reports/VFBseq_00003594 -->
 
     <NamedIndividual rdf:about="http://virtualflybrain.org/reports/VFBseq_00003594">

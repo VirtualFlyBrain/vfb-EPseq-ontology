@@ -1448,6 +1448,14 @@
     
 
 
+    <!-- http://flybase.org/reports/FBrf0244935 -->
+
+    <NamedIndividual rdf:about="http://flybase.org/reports/FBrf0244935">
+        <neo_property:nodeLabel>pub</neo_property:nodeLabel>
+    </NamedIndividual>
+    
+
+
     <!-- http://virtualflybrain.org/reports/VFBseq_00003283 -->
 
     <NamedIndividual rdf:about="http://virtualflybrain.org/reports/VFBseq_00003283">

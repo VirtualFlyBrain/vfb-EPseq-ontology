@@ -103,6 +103,11 @@ def entities(cfg: dict, samples: list[Sample], ids: IdLookup) -> list[dict]:
         "licence": LICENCES[ds["licence"]],   # the stated one, else the standard CC BY (required)
         **({"assay_type": ds["assay_type"]} if ds.get("assay_type") else {}),
         **({"expression_atlas_xref": src["expression_atlas"]} if src.get("expression_atlas") else {}),
+    }, {
+        # Declare the pub (FlyBase FBrf) as a :pub node, as vfb-scRNAseq does: the load links
+        # the Dataset's dc:references only to a declared individual, and the release's pub
+        # import then fills in its FlyBase details.
+        "type": "Publication", "id": src["publication"], "neo_label": ["pub"],
     }]
     for s in samples:
         out.append({
