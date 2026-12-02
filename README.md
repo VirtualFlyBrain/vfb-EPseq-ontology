@@ -37,10 +37,8 @@ Named by project (`<author>_<year>`), as in vfb-scRNAseq:
   `expression/FBgn_list.txt`: their union, every project's genes (for
   vfb-scRNAseq-gene-annotations).
 
-Until VFB publishes from these paths, the previous release files stay where the old
-Jenkins job reads them: `metadata_release_files/`, `src/ontology/expression_data/`,
-`src/ontology/reports/FBgn_list.txt`. Publishing from here needs the renames in
-docs/DESIGN.md *Publishing*.
+VFB publishes these with the vfb-k8s `epseq-publish` Argo workflow (docs/DESIGN.md
+*Publishing*).
 
 ## Building
 
