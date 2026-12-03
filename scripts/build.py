@@ -2,7 +2,8 @@
 """Build a project's OWL: metadata/vfb_EPseq_metadata_<project>.owl and
 expression/vfb_EPseq_expression_<project>_<n>.owl.gz, plus expression/FBgn_list_<project>.txt
 (its genes) and expression/FBgn_list.txt (every project's genes, read by
-vfb-scRNAseq-gene-annotations), and
+vfb-scRNAseq-gene-annotations), metadata/FlyBase_entity_list.txt (the FlyBase genetic
+entities every project's Samples link, also read by vfb-scRNAseq-gene-annotations), and
 projects/<p>/samples_left_out.tsv.
 
 Needs the inputs in .cache/ (fetched if missing), ids.tsv and gene_id_map.tsv, and
@@ -19,7 +20,8 @@ from pathlib import Path
 import _common  # noqa: F401
 from vfb_scrnaseq.emit import emit_expression_owl, emit_owl, to_owlxml
 from vfb_epseq.build import IdLookup, entities, expression, gene_map, read_ids, read_tpm
-from vfb_epseq.project import REPO_ROOT, SCHEMA, geo_series, load_config, needs_table, select_samples, tpm_path
+from vfb_epseq.project import (REPO_ROOT, SCHEMA, geo_series, load_config, needs_table, select_samples, tpm_path,
+                               write_entity_list)
 
 ap = argparse.ArgumentParser()
 ap.add_argument("--project", required=True)
@@ -43,6 +45,7 @@ with tempfile.TemporaryDirectory() as tmp:
     ofn = emit_owl(ents, Path(tmp) / f"{name}.ofn", schema_path=SCHEMA)
     out = to_owlxml(ofn, REPO_ROOT / "metadata" / f"vfb_EPseq_metadata_{name}.owl")
 print(f"{len(ents)} entities ({len(samples)} samples; {len(left_out)} left out) -> {out}")
+print(f"FlyBase genetic entities (all projects) -> {write_entity_list()}")
 
 if not args.metadata_only:
     exp_dir = REPO_ROOT / "expression"

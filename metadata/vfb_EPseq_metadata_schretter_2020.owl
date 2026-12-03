@@ -106,6 +106,12 @@
     
 
 
+    <!-- http://purl.obolibrary.org/obo/GENO_0000222 -->
+
+    <ObjectProperty rdf:about="http://purl.obolibrary.org/obo/GENO_0000222"/>
+    
+
+
     <!-- http://purl.obolibrary.org/obo/OBI_0000312 -->
 
     <ObjectProperty rdf:about="http://purl.obolibrary.org/obo/OBI_0000312"/>
@@ -138,6 +144,18 @@
     ///////////////////////////////////////////////////////////////////////////////////////
      -->
 
+    
+
+
+    <!-- http://flybase.org/reports/FBal0248301 -->
+
+    <Class rdf:about="http://flybase.org/reports/FBal0248301"/>
+    
+
+
+    <!-- http://flybase.org/reports/FBal0368337 -->
+
+    <Class rdf:about="http://flybase.org/reports/FBal0368337"/>
     
 
 
@@ -298,6 +316,18 @@
         </rdf:type>
         <rdf:type>
             <Restriction>
+                <onProperty rdf:resource="http://purl.obolibrary.org/obo/GENO_0000222"/>
+                <someValuesFrom rdf:resource="http://flybase.org/reports/FBal0248301"/>
+            </Restriction>
+        </rdf:type>
+        <rdf:type>
+            <Restriction>
+                <onProperty rdf:resource="http://purl.obolibrary.org/obo/GENO_0000222"/>
+                <someValuesFrom rdf:resource="http://flybase.org/reports/FBal0368337"/>
+            </Restriction>
+        </rdf:type>
+        <rdf:type>
+            <Restriction>
                 <onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002131"/>
                 <someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/FBbt_00003624"/>
             </Restriction>
@@ -344,6 +374,18 @@
             <Restriction>
                 <onProperty rdf:resource="http://purl.obolibrary.org/obo/BFO_0000050"/>
                 <someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/FBbt_00007011"/>
+            </Restriction>
+        </rdf:type>
+        <rdf:type>
+            <Restriction>
+                <onProperty rdf:resource="http://purl.obolibrary.org/obo/GENO_0000222"/>
+                <someValuesFrom rdf:resource="http://flybase.org/reports/FBal0248301"/>
+            </Restriction>
+        </rdf:type>
+        <rdf:type>
+            <Restriction>
+                <onProperty rdf:resource="http://purl.obolibrary.org/obo/GENO_0000222"/>
+                <someValuesFrom rdf:resource="http://flybase.org/reports/FBal0368337"/>
             </Restriction>
         </rdf:type>
         <rdf:type>
@@ -398,6 +440,18 @@
         </rdf:type>
         <rdf:type>
             <Restriction>
+                <onProperty rdf:resource="http://purl.obolibrary.org/obo/GENO_0000222"/>
+                <someValuesFrom rdf:resource="http://flybase.org/reports/FBal0248301"/>
+            </Restriction>
+        </rdf:type>
+        <rdf:type>
+            <Restriction>
+                <onProperty rdf:resource="http://purl.obolibrary.org/obo/GENO_0000222"/>
+                <someValuesFrom rdf:resource="http://flybase.org/reports/FBal0368337"/>
+            </Restriction>
+        </rdf:type>
+        <rdf:type>
+            <Restriction>
                 <onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002131"/>
                 <someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/FBbt_00003624"/>
             </Restriction>
@@ -444,6 +498,18 @@
             <Restriction>
                 <onProperty rdf:resource="http://purl.obolibrary.org/obo/BFO_0000050"/>
                 <someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/FBbt_00007011"/>
+            </Restriction>
+        </rdf:type>
+        <rdf:type>
+            <Restriction>
+                <onProperty rdf:resource="http://purl.obolibrary.org/obo/GENO_0000222"/>
+                <someValuesFrom rdf:resource="http://flybase.org/reports/FBal0248301"/>
+            </Restriction>
+        </rdf:type>
+        <rdf:type>
+            <Restriction>
+                <onProperty rdf:resource="http://purl.obolibrary.org/obo/GENO_0000222"/>
+                <someValuesFrom rdf:resource="http://flybase.org/reports/FBal0368337"/>
             </Restriction>
         </rdf:type>
         <rdf:type>
@@ -498,6 +564,18 @@
         </rdf:type>
         <rdf:type>
             <Restriction>
+                <onProperty rdf:resource="http://purl.obolibrary.org/obo/GENO_0000222"/>
+                <someValuesFrom rdf:resource="http://flybase.org/reports/FBal0248301"/>
+            </Restriction>
+        </rdf:type>
+        <rdf:type>
+            <Restriction>
+                <onProperty rdf:resource="http://purl.obolibrary.org/obo/GENO_0000222"/>
+                <someValuesFrom rdf:resource="http://flybase.org/reports/FBal0368337"/>
+            </Restriction>
+        </rdf:type>
+        <rdf:type>
+            <Restriction>
                 <onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002131"/>
                 <someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/FBbt_00003624"/>
             </Restriction>
@@ -544,6 +622,18 @@
             <Restriction>
                 <onProperty rdf:resource="http://purl.obolibrary.org/obo/BFO_0000050"/>
                 <someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/FBbt_00007011"/>
+            </Restriction>
+        </rdf:type>
+        <rdf:type>
+            <Restriction>
+                <onProperty rdf:resource="http://purl.obolibrary.org/obo/GENO_0000222"/>
+                <someValuesFrom rdf:resource="http://flybase.org/reports/FBal0248301"/>
+            </Restriction>
+        </rdf:type>
+        <rdf:type>
+            <Restriction>
+                <onProperty rdf:resource="http://purl.obolibrary.org/obo/GENO_0000222"/>
+                <someValuesFrom rdf:resource="http://flybase.org/reports/FBal0368337"/>
             </Restriction>
         </rdf:type>
         <rdf:type>
@@ -598,6 +688,18 @@
         </rdf:type>
         <rdf:type>
             <Restriction>
+                <onProperty rdf:resource="http://purl.obolibrary.org/obo/GENO_0000222"/>
+                <someValuesFrom rdf:resource="http://flybase.org/reports/FBal0248301"/>
+            </Restriction>
+        </rdf:type>
+        <rdf:type>
+            <Restriction>
+                <onProperty rdf:resource="http://purl.obolibrary.org/obo/GENO_0000222"/>
+                <someValuesFrom rdf:resource="http://flybase.org/reports/FBal0368337"/>
+            </Restriction>
+        </rdf:type>
+        <rdf:type>
+            <Restriction>
                 <onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002131"/>
                 <someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/FBbt_00003624"/>
             </Restriction>
@@ -644,6 +746,18 @@
             <Restriction>
                 <onProperty rdf:resource="http://purl.obolibrary.org/obo/BFO_0000050"/>
                 <someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/FBbt_00007011"/>
+            </Restriction>
+        </rdf:type>
+        <rdf:type>
+            <Restriction>
+                <onProperty rdf:resource="http://purl.obolibrary.org/obo/GENO_0000222"/>
+                <someValuesFrom rdf:resource="http://flybase.org/reports/FBal0248301"/>
+            </Restriction>
+        </rdf:type>
+        <rdf:type>
+            <Restriction>
+                <onProperty rdf:resource="http://purl.obolibrary.org/obo/GENO_0000222"/>
+                <someValuesFrom rdf:resource="http://flybase.org/reports/FBal0368337"/>
             </Restriction>
         </rdf:type>
         <rdf:type>
@@ -698,6 +812,18 @@
         </rdf:type>
         <rdf:type>
             <Restriction>
+                <onProperty rdf:resource="http://purl.obolibrary.org/obo/GENO_0000222"/>
+                <someValuesFrom rdf:resource="http://flybase.org/reports/FBal0248301"/>
+            </Restriction>
+        </rdf:type>
+        <rdf:type>
+            <Restriction>
+                <onProperty rdf:resource="http://purl.obolibrary.org/obo/GENO_0000222"/>
+                <someValuesFrom rdf:resource="http://flybase.org/reports/FBal0368337"/>
+            </Restriction>
+        </rdf:type>
+        <rdf:type>
+            <Restriction>
                 <onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002131"/>
                 <someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/FBbt_00003624"/>
             </Restriction>
@@ -744,6 +870,18 @@
             <Restriction>
                 <onProperty rdf:resource="http://purl.obolibrary.org/obo/BFO_0000050"/>
                 <someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/FBbt_00007011"/>
+            </Restriction>
+        </rdf:type>
+        <rdf:type>
+            <Restriction>
+                <onProperty rdf:resource="http://purl.obolibrary.org/obo/GENO_0000222"/>
+                <someValuesFrom rdf:resource="http://flybase.org/reports/FBal0248301"/>
+            </Restriction>
+        </rdf:type>
+        <rdf:type>
+            <Restriction>
+                <onProperty rdf:resource="http://purl.obolibrary.org/obo/GENO_0000222"/>
+                <someValuesFrom rdf:resource="http://flybase.org/reports/FBal0368337"/>
             </Restriction>
         </rdf:type>
         <rdf:type>
@@ -798,6 +936,18 @@
         </rdf:type>
         <rdf:type>
             <Restriction>
+                <onProperty rdf:resource="http://purl.obolibrary.org/obo/GENO_0000222"/>
+                <someValuesFrom rdf:resource="http://flybase.org/reports/FBal0248301"/>
+            </Restriction>
+        </rdf:type>
+        <rdf:type>
+            <Restriction>
+                <onProperty rdf:resource="http://purl.obolibrary.org/obo/GENO_0000222"/>
+                <someValuesFrom rdf:resource="http://flybase.org/reports/FBal0368337"/>
+            </Restriction>
+        </rdf:type>
+        <rdf:type>
+            <Restriction>
                 <onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002131"/>
                 <someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/FBbt_00003624"/>
             </Restriction>
@@ -844,6 +994,18 @@
             <Restriction>
                 <onProperty rdf:resource="http://purl.obolibrary.org/obo/BFO_0000050"/>
                 <someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/FBbt_00007011"/>
+            </Restriction>
+        </rdf:type>
+        <rdf:type>
+            <Restriction>
+                <onProperty rdf:resource="http://purl.obolibrary.org/obo/GENO_0000222"/>
+                <someValuesFrom rdf:resource="http://flybase.org/reports/FBal0248301"/>
+            </Restriction>
+        </rdf:type>
+        <rdf:type>
+            <Restriction>
+                <onProperty rdf:resource="http://purl.obolibrary.org/obo/GENO_0000222"/>
+                <someValuesFrom rdf:resource="http://flybase.org/reports/FBal0368337"/>
             </Restriction>
         </rdf:type>
         <rdf:type>
@@ -898,6 +1060,18 @@
         </rdf:type>
         <rdf:type>
             <Restriction>
+                <onProperty rdf:resource="http://purl.obolibrary.org/obo/GENO_0000222"/>
+                <someValuesFrom rdf:resource="http://flybase.org/reports/FBal0248301"/>
+            </Restriction>
+        </rdf:type>
+        <rdf:type>
+            <Restriction>
+                <onProperty rdf:resource="http://purl.obolibrary.org/obo/GENO_0000222"/>
+                <someValuesFrom rdf:resource="http://flybase.org/reports/FBal0368337"/>
+            </Restriction>
+        </rdf:type>
+        <rdf:type>
+            <Restriction>
                 <onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002131"/>
                 <someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/FBbt_00003624"/>
             </Restriction>
@@ -944,6 +1118,18 @@
             <Restriction>
                 <onProperty rdf:resource="http://purl.obolibrary.org/obo/BFO_0000050"/>
                 <someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/FBbt_00007011"/>
+            </Restriction>
+        </rdf:type>
+        <rdf:type>
+            <Restriction>
+                <onProperty rdf:resource="http://purl.obolibrary.org/obo/GENO_0000222"/>
+                <someValuesFrom rdf:resource="http://flybase.org/reports/FBal0248301"/>
+            </Restriction>
+        </rdf:type>
+        <rdf:type>
+            <Restriction>
+                <onProperty rdf:resource="http://purl.obolibrary.org/obo/GENO_0000222"/>
+                <someValuesFrom rdf:resource="http://flybase.org/reports/FBal0368337"/>
             </Restriction>
         </rdf:type>
         <rdf:type>
@@ -998,6 +1184,18 @@
         </rdf:type>
         <rdf:type>
             <Restriction>
+                <onProperty rdf:resource="http://purl.obolibrary.org/obo/GENO_0000222"/>
+                <someValuesFrom rdf:resource="http://flybase.org/reports/FBal0248301"/>
+            </Restriction>
+        </rdf:type>
+        <rdf:type>
+            <Restriction>
+                <onProperty rdf:resource="http://purl.obolibrary.org/obo/GENO_0000222"/>
+                <someValuesFrom rdf:resource="http://flybase.org/reports/FBal0368337"/>
+            </Restriction>
+        </rdf:type>
+        <rdf:type>
+            <Restriction>
                 <onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002131"/>
                 <someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/FBbt_00003624"/>
             </Restriction>
@@ -1044,6 +1242,18 @@
             <Restriction>
                 <onProperty rdf:resource="http://purl.obolibrary.org/obo/BFO_0000050"/>
                 <someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/FBbt_00007011"/>
+            </Restriction>
+        </rdf:type>
+        <rdf:type>
+            <Restriction>
+                <onProperty rdf:resource="http://purl.obolibrary.org/obo/GENO_0000222"/>
+                <someValuesFrom rdf:resource="http://flybase.org/reports/FBal0248301"/>
+            </Restriction>
+        </rdf:type>
+        <rdf:type>
+            <Restriction>
+                <onProperty rdf:resource="http://purl.obolibrary.org/obo/GENO_0000222"/>
+                <someValuesFrom rdf:resource="http://flybase.org/reports/FBal0368337"/>
             </Restriction>
         </rdf:type>
         <rdf:type>
@@ -1098,6 +1308,18 @@
         </rdf:type>
         <rdf:type>
             <Restriction>
+                <onProperty rdf:resource="http://purl.obolibrary.org/obo/GENO_0000222"/>
+                <someValuesFrom rdf:resource="http://flybase.org/reports/FBal0248301"/>
+            </Restriction>
+        </rdf:type>
+        <rdf:type>
+            <Restriction>
+                <onProperty rdf:resource="http://purl.obolibrary.org/obo/GENO_0000222"/>
+                <someValuesFrom rdf:resource="http://flybase.org/reports/FBal0368337"/>
+            </Restriction>
+        </rdf:type>
+        <rdf:type>
+            <Restriction>
                 <onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002131"/>
                 <someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/FBbt_00003624"/>
             </Restriction>
@@ -1144,6 +1366,18 @@
             <Restriction>
                 <onProperty rdf:resource="http://purl.obolibrary.org/obo/BFO_0000050"/>
                 <someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/FBbt_00007011"/>
+            </Restriction>
+        </rdf:type>
+        <rdf:type>
+            <Restriction>
+                <onProperty rdf:resource="http://purl.obolibrary.org/obo/GENO_0000222"/>
+                <someValuesFrom rdf:resource="http://flybase.org/reports/FBal0248301"/>
+            </Restriction>
+        </rdf:type>
+        <rdf:type>
+            <Restriction>
+                <onProperty rdf:resource="http://purl.obolibrary.org/obo/GENO_0000222"/>
+                <someValuesFrom rdf:resource="http://flybase.org/reports/FBal0368337"/>
             </Restriction>
         </rdf:type>
         <rdf:type>
@@ -1198,6 +1432,18 @@
         </rdf:type>
         <rdf:type>
             <Restriction>
+                <onProperty rdf:resource="http://purl.obolibrary.org/obo/GENO_0000222"/>
+                <someValuesFrom rdf:resource="http://flybase.org/reports/FBal0248301"/>
+            </Restriction>
+        </rdf:type>
+        <rdf:type>
+            <Restriction>
+                <onProperty rdf:resource="http://purl.obolibrary.org/obo/GENO_0000222"/>
+                <someValuesFrom rdf:resource="http://flybase.org/reports/FBal0368337"/>
+            </Restriction>
+        </rdf:type>
+        <rdf:type>
+            <Restriction>
                 <onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002131"/>
                 <someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/FBbt_00003624"/>
             </Restriction>
@@ -1244,6 +1490,18 @@
             <Restriction>
                 <onProperty rdf:resource="http://purl.obolibrary.org/obo/BFO_0000050"/>
                 <someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/FBbt_00007011"/>
+            </Restriction>
+        </rdf:type>
+        <rdf:type>
+            <Restriction>
+                <onProperty rdf:resource="http://purl.obolibrary.org/obo/GENO_0000222"/>
+                <someValuesFrom rdf:resource="http://flybase.org/reports/FBal0248301"/>
+            </Restriction>
+        </rdf:type>
+        <rdf:type>
+            <Restriction>
+                <onProperty rdf:resource="http://purl.obolibrary.org/obo/GENO_0000222"/>
+                <someValuesFrom rdf:resource="http://flybase.org/reports/FBal0368337"/>
             </Restriction>
         </rdf:type>
         <rdf:type>

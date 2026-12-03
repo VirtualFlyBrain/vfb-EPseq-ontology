@@ -21,6 +21,8 @@ samples:
   sex: mixed
   drivers: drivers.tsv
   driver_field: genotype
+  # reporter: GEO / paper "UAS-unc84-2XGFP" could be Henry et al. 2012's 3x, 5x or 10xUAS
+  # construct (FlyBase gives all three that synonym), so not linked (curator 2026-12-03)
   cell_types: cell_types.tsv
   # GEO titles: <driver>_<replicate>_RNAseq, e.g. Dh44_1_RNAseq -> Dh44
   cell_type_pattern: '^(?P<cell_type>[^_]+)_\d+_RNAseq$'

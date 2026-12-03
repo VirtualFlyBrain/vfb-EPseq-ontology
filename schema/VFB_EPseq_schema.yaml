@@ -59,6 +59,18 @@ classes:
         multivalued: true
         annotations:
           owl.fstring: ClassAssertion( ObjectSomeValuesFrom( RO:0002473 {V} ) {id} )
+      reporter:
+        slot_uri: GENO:0000222
+        description: >-
+          FlyBase genetic entities (FBal / FBti / FBtp) in the genotype of the sorted cells
+          besides the driver, which the expression pattern class gives: the reporter. The
+          same axiom as vfb-scRNAseq's genotype_includes (has_genotype some X), but without
+          its hasScRNAseqSample node label, which VFBquery's scRNAseq sample queries are
+          offered on.
+        range: uriorcurie
+        multivalued: true
+        annotations:
+          owl.fstring: ClassAssertion( ObjectSomeValuesFrom( GENO:0000222 {V} ) {id} )
       geo_xref:
         slot_uri: oboInOwl:hasDbXref
         description: GEO sample accession (GSM).

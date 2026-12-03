@@ -66,13 +66,27 @@ The legacy BioProject-named files (`VFB_EPseq_PRJNA480794.owl`,
   dataset (`dc:source`); GEO (GSM) and BioSample xrefs. Where the authors give the cell
   type their driver labels, the sample is *composed primarily of* (RO:0002473) it, as a
   Cluster is in vfb-scRNAseq (`cell_types.tsv`: author type -> FBbt).
+- **Genotype (reporter):** the driver is given by the expression pattern class (it
+  *expresses* the driver's FBtp / FBti, or has the split's two hemidrivers), so it is not
+  linked again. The reporter the sorted cells carried is linked as in vfb-scRNAseq's
+  `genotype_includes` (GENO:0000222 *has_genotype* some FlyBase allele; alleles for now),
+  emitted from the extension's `reporter` slot so the allele does not get vfb-scRNAseq's
+  `hasScRNAseqSample` node label. Config: `samples.genotype_includes` (every sample) and,
+  where GEO names the reporter per sample, `samples.reporter_field` +
+  `genotype_includes_by_reporter` (a value mapped to `[]` is left unlinked, with the reason
+  in a comment; an unmapped value fails the build). Only unambiguous reporters are linked
+  (curator 2026-12-03): Henry et al. 2012's "UAS-unc84-2XGFP" is three FlyBase constructs
+  (3x / 5x / 10xUAS), so a bare name is left out. Other parts of the genotype (FLPs, GAL80s)
+  could go here too, but an intersection restricting the driver belongs in the expression
+  pattern class (none modelled yet). `metadata/FlyBase_entity_list.txt` (every linked
+  entity, written by `scripts/build.py`; a test checks it is current) is read by
+  vfb-scRNAseq-gene-annotations to add the alleles, labelled from FlyBase, to VFB.
 - **Expression:** `expresses` (RO:0002292) a gene, annotated with `expression_level`
   (the authors' TPM, or CPM where the authors give counts) and `hide_in_terminfo` true.
   No extent (bulk RNA-seq). The Dataset records the unit (`expression_unit`: `TPM` or
   `CPM`, a node property in VFB), since levels compare only within a Dataset.
 
-Not yet modelled (todo): Assays (the SRA runs), `genotype_includes` (the FBco / FBtp
-of each driver and the UAS reporter), an assay type for TAPIN-seq / INTACT, and the 8
+Not yet modelled (todo): Assays (the SRA runs), an assay type for TAPIN-seq / INTACT, and the 8
 dissected lamina / optic lobe samples as tissue samples (FBbt tissue, no expression
 pattern class).
 
@@ -175,6 +189,9 @@ curation).
   the 2024 curation (VFB lookup by name; 14 matched by hand). GEO gives `JSS55439` for
   the Glia_Eg samples where BioSample gives `SS55439`; both are listed. A driver id not
   in the table stops the build.
+- **Reporter:** GEO `intact reporter`: `10XUAS_UNC84_attP2` -> Cele\unc-84[10xUAS.sfGFP]
+  (FBal0351231), `5XUAS_UNC84_attP18` -> Cele\unc-84[5xUAS.sfGFP] (FBal0351230); the 2
+  LexA-driven samples' `13XLexAop2_UNC84_attP18` has no FlyBase construct, so not linked.
 - **Left out** (`projects/davis_2020/samples_left_out.tsv`): 16 TAPIN controls; 8 lamina /
   optic lobe dissections (SS00796, SS55439: bulk RNA from dissected tissue, GEO protocol
 `bulk` with no reporter, so not captured by the driver and not instances of its
@@ -217,6 +234,11 @@ adult female brains, by split-GAL4 (Aso 2014a) or GAL4 driving a fluorescent rep
 - **Drivers / cell types:** `drivers.tsv` (AD / DBD and evidence per line) and
   `cell_types.tsv` (author type from the title). Lines labelling several sibling types
   map to the common parent (MBON-α′3, PAM-β1/β2, PAM-γ4<γ1γ2 + PAM-γ4).
+- **Reporter:** GEO `reporter` (the paper and its supplementary files do not name the
+  RNA-seq reporters): `nlstdTomato` (39 samples) -> pJFRC105 10XUAS-IVS-nls-tdTomato,
+  Disc\RFP[tdTomato.10xUAS.Tag:NLS(Unk)] (FBal0368337; FlyBase synonym
+  pJFRC105-10XUAS-IVS-nlstdTomato, the Janelia construct Schretter 2020 names). Not linked:
+  `nlsGFP` and `unc84-GFP` (4 each; ambiguous) and `myr::GFP` (3; the titles say mCD8::GFP).
 - **Left out:** the 5 APL samples (NP2631-GH146-flp: GAL4 restricted by FLP, no
   intersection class).
 - **Expression:** supplementary file 1 (xlsx, RSEM transcript TPM on r6.34): transcript
@@ -247,6 +269,8 @@ pipeline as Aso 2019. 6 GEO samples; 20 loaded.
 - **Drivers / cell types:** 6 split-GAL4 lines; AD / DBD from Janelia's combinations file,
   matching the paper's key resources table. aIPg lines label several aIPg types (parent
   FBbt:00052698); SS43274 labels pC1d and pC1e (parent *adult doublesex pC1 (female) neuron*).
+- **Reporter:** "10XUAS-IVS-myr::GFP; 10XUAS-IVS-nls-tdTomato" (methods; GFP+ tdTom+ cells
+  sorted): FBal0248301 (pJFRC12) and FBal0368337 (pJFRC105) on every sample.
 - **Expression:** supplementary file 1 (xlsx, r6.34): gene counts only (RSEM expected counts
   for bulk, STARsolo UMI counts for low-cell), scaled to CPM over each sample's FBgn rows
   (curator 2026-11-12); ERCC spike-ins and transgene rows skipped. Gene ids as Aso (FB2026_03:
@@ -271,6 +295,8 @@ GEO GSE113661 (BioProject PRJNA453551; SubSeries of GSE113663), FBrf0241444, PNA
   brain* (heads), Tdc2 -> *adult octopaminergic neuron* as the authors name it, OK107 ->
   *adult Kenyon cell*, fru -> *fruitless expressing neuron*; elav (pan-neuronal reference)
   -> *adult neuron*; NPFR -> *adult neuron* too (no FBbt term for NPFR-expressing neurons).
+- **Reporter:** "UAS-unc84-2XGFP" could be Henry et al. 2012's 3x, 5x or 10xUAS construct
+  (FlyBase gives all three that synonym), so not linked.
 - **Expression:** GEO RAW.tar, per-sample featureCounts gene counts keyed by gene name
   (`-g gene_name`) in Ensembl BDGP6.88, mapped to FBgn through that GTF (each name is one
   gene there); the `*_RNAseq_editing` files are editing levels and are skipped. Raw counts
@@ -300,6 +326,8 @@ clusters) is separate and not in VFB (a vfb-scRNAseq candidate). Not the Konstan
   dVP16AD). The last 4 were missing from the KB, so they were loaded into kbw (curation
   `new_eps` / `new_splits`, 2026-11-16), but pdb already had them from the FlyBase
   expression import; the kbw copies were deleted the same day.
+- **Reporter:** UAS-RedStinger (GEO protocol): Disc\RFP[DsRedT4.UAS.Tag:NLS(tra)]
+  (FBal0156731) on every sample.
 - **Left out:** the pan-neuronal control (Elav_RNASeq, 3 replicates): its driver is not in
   the key resources table and FlyBase links no elav line to the paper (2026-11-16).
 - **Cell types:** as Davis for the same types; Tm5ab (Tm5a + Tm5b) -> *transmedullary
