@@ -101,6 +101,7 @@ class Sample:
     library: str = ""     # one library / replicate column of a GEO sample (samples.libraries, replicate_columns)
     column: str = ""      # expression table column, where not derived from the title
     sex: str = ""         # female / male; '' for mixed sexes (`sample_sex`)
+    genotype_includes: tuple[str, ...] = ()   # FlyBase reporter entities (`sample_genotype`)
 
     @property
     def name(self) -> str:
@@ -135,6 +136,45 @@ def sample_sex(s, sc: dict) -> str:
                          f"{s.accession}: no sex in GEO; set samples.sex (female / male / mixed, "
                          f"from the paper) or samples.sex_pattern")
     return "" if val == "mixed" else val
+
+
+def sample_genotype(s, sc: dict) -> tuple[str, ...]:
+    """FlyBase genetic entities (FBal / FBti / FBtp) in the sample's genotype besides its
+    driver, which the Sample's expression pattern class already gives: the reporter the
+    sorted cells carried. samples.genotype_includes applies to every sample; with
+    samples.reporter_field, the sample's value of that GEO characteristic is looked up in
+    samples.genotype_includes_by_reporter (a value mapped to [] is left unlinked, with the
+    reason in a comment). Raises on a value missing from the map, so a new one is curated."""
+    ids = list(sc.get("genotype_includes", []))
+    if sc.get("reporter_field"):
+        value = (s.characteristic(sc["reporter_field"]) or "").strip()
+        by_reporter = sc.get("genotype_includes_by_reporter", {})
+        if value not in by_reporter:
+            raise ValueError(f"{s.accession} {s.title!r}: reporter {value!r} not in "
+                             f"samples.genotype_includes_by_reporter (curate it, or map it to [])")
+        ids += [x for x in by_reporter[value] or [] if x not in ids]
+    return tuple(ids)
+
+
+ENTITY_LIST = REPO_ROOT / "metadata" / "FlyBase_entity_list.txt"
+
+
+def flybase_entity_ids() -> list[str]:
+    """Every FlyBase genetic entity the projects' Samples link (samples.genotype_includes and
+    genotype_includes_by_reporter), sorted: metadata/FlyBase_entity_list.txt, which
+    vfb-scRNAseq-gene-annotations reads to add them, labelled from FlyBase, to VFB."""
+    ids = set()
+    for path in sorted((REPO_ROOT / "projects").glob("*/config.yaml")):
+        sc = yaml.safe_load(path.read_text()).get("samples", {})
+        ids.update(sc.get("genotype_includes", []))
+        for v in sc.get("genotype_includes_by_reporter", {}).values():
+            ids.update(v or [])
+    return sorted(ids)
+
+
+def write_entity_list() -> Path:
+    ENTITY_LIST.write_text("".join(f"{x}\n" for x in flybase_entity_ids()))
+    return ENTITY_LIST
 
 
 def needs_table(cfg: dict) -> bool:
@@ -188,7 +228,7 @@ def select_samples(series: GeoSeries, cfg: dict, table=None) -> tuple[list[Sampl
     column, driver and cell type (from the table's metadata rows; needs `table`): it gives
     one Sample per library. With samples.replicate_columns, a GEO sample whose biological
     replicates are separate table columns gives one Sample per replicate. Each Sample's sex
-    is from `sample_sex`. Raises on a driver missing from drivers.tsv or an author cell
+    is from `sample_sex`, its reporter entities from `sample_genotype`. Raises on a driver missing from drivers.tsv or an author cell
     type missing from cell_types.tsv (new ones need curating), or a sample with no sex."""
     sc = cfg["samples"]
     columns = cfg.get("expression", {}).get("sample_columns", {})
@@ -208,6 +248,7 @@ def select_samples(series: GeoSeries, cfg: dict, table=None) -> tuple[list[Sampl
         else:
             parts = [("", columns.get(s.accession, ""), (s.characteristic(sc["driver_field"]) or "").strip(), None)]
         sex = sample_sex(s, sc)
+        genotype = sample_genotype(s, sc)
         for library, column, driver_id, author in parts:
             name = f"{s.title}:{library}" if library else s.title
             if driver_id not in drivers:
@@ -226,7 +267,7 @@ def select_samples(series: GeoSeries, cfg: dict, table=None) -> tuple[list[Sampl
                     continue
                 fbbt = cell_types[author]
             keep.append(Sample(s.title, s.accession, s.relations.get("BioSample", ""), driver_id, vfbexp,
-                               author or "", fbbt, library, column, sex))
+                               author or "", fbbt, library, column, sex, genotype))
     if missing:
         raise ValueError(f"drivers not in {sc['drivers']} (curate them): {sorted(missing)}")
     if missing_types:

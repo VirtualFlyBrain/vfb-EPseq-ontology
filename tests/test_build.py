@@ -7,7 +7,8 @@ import pytest
 from vfb_scrnaseq.ingest import GeoSample, GeoSeries
 
 from vfb_epseq import build
-from vfb_epseq.project import SCHEMA, Sample, sample_sex, select_samples
+from vfb_epseq.project import (ENTITY_LIST, SCHEMA, Sample, flybase_entity_ids, sample_genotype, sample_sex,
+                               select_samples)
 
 
 def _gsm(acc, title, dtype, driver):
@@ -75,8 +76,30 @@ def test_sample_sex():
         sample_sex(other, {"sex": "unknown"})
 
 
+def test_sample_genotype():
+    """samples.genotype_includes for every sample, plus the sample's reporter
+    (samples.reporter_field) from genotype_includes_by_reporter; [] leaves a reporter
+    unlinked; a value not in the map is an error."""
+    s = GeoSample("GSM1", "x", characteristics={"reporter": "nlstdTomato\xa0"})
+    assert sample_genotype(s, {}) == ()
+    assert sample_genotype(s, {"genotype_includes": ["FBal1"]}) == ("FBal1",)
+    by = {"reporter_field": "reporter", "genotype_includes": ["FBal1"],
+          "genotype_includes_by_reporter": {"nlstdTomato": ["FBal2", "FBal1"], "nlsGFP": []}}
+    assert sample_genotype(s, by) == ("FBal1", "FBal2")
+    gfp = GeoSample("GSM2", "y", characteristics={"reporter": "nlsGFP"})
+    assert sample_genotype(gfp, by) == ("FBal1",)
+    with pytest.raises(ValueError, match="genotype_includes_by_reporter"):
+        sample_genotype(GeoSample("GSM3", "z", characteristics={"reporter": "myr::GFP"}), by)
+
+
+def test_entity_list_current():
+    """metadata/FlyBase_entity_list.txt (read by vfb-scRNAseq-gene-annotations) lists every
+    entity the project configs link: rebuild a project (scripts/build.py) after a change."""
+    assert ENTITY_LIST.read_text().split() == flybase_entity_ids()
+
+
 SAMPLES = [Sample("a_rep1", "GSM1", "SAMN1", "SS1", "VFBexp_FBtp1FBtp2", "PAM-g5", ("FBbt:00111015",),
-                  sex="female"),
+                  sex="female", genotype_includes=("FBal0368337",)),
            Sample("b_rep1", "GSM2", "SAMN2", "SS1", "VFBexp_FBtp1FBtp2")]
 IDS = {("Dataset", "GSE1"): "VFBseq_00000001", ("Sample", "GSE1:a_rep1"): "VFBseq_00000002",
        ("Sample", "GSE1:b_rep1"): "VFBseq_00000003"}
@@ -113,6 +136,10 @@ def test_entities_emit(cfg, tmp_path):
                "ClassAssertion(ObjectSomeValuesFrom(OBI:0000312 FBcv:0009018) VFBseq:00000001)"):
         assert ax in text, ax
     assert text.count("RO:0002473") == 1                       # b_rep1 has no cell type
+    # the reporter, has_genotype; no hasScRNAseqSample label (VFBquery's scRNAseq queries)
+    assert f"ClassAssertion(ObjectSomeValuesFrom(GENO:0000222 FlyBase:FBal0368337) {s})" in text
+    assert text.count("GENO:0000222 FlyBase:") == 1             # b_rep1 has none
+    assert "hasScRNAseqSample" not in text
     assert text.count("BFO:0000050 FBbt:0000701") == 1         # b_rep1: mixed sexes
     for label in ("DataSet", "BulkRNAseq_DataSet", "hasBulkRNAseq"):   # VFBquery gates on these
         assert f'AnnotationAssertion(neo_property:nodeLabel VFBseq:00000001 "{label}")' in text, label

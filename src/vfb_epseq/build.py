@@ -118,6 +118,8 @@ def entities(cfg: dict, samples: list[Sample], ids: IdLookup) -> list[dict]:
             **({"sex": SEX_ORGANISM[s.sex]} if s.sex else {}),   # none for mixed sexes
             "expression_pattern": f"vfb:{s.expression_pattern}",
             **({"cell_type": list(s.cell_types)} if s.cell_types else {}),
+            # the reporter (GENO:0000222 has_genotype, from samples.genotype_includes); the driver is the expression pattern class
+            **({"reporter": [f"FlyBase:{x}" for x in s.genotype_includes]} if s.genotype_includes else {}),
             "geo_xref": [s.gsm], **({"biosample_xref": [s.biosample]} if s.biosample else {}),
         })
     return out
