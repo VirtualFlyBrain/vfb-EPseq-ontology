@@ -29,6 +29,14 @@ samples:
   drivers: drivers.tsv
   driver_field: external driver id     # GEO characteristic naming the driver (drivers.tsv)
   driver_type_field: driver type
+  # reporter (GENO:0000222 has_genotype; the driver is the expression pattern class): GEO "intact
+  # reporter", Henry et al. 2012's UNC84-2XGFP (FlyBase P{<n>xUAS-unc-84.sfGFP}, synonyms
+  # <n>x-UAS-unc84-2XGFP), allele level as in vfb-scRNAseq
+  reporter_field: intact reporter
+  genotype_includes_by_reporter:
+    10XUAS_UNC84_attP2: [FBal0351231]    # Cele\unc-84[10xUAS.sfGFP]
+    5XUAS_UNC84_attP18: [FBal0351230]    # Cele\unc-84[5xUAS.sfGFP]
+    13XLexAop2_UNC84_attP18: []          # LexA drivers (2 samples): no 13XLexAop2 UNC84 construct in FlyBase
   # authors' cell type: the title before _d<n> (Davis 2020 supplementary table A, celltype), e.g.
   # Dm12_d1_rep1 -> Dm12, T4.T5_d1_female_rep1 -> T4.T5
   cell_types: cell_types.tsv

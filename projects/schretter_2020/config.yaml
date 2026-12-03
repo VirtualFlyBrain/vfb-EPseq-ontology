@@ -19,6 +19,12 @@ samples:
   # sex: GEO characteristic (Sex: Female)
   drivers: drivers.tsv
   driver_field: genetic driver
+  # reporters (GENO:0000222 has_genotype; the driver is the expression pattern class): "the
+  # fluorescent reporter 10XUAS-IVS-myr::GFP; 10XUAS-IVS-nls-tdTomato", GFP+ tdTom+ cells sorted
+  # (methods; GEO names only nlstdTomato)
+  genotype_includes:
+    - FBal0248301    # Avic\GFP[IVS.10xUAS.Tag:Myr(Src64B)], P{10XUAS-IVS-myr::GFP} (pJFRC12)
+    - FBal0368337    # Disc\RFP[tdTomato.10xUAS.Tag:NLS(Unk)], PBac{10xUAS-IVS-tdTomato.nls} (pJFRC105)
   cell_types: cell_types.tsv
   # bulk GEO titles: <type><line alias>_RNAseq_rep<n>, e.g. aIPgSS4_RNAseq_rep1 -> aIPg
   cell_type_pattern: '^(?P<cell_type>[A-Za-z0-9]+?)SS\d+_'

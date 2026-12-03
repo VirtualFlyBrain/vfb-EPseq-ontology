@@ -24,6 +24,9 @@ samples:
   sex: female
   drivers: drivers.tsv
   driver_field: cell type
+  # reporter (GENO:0000222 has_genotype; the driver is the expression pattern class): GEO protocol
+  # "crossed each Gal4 line to UAS-Red Stinger"
+  genotype_includes: [FBal0156731]    # Disc\RFP[DsRedT4.UAS.Tag:NLS(tra)], P{UAS-RedStinger}
   cell_types: cell_types.tsv
   # GEO titles: <type>_RNASeq, e.g. Tm1_T1_RNASeq -> Tm1_T1
   cell_type_pattern: '^(?P<cell_type>.+)_RNASeq$'

@@ -21,6 +21,16 @@ samples:
   # sex: GEO characteristic (Sex: Female)
   drivers: drivers.tsv
   driver_field: genetic driver
+  # reporter (GENO:0000222 has_genotype; the driver is the expression pattern class), from GEO's
+  # per-sample "reporter"; the paper and its supplementary files do not name the RNA-seq reporters
+  # (curator 2026-12-03: link only the unambiguous one)
+  reporter_field: reporter
+  genotype_includes_by_reporter:
+    # FlyBase synonym pJFRC105-10XUAS-IVS-nlstdTomato; the Janelia construct Schretter 2020 names
+    nlstdTomato: [FBal0368337]    # Disc\RFP[tdTomato.10xUAS.Tag:NLS(Unk)], PBac{10xUAS-IVS-tdTomato.nls}
+    nlsGFP: []        # ambiguous: many UAS nls-GFP constructs (pJFRC32 only in the paper's histology)
+    unc84-GFP: []     # ambiguous: Henry et al. 2012's 3x / 5x / 10xUAS UNC84-2XGFP
+    myr::GFP: []      # conflicting: the titles of these samples say mCD8::GFP
   cell_types: cell_types.tsv
   # GEO titles: <PID>_<cell type>_<driver>_<reporter>_..., e.g. 20_1_1_KC-γ_MB623C_nlstdTomato_F_FACS_2500-cells
   cell_type_pattern: '_(?P<cell_type>[^_]+)_{driver}_'
