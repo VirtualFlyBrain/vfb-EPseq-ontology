@@ -34,7 +34,7 @@ previously by BioProject). The vfb-k8s `epseq-publish` Argo workflow (run on dem
 unzipped as `VFB_EPseq_exp_<project>_<n>.owl`:
 
     argo -n pipeline submit --from wftmpl/epseq-publish -p layout=project \
-      -p projects="davis_2020 aso_2019 schretter_2020 sapiro_2019 konstantinides_2018 shih_2019 cypranowska_2025_gse301255 cypranowska_2025_gse250462"
+      -p projects="davis_2020 aso_2019 schretter_2020 sapiro_2019 konstantinides_2018 shih_2019 cypranowska_2025_gse301255 cypranowska_2025_gse250462 ozel_2021"
 
 The next data release loads them. collectdata's `vfb_fullontologies.txt` matches
 `VFB_EPseq_metadata_*`; the dumps `PDB_EXTERNAL_ONTS` and vfb-data-release globs match
@@ -396,3 +396,29 @@ PRJNA1284346; 9 samples, 5 loaded) and GSE250462 (Rbp, unc-13; PRJNA1054107; 12 
   57,588 expression axioms, 14,336 genes; GSE250462 8 entities (VFBseq_00003734-00003740), 59,557 axioms,
   13,410 genes. `FBgn_list.txt` grows by 17 genes (17,600 -> 17,617); `FlyBase_entity_list.txt` gains
   FBal0267792.
+
+## Özel 2021 (`ozel_2021`; ids minted, not yet released)
+
+GEO GSE142788 (BioProject PRJNA598341; SubSeries of GSE142789), FBrf0247762, Nature 589:88. No licence stated
+(PMC author manuscript), so the standard CC BY 4.0. 12 GEO samples; 6 loaded. The bulk companion to the paper's
+optic lobe scRNA-seq atlas (not in VFB).
+
+- **Method / tissue / stage:** GAL4 > UAS-RedStinger, dissected brains dissociated and labelled nuclei
+  FACS-sorted, as Konstantinides 2018 (same lab): adult brain (FBbt:00003624), adult (within 3 days of
+  eclosion), female (methods).
+- **Drivers** (GEO `cell type`): the paper's methods name "Pm2-Gal4 (Bl stock no. 50240)" = P{GMR45F12-GAL4}
+  (FBtp0060457) and "T4-Gal4 (VT stock no. 37588)" = P{VT037588-GAL4} (FBtp0093367), both curated by FlyBase for
+  the paper (whose expression curation puts them in Pm2 and T4).
+- **Left out:** the pan-neuronal (Elav, 3) and pan-glial (Repo, 3) samples: the paper names no line for
+  either and FlyBase links none to it, as Konstantinides 2018's Elav.
+- **Cell types:** T4 -> *T4 neuron* (as Davis), Pm2 -> *proximal medullary amacrine neuron Pm2*.
+- **Reporter:** UAS-RedStinger (FBal0156731), as Konstantinides 2018.
+- **Expression:** GEO `NormalizedBulk.csv`, integer HTSeq gene counts (35-58 M per sample; raw or
+  size-factor normalised, which give the same CPM), scaled to CPM; columns from the titles
+  (`T4_1_RNAseq` -> `T4_1`). Keyed by gene name in Ensembl 81 / BDGP6, mapped to FBgn through that GTF
+  (`expression.gene_names_gtf`, comma-separated: `expression.delimiter`). Seven names a spreadsheet mangled
+  are restored (`expression.gene_name_fixes`): Sep-01/02/04/05 -> Sep1/2/4/5, Dec-01 -> dec-1, PP2A-B_ ->
+  PP2A-B', beta_COP -> beta'COP (each one gene in Ensembl 81, not otherwise in the table). Gene ids
+  (FB2026_03): 244 retired ids replaced, 9 split dropped, 8 merges summed (HTSeq counts each read once).
+- Build: 8 entities (VFBseq_00003741-00003747), 60,611 expression axioms, 12,301 genes. `FBgn_list.txt`
+  unchanged.
