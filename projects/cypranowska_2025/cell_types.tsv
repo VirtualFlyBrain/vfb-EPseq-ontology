@@ -1,0 +1,4 @@
+# Authors' cell type (GEO "cell type", samples.cell_type_field) -> FBbt. Type I motor neurons (titles, paper: Ib + Is):
+# FBbt has type Ib motor neuron but no type I or larval type I class, so the general larval term (no request made).
+author_cell_type	cell_type	label	note
+motor neuron	FBbt:00007675	embryonic/larval motor neuron	type I motor neurons (OK6, "a type I MN-specific Gal4 driver"); no FBbt type I motor neuron class

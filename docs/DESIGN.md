@@ -34,7 +34,7 @@ previously by BioProject). The vfb-k8s `epseq-publish` Argo workflow (run on dem
 unzipped as `VFB_EPseq_exp_<project>_<n>.owl`:
 
     argo -n pipeline submit --from wftmpl/epseq-publish -p layout=project \
-      -p projects="davis_2020 aso_2019 schretter_2020 sapiro_2019 konstantinides_2018 shih_2019"
+      -p projects="davis_2020 aso_2019 schretter_2020 sapiro_2019 konstantinides_2018 shih_2019 cypranowska_2025"
 
 The next data release loads them. collectdata's `vfb_fullontologies.txt` matches
 `VFB_EPseq_metadata_*`; the dumps `PDB_EXTERNAL_ONTS` and vfb-data-release globs match
@@ -93,7 +93,8 @@ pattern class).
 ## Drivers and cell types (all projects)
 
 - **Driver -> VFBexp class** (`drivers.tsv`, keyed by the GEO characteristic
-  `samples.driver_field`). A split line can match several VFBexp classes: the same AD in
+  `samples.driver_field`, or by the `driver` group of `samples.driver_pattern` on the title where
+  no characteristic names the driver). A split line can match several VFBexp classes: the same AD in
   attP40 (`P{}`) and VK00027 (`PBac{}`), FBcos with the halves swapped, or later combined
   constructs. Take the line's AD and DBD insertions from Janelia's combinations file
   (`flylight-split-gal4-curation` `data/flylight_combination_lines_VFB.tsv`) and check them
@@ -360,3 +361,30 @@ lines x 2 biological replicates); all loaded.
   (FB2026_03): 126 retired ids replaced, 3 split dropped, 3 merges summed (kallisto assigns each read once).
 - Build: 16 entities (VFBseq_00003707-00003721), 130,407 expression axioms, 12,949 genes.
   `FBgn_list.txt` grows by 1 gene (17,599 -> 17,600).
+
+## Cypranowska 2025 (`cypranowska_2025`; ids minted, not yet released)
+
+GEO GSE301255 (BioProject PRJNA1284346), FBrf0262952, PNAS 122:e2322714122, CC BY 4.0. 9 GEO samples;
+5 loaded. The first larval and first VNC dataset.
+
+- **Method / tissue / stage:** OK6-GAL4 > UAS-mCherry-NLS (+ UAS-Dcr2); third instar larval ventral nerve
+  cords dissected and dissociated, mCherry+ cells FACS-sorted: *larval ventral nerve cord* (FBbt:00001102),
+  *third instar larval stage* (FBdv:00005339); larvae not sexed (mixed).
+- **Samples:** the paper's cac RNAi series. Only the 5 empty-attP2 controls are loaded (curator
+  2026-12-04); the 4 cac knockdowns (GEO `genotype: cac knockdown`) are left out as a perturbation of the
+  captured cells. The paper's other series, GSE250462 (Rbp / unc-13 RNAi), has 6 other control libraries
+  (no column matches any here); not loaded.
+- **Driver:** no GEO characteristic names it, so from the title (`samples.driver_pattern`): OK6 =
+  P{GawB}OK6 (FBti0023258), `VFBexp_FBti0023258`. FlyBase has no feature curation of the paper yet.
+- **Cell type:** GEO `cell type: motor neuron`; the paper's type I motor neurons (Ib + Is) have no FBbt
+  class (only *type Ib motor neuron*), so *embryonic/larval motor neuron* (FBbt:00007675); no request made.
+- **Reporter:** UAS-mCherry-NLS, BDSC 38424 (P{UAS-mCherry.NLS}3) -> Disc\RFP[mCherry.UAS.Tag:NLS(Unk)]
+  (FBal0267792). UAS-Dcr2 not linked (reporters only for now).
+- **Expression:** GEO `raw_counts.txt`, featureCounts gene counts (dm6 + the pUAST-mCherry-NLS vector),
+  `flybase_id` then one column per library (`expression.symbol_column: false`); the `mcherry` row skipped.
+  Counts scaled to CPM. Columns by GSM (`expression.sample_columns`): GEO's column name for bio rep 5 is a
+  typo (OK6-ATTP2-206, rep 4's); its library name and per-sample file are OK6-ATTP2-208, which matches that
+  column in every gene. Gene ids (FB2026_03): 130 retired ids replaced, 3 split and 1 withdrawn dropped,
+  5 merges summed.
+- Build: 7 entities (VFBseq_00003722-00003727), 57,588 expression axioms, 14,336 genes. `FBgn_list.txt`
+  grows by 11 genes (17,600 -> 17,611); `FlyBase_entity_list.txt` gains FBal0267792.

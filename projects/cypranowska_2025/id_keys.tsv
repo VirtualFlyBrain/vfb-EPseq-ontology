@@ -1,0 +1,7 @@
+entity_type	natural_key	label	accession
+Dataset	GSE301255	Bulk RNA-seq data from Cypranowska (2025)	GSE301255
+Sample	GSE301255:OK6>mCherry-NLS,empty(attP2) type I MNs, bio rep 1	OK6>mCherry-NLS,empty(attP2) type I MNs, bio rep 1	SAMN49720645
+Sample	GSE301255:OK6>mCherry-NLS,empty(attP2) type I MNs, bio rep 2	OK6>mCherry-NLS,empty(attP2) type I MNs, bio rep 2	SAMN49720644
+Sample	GSE301255:OK6>mCherry-NLS,empty(attP2) type I MNs, bio rep 3	OK6>mCherry-NLS,empty(attP2) type I MNs, bio rep 3	SAMN49720643
+Sample	GSE301255:OK6>mCherry-NLS,empty(attP2) type I MNs, bio rep 4	OK6>mCherry-NLS,empty(attP2) type I MNs, bio rep 4	SAMN49720642
+Sample	GSE301255:OK6>mCherry-NLS,empty(attP2) type I MNs, bio rep 5	OK6>mCherry-NLS,empty(attP2) type I MNs, bio rep 5	SAMN49720641

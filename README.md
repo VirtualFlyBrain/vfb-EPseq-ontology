@@ -25,6 +25,7 @@ dropped, with its config, mappings and output files. Once it is live its id is f
 | `sapiro_2019` (not yet released) | Sapiro et al. 2019 (FBrf0241444), INTACT RNA-seq of nuclei from 10 GAL4-labelled neuronal populations | GEO GSE113661 / BioProject PRJNA453551 | 30 | 10 |
 | `konstantinides_2018` (not yet released) | Konstantinides et al. 2018 (FBrf0239558), bulk RNA-seq of FACS-sorted optic lobe neuron types | GEO GSE103772 / BioProject PRJNA406954 | 54 | 18 |
 | `shih_2019` (not yet released) | Shih et al. 2019 (FBrf0241144), TAPIN-seq of the seven Kenyon cell subtypes | GEO GSE119629 / BioProject PRJNA489789 | 14 | 7 |
+| `cypranowska_2025` (not yet released) | Cypranowska et al. 2025 (FBrf0262952), FACS-sorted larval type I motor neurons (controls of an RNAi study) | GEO GSE301255 / BioProject PRJNA1284346 | 5 | 1 |
 
 ## Outputs
 

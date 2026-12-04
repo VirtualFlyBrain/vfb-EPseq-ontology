@@ -1,0 +1,58 @@
+# Cypranowska et al. 2025 (PNAS 122:e2322714122), FACS-sorted larval type I motor neurons (OK6-GAL4 >
+# UAS-mCherry-NLS) from dissected third instar ventral nerve cords. GSE301255 is the paper's cac RNAi
+# series: only the 5 empty-attP2 controls are loaded (curator 2026-12-04); the 4 cac knockdowns are left
+# out. The paper's other series (GSE250462: Rbp / unc-13 RNAi, 6 other control libraries) is not loaded.
+# Not in a VFB release yet, so still open to change (docs/DESIGN.md).
+project: cypranowska_2025
+source:
+  geo_series: GSE301255
+  bioproject: PRJNA1284346
+  publication: FlyBase:FBrf0262952
+  first_author: Cypranowska
+  year: 2025
+dataset:
+  label_prefix: Bulk RNA-seq data from   # -> "Bulk RNA-seq data from Cypranowska (2025)"; FACS in the description
+  assay_type: FBcv:0009018    # cell type-specific RNA-sequencing analysis
+  title: Effect of RNAi-mediated knockdown of cac on gene expression in motor neurons of Drosophila melanogaster third instar larva
+  licence: CC-BY-4.0          # PNAS, CC BY (Europe PMC)
+samples:
+  # GEO tissue "ventral nerve cord"; "dissecting the ventral nerve cords, dissociating the cells" (paper)
+  tissue: FBbt:00001102       # larval ventral nerve cord
+  stage: FBdv:00005339        # third instar larval stage
+  # larvae were not sexed (no sex in GEO or the paper)
+  sex: mixed
+  drivers: drivers.tsv
+  # no GEO characteristic names the driver; the title does: "OK6>mCherry-NLS,empty(attP2) type I MNs, bio rep 1"
+  driver_pattern: '^(?P<driver>[^>]+)>'
+  # GEO "genotype": WT (empty attP2 control) / cac knockdown; only the controls are loaded
+  driver_type_field: genotype
+  exclude_driver_types:
+    cac knockdown: >-
+      cac RNAi in the captured cells (UAS-cac RNAi, TRiP.JF02572): a perturbation, not wild-type expression;
+      only the empty-attP2 controls are loaded (curator 2026-12-04)
+  # reporter (GENO:0000222 has_genotype; the driver is the expression pattern class): UAS-mCherry-NLS,
+  # BDSC 38424 (paper methods), w[*]; P{UAS-mCherry.NLS}3. UAS-Dcr2 (BDSC 24646) is also in the genotype,
+  # but only the reporter is linked for now (docs/DESIGN.md Genotype).
+  genotype_includes: [FBal0267792]    # Disc\RFP[mCherry.UAS.Tag:NLS(Unk)]
+  # authors' cell type: GEO "cell type" (motor neuron); the titles and paper say type I motor neurons
+  cell_types: cell_types.tsv
+  cell_type_field: cell type
+expression:
+  # GEO supplementary raw_counts.txt: featureCounts gene counts (dm6 + pUAST-mCherry-NLS; FBgn row names
+  # and an mcherry row, skipped), one column per library. Counts only, so scaled to CPM.
+  tpm_file: GSE301255_raw_counts.txt.gz
+  symbol_column: false        # flybase_id, then the libraries
+  # columns by GSM: GEO's "Column name in raw_counts.txt" for bio rep 5 (GSM9078881) says OK6-ATTP2-206, a
+  # typo: its library name and per-sample featureCounts file are OK6-ATTP2-208, and that file matches the
+  # OK6-ATTP2-208 column in all 17,738 genes (OK6-ATTP2-206 is bio rep 4's).
+  sample_columns:
+    GSM9078877: OK6-ATTP2-202
+    GSM9078878: OK6-ATTP2-204
+    GSM9078879: OK6-ATTP2-205
+    GSM9078880: OK6-ATTP2-206
+    GSM9078881: OK6-ATTP2-208
+  normalise: cpm
+  # featureCounts counts each read at most once, so merged genes' counts add up
+  merged_genes: sum
+  value: CPM
+  samples_per_file: 100

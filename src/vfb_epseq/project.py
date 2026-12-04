@@ -121,6 +121,16 @@ def _author_cell_type(sc: dict, s, driver: str) -> str | None:
     return m.group("cell_type").strip() if m else None
 
 
+def _driver_id(s, sc: dict) -> str:
+    """The sample's driver name: the GEO characteristic samples.driver_field, or, where no
+    characteristic names it, the `driver` group of samples.driver_pattern matched against
+    the title ('' if neither gives one; a missing driver stops select_samples)."""
+    if sc.get("driver_field"):
+        return (s.characteristic(sc["driver_field"]) or "").strip()
+    m = re.search(sc["driver_pattern"], s.title)
+    return m.group("driver").strip() if m else ""
+
+
 SEXES = ("female", "male", "mixed")
 
 
@@ -211,7 +221,7 @@ def _replicate_samples(s, sc: dict, table) -> list[tuple[str, str, str, str | No
     replicate, so no values are combined."""
     if table is None:
         raise ValueError(f"{s.accession}: samples.replicate_columns needs the expression table")
-    driver = (s.characteristic(sc["driver_field"]) or "").strip()
+    driver = _driver_id(s, sc)
     author = _author_cell_type(sc, s, driver)
     if author is None:
         return [("", "", driver, None)]          # reported as a missing author cell type
@@ -225,7 +235,8 @@ def _replicate_samples(s, sc: dict, table) -> list[tuple[str, str, str, str | No
 def select_samples(series: GeoSeries, cfg: dict, table=None) -> tuple[list[Sample], list[dict]]:
     """(samples to load, [{title, gsm, reason}] left out), in GEO order.
 
-    The driver is the GEO characteristic samples.driver_field; samples whose
+    The driver is the GEO characteristic samples.driver_field (or samples.driver_pattern
+    on the title, `_driver_id`); samples whose
     samples.driver_type_field value is in exclude_driver_types are left out. With
     samples.cell_types, each sample's author cell type (from its title) is mapped to FBbt.
     A GEO sample in samples.libraries pools several libraries, each with its own table
@@ -250,7 +261,7 @@ def select_samples(series: GeoSeries, cfg: dict, table=None) -> tuple[list[Sampl
         elif sc.get("replicate_columns"):
             parts = _replicate_samples(s, sc, table)
         else:
-            parts = [("", columns.get(s.accession, ""), (s.characteristic(sc["driver_field"]) or "").strip(), None)]
+            parts = [("", columns.get(s.accession, ""), _driver_id(s, sc), None)]
         sex = sample_sex(s, sc)
         genotype = sample_genotype(s, sc)
         for library, column, driver_id, author in parts:
