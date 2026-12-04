@@ -149,16 +149,32 @@ class TpmTable:
     meta: dict[str, list] = field(default_factory=dict)
 
 
-def _read_text(path: Path, symbol_column: bool = True) -> TpmTable:
-    """Tab-separated (gzipped) genes x samples: gene id, symbol, then one column per
-    sample; or gene id then one column per sample (the id stands for the symbol), where
-    the header has one field fewer than the rows (R's write.table, row names = gene ids)
-    or `symbol_column` is false (`expression.symbol_column: false`).
-    Non-gene rows (e.g. ERCC spike-ins) are skipped."""
+def _read_text(path: Path, symbol_column: bool = True, delimiter: str = "\t",
+               gene_names_gtf: str | None = None, gene_name_fixes: dict | None = None) -> TpmTable:
+    """Delimited (gzipped) genes x samples (`expression.delimiter`, default tab): gene id,
+    symbol, then one column per sample; or gene id then one column per sample (the id
+    stands for the symbol), where the header has one field fewer than the rows (R's
+    write.table, row names = gene ids) or `symbol_column` is false
+    (`expression.symbol_column: false`). With `gene_names_gtf` (a URL; `expression.gene_names_gtf`),
+    the first column is gene names, mapped to the GTF's gene ids (the annotation the authors
+    counted against), the name kept as the symbol; HTSeq's `__` summary rows are skipped and
+    any other name not in the GTF stops the read. `gene_name_fixes`
+    (`expression.gene_name_fixes`) restores names a spreadsheet mangled ({"Sep-01": "Sep1"}). Non-gene rows (e.g. ERCC spike-ins) are skipped."""
     with gzip.open(path, "rt") as fh:
-        rows = csv.reader(fh, delimiter="\t")
+        rows = csv.reader(fh, delimiter=delimiter)
         header = next(rows)
-        body = [r for r in rows if r[0].startswith("FBgn")]
+        body = list(rows)
+    if gene_names_gtf:
+        from vfb_epseq.project import cached_url
+        names = gtf_gene_ids(cached_url(gene_names_gtf))
+        fixes = gene_name_fixes or {}
+        body = [[fixes.get(r[0], r[0]), *r[1:]] for r in body if not r[0].startswith("__")]
+        unknown = [r[0] for r in body if r[0] not in names]
+        if unknown:
+            raise ValueError(f"gene names not in {gene_names_gtf}: {unknown[:10]} ({len(unknown)})")
+        cols = header[1:] if len(header) == len(body[0]) else header
+        return TpmTable(cols, [(names[r[0]], r[0], r[1:]) for r in body if names[r[0]].startswith("FBgn")])
+    body = [r for r in body if r[0].startswith("FBgn")]
     if body and len(header) == len(body[0]) - 1:
         return TpmTable(header, [(r[0], r[0], r[1:]) for r in body])
     if not symbol_column:
@@ -274,7 +290,8 @@ def read_tpm(cfg: dict, path: Path) -> TpmTable:
         return _read_xlsx(path, x["xlsx"])
     if path.suffix == ".tar":
         return _read_tar(path, x["tar"], cfg)
-    return _read_text(path, x.get("symbol_column", True))
+    return _read_text(path, x.get("symbol_column", True), x.get("delimiter", "\t"), x.get("gene_names_gtf"),
+                      x.get("gene_name_fixes"))
 
 
 def tpm_features(table: TpmTable) -> list[tuple[str, str]]:

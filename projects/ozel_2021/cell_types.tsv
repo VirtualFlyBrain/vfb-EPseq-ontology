@@ -1,0 +1,4 @@
+# Authors' cell type (GEO "cell type", samples.cell_type_field) -> FBbt type, as Davis 2020 for T4.
+author_cell_type	cell_type	label	note
+T4	FBbt:00003731	T4 neuron	
+Pm2	FBbt:00003835	proximal medullary amacrine neuron Pm2	

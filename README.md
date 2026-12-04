@@ -27,6 +27,7 @@ dropped, with its config, mappings and output files. Once it is live its id is f
 | `shih_2019` (not yet released) | Shih et al. 2019 (FBrf0241144), TAPIN-seq of the seven Kenyon cell subtypes | GEO GSE119629 / BioProject PRJNA489789 | 14 | 7 |
 | `cypranowska_2025_gse301255` (not yet released) | Cypranowska et al. 2025 (FBrf0262952), FACS-sorted larval type I motor neurons: controls of the cac RNAi experiment | GEO GSE301255 / BioProject PRJNA1284346 | 5 | 1 |
 | `cypranowska_2025_gse250462` (not yet released) | Cypranowska et al. 2025 (FBrf0262952), as above: controls of the Rbp and unc-13 RNAi experiment | GEO GSE250462 / BioProject PRJNA1054107 | 6 | 1 |
+| `ozel_2021` (not yet released) | Özel et al. 2021 (FBrf0247762), bulk RNA-seq of FACS-sorted T4 and Pm2 optic lobe neurons | GEO GSE142788 / BioProject PRJNA598341 | 6 | 2 |
 
 ## Outputs
 

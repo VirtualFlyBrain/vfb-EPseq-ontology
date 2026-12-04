@@ -99,6 +99,25 @@ def test_read_text_symbol_column(tmp_path):
     assert table.rows == [("FBgn1", "FBgn1", ["1", "2"])]
 
 
+def test_read_text_gene_names(tmp_path, monkeypatch):
+    """A CSV keyed by gene name, mapped through a GTF (expression.gene_names_gtf), with
+    spreadsheet-mangled names restored (gene_name_fixes) and HTSeq summary rows skipped;
+    an unknown name stops the read."""
+    gtf = tmp_path / "g.gtf.gz"
+    with gzip.open(gtf, "wt") as fh:
+        fh.write('#!\n2L\tx\tgene\t1\t2\t.\t+\t.\tgene_id "FBgn1"; gene_name "Sep1";\n'
+                 '2L\tx\tgene\t3\t4\t.\t+\t.\tgene_id "FBgn2"; gene_name "abc";\n')
+    monkeypatch.setattr("vfb_epseq.project.cached_url", lambda url: gtf)
+    path = tmp_path / "counts.csv.gz"
+    with gzip.open(path, "wt") as fh:
+        fh.write("Gene,A,B\nSep-01,1,2\nabc,3,4\n__no_feature,9,9\n")
+    table = build._read_text(path, delimiter=",", gene_names_gtf="u", gene_name_fixes={"Sep-01": "Sep1"})
+    assert table.columns == ["A", "B"]
+    assert table.rows == [("FBgn1", "Sep1", ["1", "2"]), ("FBgn2", "abc", ["3", "4"])]
+    with pytest.raises(ValueError, match="Sep-01"):
+        build._read_text(path, delimiter=",", gene_names_gtf="u")
+
+
 def test_sample_sex():
     """GEO's sex characteristic, else the title (sex_pattern), else samples.sex;
     mixed -> ''; none -> an error."""

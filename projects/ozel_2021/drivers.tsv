@@ -1,0 +1,7 @@
+# GEO "cell type" (samples.driver_field) -> VFB expression pattern class. From the paper's methods ("Pm2-Gal4 (Bl stock
+# no. 50240), T4-Gal4 (VT stock no. 37588)"), both curated by FlyBase for FBrf0247762. Checked against VFB 2026-12-04.
+driver	expression_pattern	note
+T4	VFBexp_FBtp0093367	P{VT037588-GAL4} (VDRC v205893)
+Pm2	VFBexp_FBtp0060457	P{GMR45F12-GAL4} (BDSC 50240)
+neurons		not loaded: Elav-Gal4 pan-neuronal control; the paper names no line and FlyBase links none to it
+glia		not loaded: Repo-Gal4 pan-glial control; the paper names no line and FlyBase links none to it

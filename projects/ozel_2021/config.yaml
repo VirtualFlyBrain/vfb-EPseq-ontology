@@ -1,0 +1,54 @@
+# Özel et al. 2021 (Nature 589:88), bulk RNA-seq of FACS-sorted adult optic lobe neurons, the companion bulk
+# series (GSE142788, SubSeries of GSE142789) to the paper's scRNA-seq atlas: T4 and Pm2 (3 replicates each),
+# sorted as in Konstantinides 2018 (same lab). The pan-neuronal (Elav) and pan-glial (Repo) samples are left
+# out: the paper names no line for either and FlyBase links none to it (as Konstantinides 2018's Elav).
+# Not in a VFB release yet, so still open to change (docs/DESIGN.md).
+project: ozel_2021
+source:
+  geo_series: GSE142788
+  bioproject: PRJNA598341
+  publication: FlyBase:FBrf0247762
+  first_author: Özel
+  year: 2021
+dataset:
+  label_prefix: Bulk RNA-seq data from   # -> "Bulk RNA-seq data from Özel (2021)"
+  assay_type: FBcv:0009018    # cell type-specific RNA-sequencing analysis
+  licence: CC-BY-4.0          # none stated with the data (Nature; PMC author manuscript): the standard CC BY
+  title: Neuronal diversity and convergence in a visual system developmental atlas (bulk RNA-seq)
+samples:
+  # GAL4 > UAS-RedStinger nuclei; dissected brains dissociated and labelled cells FACS-sorted (GEO extract
+  # protocol; methods "as previously described", Konstantinides 2018); "dissected within 3 days of eclosion"
+  tissue: FBbt:00003624
+  stage: FBdv:00005369
+  # "All sequencing experiments in this study were performed with female D. melanogaster" (methods)
+  sex: female
+  drivers: drivers.tsv
+  driver_field: cell type
+  # reporter (GENO:0000222 has_genotype; the driver is the expression pattern class): "crossed each Gal4
+  # line to UAS-Red Stinger" (GEO extract protocol; methods), as Konstantinides 2018
+  genotype_includes: [FBal0156731]    # Disc\RFP[DsRedT4.UAS.Tag:NLS(tra)], P{UAS-RedStinger}
+  cell_types: cell_types.tsv
+  cell_type_field: cell type
+expression:
+  # GEO supplementary NormalizedBulk.csv: integer HTSeq gene counts (GEO data processing; 35-58 M per sample,
+  # raw or size-factor normalised, which give the same CPM), keyed by gene name in Ensembl 81 / BDGP6, mapped
+  # to FBgn through that GTF; columns T4_1 ... from the GEO titles (T4_1_RNAseq)
+  tpm_file: GSE142788_NormalizedBulk.csv.gz
+  delimiter: ','
+  gene_names_gtf: https://ftp.ensembl.org/pub/release-81/gtf/drosophila_melanogaster/Drosophila_melanogaster.BDGP6.81.gtf.gz
+  # names a spreadsheet mangled (dates; apostrophes as underscores): each original is one gene in Ensembl 81
+  # and not otherwise in the table
+  gene_name_fixes:
+    Sep-01: Sep1
+    Sep-02: Sep2
+    Sep-04: Sep4
+    Sep-05: Sep5
+    Dec-01: dec-1
+    PP2A-B_: "PP2A-B'"
+    beta_COP: "beta'COP"
+  sample_column: '(?P<column>.+)_RNAseq$'
+  normalise: cpm
+  # HTSeq (union mode) counts each read at most once, so merged genes' counts add up
+  merged_genes: sum
+  value: CPM
+  samples_per_file: 100
