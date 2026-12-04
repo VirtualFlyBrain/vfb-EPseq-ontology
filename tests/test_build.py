@@ -59,6 +59,23 @@ def test_select_samples_cell_types(cfg):
         select_samples(series, cfg)
 
 
+def test_select_samples_cell_type_field(cfg):
+    """The author cell type from a GEO characteristic (samples.cell_type_field), matched by
+    cell_type_pattern where set, else taken whole."""
+    (cfg["_dir"] / "cell_types.tsv").write_text(
+        "author_cell_type\tcell_type\tlabel\tnote\ngamma.d\tFBbt:00110932\t\t\n")
+    gsm = _gsm("GSM1", "MB607_rep1", "single", "SS1")
+    gsm.characteristics["cell type"] = "Kenyon cell subtype gamma.d"
+    series = GeoSeries("GSE1", samples=[gsm])
+    cfg["samples"].update(cell_types="cell_types.tsv", cell_type_field="cell type",
+                          cell_type_pattern=r"^Kenyon cell subtype (?P<cell_type>\S+)$")
+    keep, _ = select_samples(series, cfg)
+    assert [(s.author_cell_type, s.cell_types) for s in keep] == [("gamma.d", ("FBbt:00110932",))]
+    del cfg["samples"]["cell_type_pattern"]
+    with pytest.raises(ValueError, match="Kenyon cell subtype gamma.d"):
+        select_samples(series, cfg)
+
+
 def test_sample_sex():
     """GEO's sex characteristic, else the title (sex_pattern), else samples.sex;
     mixed -> ''; none -> an error."""
