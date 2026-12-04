@@ -26,8 +26,14 @@ KEY_COLUMNS = ["entity_type", "natural_key", "label", "accession"]
 
 
 def _cite(cfg: dict) -> tuple[str, str]:
+    """The citation in the Dataset label ("Davis (2020)") and appended to Sample labels
+    (" (Davis 2020)"); with `source.label_accession`, the GEO series too ("Cypranowska (2025),
+    GSE301255", " (Cypranowska 2025, GSE301255)"), for a paper with several series whose
+    labels would otherwise clash."""
     src = cfg["source"]
-    return f"{src['first_author']} ({src['year']})", f" ({src['first_author']} {src['year']})"
+    acc = f", {src['geo_series']}" if src.get("label_accession") else ""
+    return (f"{src['first_author']} ({src['year']}){acc}",
+            f" ({src['first_author']} {src['year']}{acc})")
 
 
 def dataset_label(cfg: dict) -> str:
@@ -143,10 +149,11 @@ class TpmTable:
     meta: dict[str, list] = field(default_factory=dict)
 
 
-def _read_text(path: Path) -> TpmTable:
+def _read_text(path: Path, symbol_column: bool = True) -> TpmTable:
     """Tab-separated (gzipped) genes x samples: gene id, symbol, then one column per
-    sample; or, where the header has one field fewer than the rows (R's write.table, row
-    names = gene ids), gene id then one column per sample (the id stands for the symbol).
+    sample; or gene id then one column per sample (the id stands for the symbol), where
+    the header has one field fewer than the rows (R's write.table, row names = gene ids)
+    or `symbol_column` is false (`expression.symbol_column: false`).
     Non-gene rows (e.g. ERCC spike-ins) are skipped."""
     with gzip.open(path, "rt") as fh:
         rows = csv.reader(fh, delimiter="\t")
@@ -154,6 +161,8 @@ def _read_text(path: Path) -> TpmTable:
         body = [r for r in rows if r[0].startswith("FBgn")]
     if body and len(header) == len(body[0]) - 1:
         return TpmTable(header, [(r[0], r[0], r[1:]) for r in body])
+    if not symbol_column:
+        return TpmTable(header[1:], [(r[0], r[0], r[1:]) for r in body])
     return TpmTable(header[2:], [(r[0], r[1], r[2:]) for r in body])
 
 
@@ -265,7 +274,7 @@ def read_tpm(cfg: dict, path: Path) -> TpmTable:
         return _read_xlsx(path, x["xlsx"])
     if path.suffix == ".tar":
         return _read_tar(path, x["tar"], cfg)
-    return _read_text(path)
+    return _read_text(path, x.get("symbol_column", True))
 
 
 def tpm_features(table: TpmTable) -> list[tuple[str, str]]:

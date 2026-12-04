@@ -76,6 +76,29 @@ def test_select_samples_cell_type_field(cfg):
         select_samples(series, cfg)
 
 
+def test_select_samples_driver_pattern(cfg):
+    """With no driver characteristic, the driver comes from the title (samples.driver_pattern)."""
+    del cfg["samples"]["driver_field"]
+    cfg["samples"]["driver_pattern"] = r"^(?P<driver>[^>]+)>"
+    series = GeoSeries("GSE1", samples=[_gsm("GSM1", "SS1>mCherry, bio rep 1", "single", ""),
+                                        _gsm("GSM2", "SS9>mCherry, bio rep 1", "single", "")])
+    with pytest.raises(ValueError, match="SS9"):
+        select_samples(series, cfg)
+    series.samples.pop()
+    keep, _ = select_samples(series, cfg)
+    assert [(s.driver_id, s.expression_pattern) for s in keep] == [("SS1", "VFBexp_FBtp1FBtp2")]
+
+
+def test_read_text_symbol_column(tmp_path):
+    """A table of gene id then samples, with a full header (expression.symbol_column: false)."""
+    path = tmp_path / "counts.txt.gz"
+    with gzip.open(path, "wt") as fh:
+        fh.write("flybase_id\tA\tB\nFBgn1\t1\t2\nmcherry\t5\t6\n")
+    table = build._read_text(path, symbol_column=False)
+    assert table.columns == ["A", "B"]
+    assert table.rows == [("FBgn1", "FBgn1", ["1", "2"])]
+
+
 def test_sample_sex():
     """GEO's sex characteristic, else the title (sex_pattern), else samples.sex;
     mixed -> ''; none -> an error."""
@@ -127,6 +150,13 @@ def test_keys_and_labels(cfg):
     assert rows[0] == {"entity_type": "Dataset", "natural_key": "GSE1",
                        "label": "TAPIN-seq data from Davis (2020)", "accession": "GSE1"}
     assert rows[1]["natural_key"] == "GSE1:a_rep1" and rows[1]["accession"] == "SAMN1"
+
+
+def test_labels_with_accession(cfg):
+    """source.label_accession appends the GEO series to the Dataset and Sample labels."""
+    cfg["source"]["label_accession"] = True
+    assert build.dataset_label(cfg) == "TAPIN-seq data from Davis (2020), GSE1"
+    assert build.sample_label(cfg, SAMPLES[0]) == "a_rep1 (Davis 2020, GSE1)"
 
 
 def test_missing_id(cfg):

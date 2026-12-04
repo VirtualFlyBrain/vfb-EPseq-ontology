@@ -1,0 +1,64 @@
+# Cypranowska et al. 2025 (PNAS 122:e2322714122), FACS-sorted larval type I motor neurons (OK6-GAL4 >
+# UAS-mCherry-NLS) from dissected third instar ventral nerve cords. GSE250462 is the paper's Rbp and unc-13
+# RNAi series: only the 6 empty-attP2 controls are loaded (curator 2026-12-04); the 6 knockdowns are left
+# out. The paper's cac RNAi series (GSE301255) is project cypranowska_2025_gse301255: same genotype and
+# methods, other libraries, kept as a separate dataset (curator 2026-12-04).
+# Not in a VFB release yet, so still open to change (docs/DESIGN.md).
+project: cypranowska_2025_gse250462
+source:
+  geo_series: GSE250462
+  bioproject: PRJNA1054107
+  publication: FlyBase:FBrf0262952
+  first_author: Cypranowska
+  year: 2025
+  # two series from one paper, with identically titled control samples: the series in every label
+  label_accession: true
+dataset:
+  label_prefix: Bulk RNA-seq data from   # -> "Bulk RNA-seq data from Cypranowska (2025), GSE250462"
+  assay_type: FBcv:0009018    # cell type-specific RNA-sequencing analysis
+  # IAO:0000115 description: the GEO series title, plus which experiment's controls these are
+  title: >-
+    Effect of RNAi-mediated knockdown of unc-13 and Rbp on gene expression in motor neurons of Drosophila
+    melanogaster third instar larva. Only the control samples of the Rbp and unc-13 RNAi experiment
+    (OK6>mCherry-NLS, empty attP2) are included; the controls of the paper's cac RNAi experiment are a
+    separate dataset (GSE301255).
+  licence: CC-BY-4.0          # PNAS, CC BY (Europe PMC)
+samples:
+  # GEO tissue "ventral nerve cord"; "dissecting the ventral nerve cords, dissociating the cells" (paper)
+  tissue: FBbt:00001102       # larval ventral nerve cord
+  stage: FBdv:00005339        # third instar larval stage
+  # larvae were not sexed (no sex in GEO or the paper)
+  sex: mixed
+  drivers: drivers.tsv
+  # no GEO characteristic names the driver; the title does: "OK6>mCherry-NLS,empty(attP2) type I MNs, bio rep 1"
+  driver_pattern: '^(?P<driver>[^>]+)>'
+  # GEO "genotype": WT (empty attP2 control) / Rbp knockdown / unc-13 knockdown; only the controls are loaded
+  driver_type_field: genotype
+  exclude_driver_types:
+    Rbp knockdown: >-
+      Rbp RNAi in the captured cells (TRiP.JF02471): a perturbation, not wild-type expression; only the
+      empty-attP2 controls are loaded (curator 2026-12-04)
+    unc-13 knockdown: >-
+      unc-13 RNAi in the captured cells (TRiP.JF02440): a perturbation, not wild-type expression; only the
+      empty-attP2 controls are loaded (curator 2026-12-04)
+  # reporter (GENO:0000222 has_genotype; the driver is the expression pattern class): UAS-mCherry-NLS,
+  # BDSC 38424 (paper methods), w[*]; P{UAS-mCherry.NLS}3. UAS-Dcr2 (BDSC 24646) is also in the genotype,
+  # but only the reporter is linked for now (docs/DESIGN.md Genotype).
+  genotype_includes: [FBal0267792]    # Disc\RFP[mCherry.UAS.Tag:NLS(Unk)]
+  # authors' cell type: GEO "cell type" (motor neuron); the titles and paper say type I motor neurons
+  cell_types: cell_types.tsv
+  cell_type_field: cell type
+expression:
+  # GEO RAW.tar: per-sample featureCounts gene counts (dm6 + the pUAST-mCherry-NLS vector; FBgn Geneid, the
+  # mcherry row skipped), every gene. Not the series raw_counts.txt, which drops genes with < 5 reads in two
+  # libraries.
+  tpm_file: GSE250462_RAW.tar
+  tar:
+    member: '(?P<column>GSM\d+)_OK6-[^_]+_counts\.txt\.gz'
+    id_column: Geneid           # value: the last column (the library's counts)
+  column_key: gsm
+  normalise: cpm
+  # featureCounts counts each read at most once, so merged genes' counts add up
+  merged_genes: sum
+  value: CPM
+  samples_per_file: 100

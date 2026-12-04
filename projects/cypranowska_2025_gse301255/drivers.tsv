@@ -1,0 +1,4 @@
+# Driver (from the GEO title, samples.driver_pattern) -> VFB expression pattern class. OK6-GAL4 = P{GawB}OK6
+# (FBti0023258; paper refs Aberle 2002, Sanyal 2009); FlyBase has no feature curation of the paper yet (2026-12-04).
+driver	expression_pattern	note
+OK6	VFBexp_FBti0023258	P{GawB}OK6 enhancer trap

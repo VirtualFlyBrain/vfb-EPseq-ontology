@@ -34,7 +34,7 @@ previously by BioProject). The vfb-k8s `epseq-publish` Argo workflow (run on dem
 unzipped as `VFB_EPseq_exp_<project>_<n>.owl`:
 
     argo -n pipeline submit --from wftmpl/epseq-publish -p layout=project \
-      -p projects="davis_2020 aso_2019 schretter_2020 sapiro_2019 konstantinides_2018 shih_2019"
+      -p projects="davis_2020 aso_2019 schretter_2020 sapiro_2019 konstantinides_2018 shih_2019 cypranowska_2025_gse301255 cypranowska_2025_gse250462"
 
 The next data release loads them. collectdata's `vfb_fullontologies.txt` matches
 `VFB_EPseq_metadata_*`; the dumps `PDB_EXTERNAL_ONTS` and vfb-data-release globs match
@@ -93,7 +93,8 @@ pattern class).
 ## Drivers and cell types (all projects)
 
 - **Driver -> VFBexp class** (`drivers.tsv`, keyed by the GEO characteristic
-  `samples.driver_field`). A split line can match several VFBexp classes: the same AD in
+  `samples.driver_field`, or by the `driver` group of `samples.driver_pattern` on the title where
+  no characteristic names the driver). A split line can match several VFBexp classes: the same AD in
   attP40 (`P{}`) and VK00027 (`PBac{}`), FBcos with the halves swapped, or later combined
   constructs. Take the line's AD and DBD insertions from Janelia's combinations file
   (`flylight-split-gal4-curation` `data/flylight_combination_lines_VFB.tsv`) and check them
@@ -360,3 +361,38 @@ lines x 2 biological replicates); all loaded.
   (FB2026_03): 126 retired ids replaced, 3 split dropped, 3 merges summed (kallisto assigns each read once).
 - Build: 16 entities (VFBseq_00003707-00003721), 130,407 expression axioms, 12,949 genes.
   `FBgn_list.txt` grows by 1 gene (17,599 -> 17,600).
+
+## Cypranowska 2025 (`cypranowska_2025_gse301255`, `cypranowska_2025_gse250462`; ids minted, not yet released)
+
+FBrf0262952, PNAS 122:e2322714122, CC BY 4.0. The first larval and first VNC datasets. The paper has two
+GEO series, each an RNAi experiment with its own empty-attP2 controls: GSE301255 (cac; BioProject
+PRJNA1284346; 9 samples, 5 loaded) and GSE250462 (Rbp, unc-13; PRJNA1054107; 12 samples, 6 loaded).
+
+- **Two datasets** (curator 2026-12-04): same genotype and methods, but the authors ran and analysed each
+  experiment against its own controls, sequenced apart (GSE250462 deposited 2023, GSE301255 2025), and no
+  library is in both (no column of one table matches any of the other). One Dataset per series, as
+  elsewhere. Their control samples have identical GEO titles, so `source.label_accession` puts the series in
+  every label ("Bulk RNA-seq data from Cypranowska (2025), GSE250462", "... bio rep 1 (Cypranowska 2025,
+  GSE250462)"), and each description says which experiment's controls it holds.
+- **Samples:** only the empty-attP2 controls (curator 2026-12-04); the knockdowns (GEO `genotype`: cac /
+  Rbp / unc-13 knockdown) are left out as perturbations of the captured cells.
+- **Method / tissue / stage:** OK6-GAL4 > UAS-mCherry-NLS (+ UAS-Dcr2); third instar larval ventral nerve
+  cords dissected and dissociated, mCherry+ cells FACS-sorted: *larval ventral nerve cord* (FBbt:00001102),
+  *third instar larval stage* (FBdv:00005339); larvae not sexed (mixed).
+- **Driver:** no GEO characteristic names it, so from the title (`samples.driver_pattern`): OK6 =
+  P{GawB}OK6 (FBti0023258), `VFBexp_FBti0023258`. FlyBase has no feature curation of the paper yet.
+- **Cell type:** GEO `cell type: motor neuron`; the paper's type I motor neurons (Ib + Is) have no FBbt
+  class (only *type Ib motor neuron*), so *embryonic/larval motor neuron* (FBbt:00007675); no request made.
+- **Reporter:** UAS-mCherry-NLS, BDSC 38424 (P{UAS-mCherry.NLS}3) -> Disc\RFP[mCherry.UAS.Tag:NLS(Unk)]
+  (FBal0267792). UAS-Dcr2 not linked (reporters only for now).
+- **Expression:** featureCounts gene counts (dm6 + the pUAST-mCherry-NLS vector; the `mcherry` row skipped),
+  scaled to CPM. GSE301255: the series `raw_counts.txt` (every gene; `flybase_id` then one column per library,
+  `expression.symbol_column: false`), columns by GSM (`expression.sample_columns`): GEO's column name for
+  bio rep 5 is a typo (OK6-ATTP2-206, rep 4's); its library name and per-sample file are OK6-ATTP2-208,
+  which matches that column in every gene. GSE250462: the per-sample files in RAW.tar, since the series table
+  drops genes with < 5 reads in two libraries (the files match it exactly for the 9,498 genes it keeps).
+  Gene ids (FB2026_03, both): 130 retired ids replaced, 3 split and 1 withdrawn dropped, 5 merges summed.
+- Build: GSE301255 7 entities (VFBseq_00003728-00003733; a first mint, 00003722-00003727, retired unused),
+  57,588 expression axioms, 14,336 genes; GSE250462 8 entities (VFBseq_00003734-00003740), 59,557 axioms,
+  13,410 genes. `FBgn_list.txt` grows by 17 genes (17,600 -> 17,617); `FlyBase_entity_list.txt` gains
+  FBal0267792.

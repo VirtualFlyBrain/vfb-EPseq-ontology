@@ -1,0 +1,8 @@
+id	entity_type	natural_key	label	accession
+VFBseq_00003734	Dataset	GSE250462	Bulk RNA-seq data from Cypranowska (2025), GSE250462	GSE250462
+VFBseq_00003735	Sample	GSE250462:OK6>mCherry-NLS,empty(attP2) type I MNs, bio rep 1	OK6>mCherry-NLS,empty(attP2) type I MNs, bio rep 1	SAMN38911171
+VFBseq_00003736	Sample	GSE250462:OK6>mCherry-NLS,empty(attP2) type I MNs, bio rep 2	OK6>mCherry-NLS,empty(attP2) type I MNs, bio rep 2	SAMN38911170
+VFBseq_00003737	Sample	GSE250462:OK6>mCherry-NLS,empty(attP2) type I MNs, bio rep 3	OK6>mCherry-NLS,empty(attP2) type I MNs, bio rep 3	SAMN38911169
+VFBseq_00003738	Sample	GSE250462:OK6>mCherry-NLS,empty(attP2) type I MNs, bio rep 4	OK6>mCherry-NLS,empty(attP2) type I MNs, bio rep 4	SAMN38911168
+VFBseq_00003739	Sample	GSE250462:OK6>mCherry-NLS,empty(attP2) type I MNs, bio rep 5	OK6>mCherry-NLS,empty(attP2) type I MNs, bio rep 5	SAMN38911167
+VFBseq_00003740	Sample	GSE250462:OK6>mCherry-NLS,empty(attP2) type I MNs, bio rep 6	OK6>mCherry-NLS,empty(attP2) type I MNs, bio rep 6	SAMN38911166
