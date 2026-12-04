@@ -1,0 +1,38 @@
+# Shih et al. 2019 (G3 9:81), TAPIN-seq (INTACT) of the seven Kenyon cell subtypes, from adult heads, two
+# biological replicates each. Same lab pipeline as Davis 2020 (Henry / Davis), but different libraries (5xUAS
+# reporter, MJ2 background), so new Samples. Not in a VFB release yet, so still open to change (docs/DESIGN.md).
+project: shih_2019
+source:
+  geo_series: GSE119629
+  bioproject: PRJNA489789
+  publication: FlyBase:FBrf0241144
+  first_author: Shih
+  year: 2019
+dataset:
+  label_prefix: Bulk RNA-seq data from   # -> "Bulk RNA-seq data from Shih (2019)"; TAPIN-seq in the description
+  assay_type: FBcv:0009018    # cell type-specific RNA-sequencing analysis
+  title: Nuclear transcriptomes of the seven neuronal cell types that constitute the Drosophila mushroom bodies
+  licence: CC-BY-4.0          # G3, CC BY (Europe PMC)
+samples:
+  # TAPIN: tagged nuclei purified from ~400 frozen heads (GEO extract protocol); 2-5 day old adults (methods)
+  tissue: FBbt:00000004
+  stage: FBdv:00005369
+  # "Fly heads from a mixed population of male and female flies" (methods)
+  sex: mixed
+  drivers: drivers.tsv
+  driver_field: genetic driver
+  # reporter (GENO:0000222 has_genotype; the driver is the expression pattern class): "each split-GAL4 line
+  # was crossed to the P{5XUAS-unc84::2XGFP}attP40" (methods), Henry et al. 2012
+  genotype_includes: [FBal0351230]    # Cele\unc-84[5xUAS.sfGFP]
+  # authors' cell type: GEO "cell type", e.g. "Kenyon cell subtype gamma.m_d" (paper Table 1: MB131B γm+d)
+  cell_types: cell_types.tsv
+  cell_type_field: cell type
+  cell_type_pattern: '^Kenyon cell subtype (?P<cell_type>\S+)$'
+expression:
+  # GEO supplementary table 2: kallisto gene-level TPM (Ensembl 91 / BDGP6; ERCC, TAPIN reporter and rRNA
+  # removed, then renormalised), one column per GEO title
+  tpm_file: GSE119629_table2_gene_x_sample.txt.gz
+  # kallisto assigns each read once (EM over transcripts), so merged genes' TPMs add up
+  merged_genes: sum
+  value: TPM
+  samples_per_file: 100

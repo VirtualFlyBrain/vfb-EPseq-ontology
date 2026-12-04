@@ -24,6 +24,7 @@ dropped, with its config, mappings and output files. Once it is live its id is f
 | `schretter_2020` (not yet released) | Schretter et al. 2020 (FBrf0247707), bulk and low-cell RNA-seq of sorted aIPg and pC1 neurons | GEO GSE158748 / BioProject PRJNA666415 | 20 | 6 |
 | `sapiro_2019` (not yet released) | Sapiro et al. 2019 (FBrf0241444), INTACT RNA-seq of nuclei from 10 GAL4-labelled neuronal populations | GEO GSE113661 / BioProject PRJNA453551 | 30 | 10 |
 | `konstantinides_2018` (not yet released) | Konstantinides et al. 2018 (FBrf0239558), bulk RNA-seq of FACS-sorted optic lobe neuron types | GEO GSE103772 / BioProject PRJNA406954 | 54 | 18 |
+| `shih_2019` (not yet released) | Shih et al. 2019 (FBrf0241144), TAPIN-seq of the seven Kenyon cell subtypes | GEO GSE119629 / BioProject PRJNA489789 | 14 | 7 |
 
 ## Outputs
 

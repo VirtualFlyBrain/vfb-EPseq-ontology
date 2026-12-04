@@ -109,11 +109,15 @@ class Sample:
         return f"{self.title}:{self.library}" if self.library else self.title
 
 
-def _author_cell_type(sc: dict, title: str, driver: str) -> str | None:
-    """The authors' cell type, matched from the sample title by samples.cell_type_pattern
-    (a regex with a `cell_type` group; `{driver}` stands for the sample's driver)."""
+def _author_cell_type(sc: dict, s, driver: str) -> str | None:
+    """The authors' cell type: the GEO characteristic samples.cell_type_field where set,
+    else the sample title; matched by samples.cell_type_pattern where set (a regex with a
+    `cell_type` group; `{driver}` stands for the sample's driver), else taken whole."""
+    text = (s.characteristic(sc["cell_type_field"]) or "") if sc.get("cell_type_field") else s.title
+    if not sc.get("cell_type_pattern"):
+        return text.strip() or None
     pattern = sc["cell_type_pattern"].replace("{driver}", re.escape(driver))
-    m = re.search(pattern, title)
+    m = re.search(pattern, text)
     return m.group("cell_type").strip() if m else None
 
 
@@ -208,7 +212,7 @@ def _replicate_samples(s, sc: dict, table) -> list[tuple[str, str, str, str | No
     if table is None:
         raise ValueError(f"{s.accession}: samples.replicate_columns needs the expression table")
     driver = (s.characteristic(sc["driver_field"]) or "").strip()
-    author = _author_cell_type(sc, s.title, driver)
+    author = _author_cell_type(sc, s, driver)
     if author is None:
         return [("", "", driver, None)]          # reported as a missing author cell type
     pattern = re.compile(sc["replicate_columns"].replace("{cell_type}", re.escape(author)))
@@ -261,7 +265,7 @@ def select_samples(series: GeoSeries, cfg: dict, table=None) -> tuple[list[Sampl
             fbbt = ()
             if cell_types is not None:
                 if author is None:
-                    author = _author_cell_type(sc, s.title, driver_id)
+                    author = _author_cell_type(sc, s, driver_id)
                 if author is None or author not in cell_types:
                     missing_types.add(author or f"(no match in {s.title!r})")
                     continue

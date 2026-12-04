@@ -1,0 +1,12 @@
+# GEO "genetic driver" -> VFB expression pattern class. AD/DBD insertions from Janelia's combinations file
+# (flylight-split-gal4-curation data/flylight_combination_lines_VFB.tsv, 2026-11-12), matching the paper's
+# genotypes (Figure 1 legend) and the hemidrivers FlyBase curates for FBrf0241144; suffix B = AD in attP40.
+# Checked against VFB 2026-12-04; the 5 lines also in Davis 2020 have the same class there.
+driver	expression_pattern	AD	DBD	evidence	note
+MB607B	VFBexp_FBtp0099482FBtp0099525	P{R19B03-p65.AD}attP40	P{R39A11-GAL4.DBD}attP2	combinations file; paper genotype; same class as Davis 2020	
+MB131B	VFBexp_FBtp0099509FBtp0117485	P{R13F02-p65.AD}attP40	P{R89B01-GAL4.DBD}attP2	combinations file; paper genotype; only class for the line	
+MB370B	VFBexp_FBtp0099484FBtp0117485	P{R13F02-p65.AD}attP40	P{R41C07-GAL4.DBD}attP2	combinations file; paper genotype; only class for the line	
+MB418B	VFBexp_FBtp0099476FBtp0099536	P{R26E07-p65.AD}attP40	P{R30F02-GAL4.DBD}attP2	combinations file; paper genotype; same class as Davis 2020	
+MB371B	VFBexp_FBtp0099508FBtp0117485	P{R13F02-p65.AD}attP40	P{R85D07-GAL4.DBD}attP2	combinations file; paper genotype; same class as Davis 2020	
+MB185B	VFBexp_FBtp0099462FBtp0117484	P{R52H09-p65.AD}attP40	P{R18F09-GAL4.DBD}attP2	combinations file; paper genotype; same class as Davis 2020	
+MB594B	VFBexp_FBtp0099500FBtp0117485	P{R13F02-p65.AD}attP40	P{R58F02-GAL4.DBD}attP2	combinations file; paper genotype; same class as Davis 2020	

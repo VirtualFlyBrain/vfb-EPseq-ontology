@@ -34,7 +34,7 @@ previously by BioProject). The vfb-k8s `epseq-publish` Argo workflow (run on dem
 unzipped as `VFB_EPseq_exp_<project>_<n>.owl`:
 
     argo -n pipeline submit --from wftmpl/epseq-publish -p layout=project \
-      -p projects="davis_2020 aso_2019 schretter_2020 sapiro_2019 konstantinides_2018"
+      -p projects="davis_2020 aso_2019 schretter_2020 sapiro_2019 konstantinides_2018 shih_2019"
 
 The next data release loads them. collectdata's `vfb_fullontologies.txt` matches
 `VFB_EPseq_metadata_*`; the dumps `PDB_EXTERNAL_ONTS` and vfb-data-release globs match
@@ -151,7 +151,8 @@ pattern class).
   own gene value. Counts with no normalised values are scaled to counts per million
   (`expression.normalise: cpm`, as for scRNAseq), over the sample's FBgn rows.
 - **Cell types** (optional `cell_types.tsv`): the authors' type for each sample, matched
-  from the title by `samples.cell_type_pattern`, mapped to one FBbt term (the common
+  from the title by `samples.cell_type_pattern` (or from a GEO characteristic,
+  `samples.cell_type_field`, with the pattern optional), mapped to one FBbt term (the common
   parent where the driver labels several types, as for a grouped cluster call in
   vfb-scRNAseq). Several terms are fine where each applies to most of the cells and
   they don't contradict one another, e.g. a type and its lineage or neurotransmitter
@@ -337,3 +338,25 @@ clusters) is separate and not in VFB (a vfb-scRNAseq candidate). Not the Konstan
   17,294 current, 254 retired ids replaced, 9 split and 1 withdrawn dropped, 11 merges summed.
 - Build: 55 entities (VFBseq_00003629-00003683), 577,362 expression axioms, 16,344 genes,
   6,252-12,937 genes per sample. `FBgn_list.txt` grows by 70 genes (17,529 -> 17,599).
+
+## Shih 2019 (`shih_2019`; ids minted, not yet released)
+
+GEO GSE119629 (BioProject PRJNA489789), FBrf0241144, G3 9:81, CC BY 4.0. 14 GEO samples (7 split-GAL4
+lines x 2 biological replicates); all loaded.
+
+- **Method / tissue / stage:** TAPIN-seq, as Davis 2020 (same lab pipeline): UNC84-2xGFP-tagged nuclei
+  purified from ~400 frozen heads of mixed-sex 2-5 day adults: adult head (FBbt:00000004), adult. Not the
+  same libraries as Davis 2020's KC samples (other values; Davis used the 10xUAS reporter), so new Samples.
+- **Drivers:** GEO `genetic driver`; AD / DBD from Janelia's combinations file, matching the paper's
+  genotypes and FlyBase's hemidrivers for the paper. Five lines are in Davis 2020 with the same classes;
+  MB131B and MB370B were already in VFB.
+- **Cell types:** GEO `cell type` (`samples.cell_type_field`), e.g. `Kenyon cell subtype gamma.m_d`, as
+  the paper's Table 1. MB131B (γm+d: γm with minor γd) -> *adult gamma Kenyon cell*; MB370B (α′/β′ap+m) ->
+  *adult alpha'/beta' Kenyon cell* (common parents); the other five lines -> their subtype, as in Davis.
+- **Reporter:** "P{5XUAS-unc84::2XGFP}attP40" (methods) -> Cele\unc-84[5xUAS.sfGFP] (FBal0351230) on
+  every sample.
+- **Expression:** GEO supplementary table 2, kallisto gene-level TPM on Ensembl 91 / BDGP6 (ERCC, TAPIN
+  reporter and rRNA removed by the authors, then renormalised), columns = GEO titles. Gene ids
+  (FB2026_03): 126 retired ids replaced, 3 split dropped, 3 merges summed (kallisto assigns each read once).
+- Build: 16 entities (VFBseq_00003707-00003721), 130,407 expression axioms, 12,949 genes.
+  `FBgn_list.txt` grows by 1 gene (17,599 -> 17,600).

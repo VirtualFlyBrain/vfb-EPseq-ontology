@@ -1,0 +1,12 @@
+# Authors' cell type (GEO "cell type", samples.cell_type_field; paper Table 1) -> FBbt cell type(s) the sample is
+# composed primarily of. Where the driver labels several types, their common parent; several ids ('|') only where
+# each applies to most of the cells and they don't contradict, never siblings. Typed from the driver as the authors
+# state it (Table 1), not from the expression. Terms as Davis 2020 / Aso 2019 for the same types.
+author_cell_type	cell_type	label	note
+gamma.d	FBbt:00110932	gamma dorsal Kenyon cell	MB607B
+gamma.m_d	FBbt:00049828	adult gamma Kenyon cell	MB131B, γm+d (Table 1); used to profile γm, with "minor expression in γd" (Discussion): their common parent
+alphap.betap.ap_m	FBbt:00049834	adult alpha'/beta' Kenyon cell	MB370B, α′/β′ap+m (Table 1); used to profile α′/β′ap, with "minor expression in α′/β′m" (Discussion): their common parent
+alphap.betap.m	FBbt:00100253	alpha'/beta' middle Kenyon cell	MB418B
+alpha.beta.p	FBbt:00110931	alpha/beta posterior Kenyon cell	MB371B
+alpha.beta.s	FBbt:00110930	alpha/beta surface Kenyon cell	MB185B
+alpha.beta.c	FBbt:00110929	alpha/beta core Kenyon cell	MB594B
