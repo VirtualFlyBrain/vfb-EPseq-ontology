@@ -26,8 +26,14 @@ KEY_COLUMNS = ["entity_type", "natural_key", "label", "accession"]
 
 
 def _cite(cfg: dict) -> tuple[str, str]:
+    """The citation in the Dataset label ("Davis (2020)") and appended to Sample labels
+    (" (Davis 2020)"); with `source.label_accession`, the GEO series too ("Cypranowska (2025),
+    GSE301255", " (Cypranowska 2025, GSE301255)"), for a paper with several series whose
+    labels would otherwise clash."""
     src = cfg["source"]
-    return f"{src['first_author']} ({src['year']})", f" ({src['first_author']} {src['year']})"
+    acc = f", {src['geo_series']}" if src.get("label_accession") else ""
+    return (f"{src['first_author']} ({src['year']}){acc}",
+            f" ({src['first_author']} {src['year']}{acc})")
 
 
 def dataset_label(cfg: dict) -> str:

@@ -152,6 +152,13 @@ def test_keys_and_labels(cfg):
     assert rows[1]["natural_key"] == "GSE1:a_rep1" and rows[1]["accession"] == "SAMN1"
 
 
+def test_labels_with_accession(cfg):
+    """source.label_accession appends the GEO series to the Dataset and Sample labels."""
+    cfg["source"]["label_accession"] = True
+    assert build.dataset_label(cfg) == "TAPIN-seq data from Davis (2020), GSE1"
+    assert build.sample_label(cfg, SAMPLES[0]) == "a_rep1 (Davis 2020, GSE1)"
+
+
 def test_missing_id(cfg):
     with pytest.raises(KeyError, match="write_keys"):
         build.IdLookup(cfg, {}).dataset()

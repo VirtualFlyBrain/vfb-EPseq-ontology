@@ -1,19 +1,25 @@
 # Cypranowska et al. 2025 (PNAS 122:e2322714122), FACS-sorted larval type I motor neurons (OK6-GAL4 >
 # UAS-mCherry-NLS) from dissected third instar ventral nerve cords. GSE301255 is the paper's cac RNAi
 # series: only the 5 empty-attP2 controls are loaded (curator 2026-12-04); the 4 cac knockdowns are left
-# out. The paper's other series (GSE250462: Rbp / unc-13 RNAi, 6 other control libraries) is not loaded.
+# out. The paper's other series (GSE250462: Rbp / unc-13 RNAi) is project cypranowska_2025_gse250462.
 # Not in a VFB release yet, so still open to change (docs/DESIGN.md).
-project: cypranowska_2025
+project: cypranowska_2025_gse301255
 source:
   geo_series: GSE301255
   bioproject: PRJNA1284346
   publication: FlyBase:FBrf0262952
   first_author: Cypranowska
   year: 2025
+  # two series from one paper, with identically titled control samples: the series in every label
+  label_accession: true
 dataset:
-  label_prefix: Bulk RNA-seq data from   # -> "Bulk RNA-seq data from Cypranowska (2025)"; FACS in the description
+  label_prefix: Bulk RNA-seq data from   # -> "Bulk RNA-seq data from Cypranowska (2025), GSE301255"
   assay_type: FBcv:0009018    # cell type-specific RNA-sequencing analysis
-  title: Effect of RNAi-mediated knockdown of cac on gene expression in motor neurons of Drosophila melanogaster third instar larva
+  # IAO:0000115 description: the GEO series title, plus which experiment's controls these are
+  title: >-
+    Effect of RNAi-mediated knockdown of cac on gene expression in motor neurons of Drosophila melanogaster
+    third instar larva. Only the control samples of the cac RNAi experiment (OK6>mCherry-NLS, empty attP2)
+    are included; the controls of the paper's Rbp and unc-13 RNAi experiment are a separate dataset (GSE250462).
   licence: CC-BY-4.0          # PNAS, CC BY (Europe PMC)
 samples:
   # GEO tissue "ventral nerve cord"; "dissecting the ventral nerve cords, dissociating the cells" (paper)

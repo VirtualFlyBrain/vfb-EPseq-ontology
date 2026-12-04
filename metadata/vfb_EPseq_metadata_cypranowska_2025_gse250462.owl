@@ -208,9 +208,9 @@
     
 
 
-    <!-- http://virtualflybrain.org/reports/VFBseq_00003722 -->
+    <!-- http://virtualflybrain.org/reports/VFBseq_00003734 -->
 
-    <NamedIndividual rdf:about="http://virtualflybrain.org/reports/VFBseq_00003722">
+    <NamedIndividual rdf:about="http://virtualflybrain.org/reports/VFBseq_00003734">
         <rdf:type rdf:resource="http://purl.obolibrary.org/obo/FBcv_0003023"/>
         <rdf:type>
             <Restriction>
@@ -222,24 +222,24 @@
         <neo_property:nodeLabel>BulkRNAseq_DataSet</neo_property:nodeLabel>
         <neo_property:nodeLabel>DataSet</neo_property:nodeLabel>
         <neo_property:nodeLabel>hasBulkRNAseq</neo_property:nodeLabel>
-        <obo:IAO_0000115>Effect of RNAi-mediated knockdown of cac on gene expression in motor neurons of Drosophila melanogaster third instar larva</obo:IAO_0000115>
+        <obo:IAO_0000115>Effect of RNAi-mediated knockdown of unc-13 and Rbp on gene expression in motor neurons of Drosophila melanogaster third instar larva. Only the control samples of the Rbp and unc-13 RNAi experiment (OK6&gt;mCherry-NLS, empty attP2) are included; the controls of the paper&apos;s cac RNAi experiment are a separate dataset (GSE301255).</obo:IAO_0000115>
         <dc:licence rdf:resource="http://virtualflybrain.org/reports/VFBlicense_CC_BY_4_0"/>
         <dc:references rdf:resource="http://flybase.org/reports/FBrf0262952"/>
         <oboInOwl:hasDbXref rdf:resource="http://virtualflybrain.org/reports/GEO"/>
-        <rdfs:label>Bulk RNA-seq data from Cypranowska (2025)</rdfs:label>
+        <rdfs:label>Bulk RNA-seq data from Cypranowska (2025), GSE250462</rdfs:label>
     </NamedIndividual>
     <Axiom>
-        <annotatedSource rdf:resource="http://virtualflybrain.org/reports/VFBseq_00003722"/>
+        <annotatedSource rdf:resource="http://virtualflybrain.org/reports/VFBseq_00003734"/>
         <annotatedProperty rdf:resource="http://www.geneontology.org/formats/oboInOwl#hasDbXref"/>
         <annotatedTarget rdf:resource="http://virtualflybrain.org/reports/GEO"/>
-        <neo_custom:accession>GSE301255</neo_custom:accession>
+        <neo_custom:accession>GSE250462</neo_custom:accession>
     </Axiom>
     
 
 
-    <!-- http://virtualflybrain.org/reports/VFBseq_00003723 -->
+    <!-- http://virtualflybrain.org/reports/VFBseq_00003735 -->
 
-    <NamedIndividual rdf:about="http://virtualflybrain.org/reports/VFBseq_00003723">
+    <NamedIndividual rdf:about="http://virtualflybrain.org/reports/VFBseq_00003735">
         <rdf:type rdf:resource="http://purl.obolibrary.org/obo/FBcv_0003024"/>
         <rdf:type rdf:resource="http://virtualflybrain.org/reports/VFBexp_FBti0023258"/>
         <rdf:type>
@@ -267,29 +267,29 @@
             </Restriction>
         </rdf:type>
         <neo_property:nodeLabel>Sample</neo_property:nodeLabel>
-        <dc:source rdf:resource="http://virtualflybrain.org/reports/VFBseq_00003722"/>
+        <dc:source rdf:resource="http://virtualflybrain.org/reports/VFBseq_00003734"/>
         <oboInOwl:hasDbXref rdf:resource="http://virtualflybrain.org/reports/BioSample"/>
         <oboInOwl:hasDbXref rdf:resource="http://virtualflybrain.org/reports/GEO"/>
-        <rdfs:label>OK6&gt;mCherry-NLS,empty(attP2) type I MNs, bio rep 1 (Cypranowska 2025)</rdfs:label>
+        <rdfs:label>OK6&gt;mCherry-NLS,empty(attP2) type I MNs, bio rep 1 (Cypranowska 2025, GSE250462)</rdfs:label>
     </NamedIndividual>
     <Axiom>
-        <annotatedSource rdf:resource="http://virtualflybrain.org/reports/VFBseq_00003723"/>
+        <annotatedSource rdf:resource="http://virtualflybrain.org/reports/VFBseq_00003735"/>
         <annotatedProperty rdf:resource="http://www.geneontology.org/formats/oboInOwl#hasDbXref"/>
         <annotatedTarget rdf:resource="http://virtualflybrain.org/reports/BioSample"/>
-        <neo_custom:accession>SAMN49720645</neo_custom:accession>
+        <neo_custom:accession>SAMN38911171</neo_custom:accession>
     </Axiom>
     <Axiom>
-        <annotatedSource rdf:resource="http://virtualflybrain.org/reports/VFBseq_00003723"/>
+        <annotatedSource rdf:resource="http://virtualflybrain.org/reports/VFBseq_00003735"/>
         <annotatedProperty rdf:resource="http://www.geneontology.org/formats/oboInOwl#hasDbXref"/>
         <annotatedTarget rdf:resource="http://virtualflybrain.org/reports/GEO"/>
-        <neo_custom:accession>GSM9078877</neo_custom:accession>
+        <neo_custom:accession>GSM7979414</neo_custom:accession>
     </Axiom>
     
 
 
-    <!-- http://virtualflybrain.org/reports/VFBseq_00003724 -->
+    <!-- http://virtualflybrain.org/reports/VFBseq_00003736 -->
 
-    <NamedIndividual rdf:about="http://virtualflybrain.org/reports/VFBseq_00003724">
+    <NamedIndividual rdf:about="http://virtualflybrain.org/reports/VFBseq_00003736">
         <rdf:type rdf:resource="http://purl.obolibrary.org/obo/FBcv_0003024"/>
         <rdf:type rdf:resource="http://virtualflybrain.org/reports/VFBexp_FBti0023258"/>
         <rdf:type>
@@ -317,29 +317,29 @@
             </Restriction>
         </rdf:type>
         <neo_property:nodeLabel>Sample</neo_property:nodeLabel>
-        <dc:source rdf:resource="http://virtualflybrain.org/reports/VFBseq_00003722"/>
+        <dc:source rdf:resource="http://virtualflybrain.org/reports/VFBseq_00003734"/>
         <oboInOwl:hasDbXref rdf:resource="http://virtualflybrain.org/reports/BioSample"/>
         <oboInOwl:hasDbXref rdf:resource="http://virtualflybrain.org/reports/GEO"/>
-        <rdfs:label>OK6&gt;mCherry-NLS,empty(attP2) type I MNs, bio rep 2 (Cypranowska 2025)</rdfs:label>
+        <rdfs:label>OK6&gt;mCherry-NLS,empty(attP2) type I MNs, bio rep 2 (Cypranowska 2025, GSE250462)</rdfs:label>
     </NamedIndividual>
     <Axiom>
-        <annotatedSource rdf:resource="http://virtualflybrain.org/reports/VFBseq_00003724"/>
+        <annotatedSource rdf:resource="http://virtualflybrain.org/reports/VFBseq_00003736"/>
         <annotatedProperty rdf:resource="http://www.geneontology.org/formats/oboInOwl#hasDbXref"/>
         <annotatedTarget rdf:resource="http://virtualflybrain.org/reports/BioSample"/>
-        <neo_custom:accession>SAMN49720644</neo_custom:accession>
+        <neo_custom:accession>SAMN38911170</neo_custom:accession>
     </Axiom>
     <Axiom>
-        <annotatedSource rdf:resource="http://virtualflybrain.org/reports/VFBseq_00003724"/>
+        <annotatedSource rdf:resource="http://virtualflybrain.org/reports/VFBseq_00003736"/>
         <annotatedProperty rdf:resource="http://www.geneontology.org/formats/oboInOwl#hasDbXref"/>
         <annotatedTarget rdf:resource="http://virtualflybrain.org/reports/GEO"/>
-        <neo_custom:accession>GSM9078878</neo_custom:accession>
+        <neo_custom:accession>GSM7979415</neo_custom:accession>
     </Axiom>
     
 
 
-    <!-- http://virtualflybrain.org/reports/VFBseq_00003725 -->
+    <!-- http://virtualflybrain.org/reports/VFBseq_00003737 -->
 
-    <NamedIndividual rdf:about="http://virtualflybrain.org/reports/VFBseq_00003725">
+    <NamedIndividual rdf:about="http://virtualflybrain.org/reports/VFBseq_00003737">
         <rdf:type rdf:resource="http://purl.obolibrary.org/obo/FBcv_0003024"/>
         <rdf:type rdf:resource="http://virtualflybrain.org/reports/VFBexp_FBti0023258"/>
         <rdf:type>
@@ -367,29 +367,29 @@
             </Restriction>
         </rdf:type>
         <neo_property:nodeLabel>Sample</neo_property:nodeLabel>
-        <dc:source rdf:resource="http://virtualflybrain.org/reports/VFBseq_00003722"/>
+        <dc:source rdf:resource="http://virtualflybrain.org/reports/VFBseq_00003734"/>
         <oboInOwl:hasDbXref rdf:resource="http://virtualflybrain.org/reports/BioSample"/>
         <oboInOwl:hasDbXref rdf:resource="http://virtualflybrain.org/reports/GEO"/>
-        <rdfs:label>OK6&gt;mCherry-NLS,empty(attP2) type I MNs, bio rep 3 (Cypranowska 2025)</rdfs:label>
+        <rdfs:label>OK6&gt;mCherry-NLS,empty(attP2) type I MNs, bio rep 3 (Cypranowska 2025, GSE250462)</rdfs:label>
     </NamedIndividual>
     <Axiom>
-        <annotatedSource rdf:resource="http://virtualflybrain.org/reports/VFBseq_00003725"/>
+        <annotatedSource rdf:resource="http://virtualflybrain.org/reports/VFBseq_00003737"/>
         <annotatedProperty rdf:resource="http://www.geneontology.org/formats/oboInOwl#hasDbXref"/>
         <annotatedTarget rdf:resource="http://virtualflybrain.org/reports/BioSample"/>
-        <neo_custom:accession>SAMN49720643</neo_custom:accession>
+        <neo_custom:accession>SAMN38911169</neo_custom:accession>
     </Axiom>
     <Axiom>
-        <annotatedSource rdf:resource="http://virtualflybrain.org/reports/VFBseq_00003725"/>
+        <annotatedSource rdf:resource="http://virtualflybrain.org/reports/VFBseq_00003737"/>
         <annotatedProperty rdf:resource="http://www.geneontology.org/formats/oboInOwl#hasDbXref"/>
         <annotatedTarget rdf:resource="http://virtualflybrain.org/reports/GEO"/>
-        <neo_custom:accession>GSM9078879</neo_custom:accession>
+        <neo_custom:accession>GSM7979416</neo_custom:accession>
     </Axiom>
     
 
 
-    <!-- http://virtualflybrain.org/reports/VFBseq_00003726 -->
+    <!-- http://virtualflybrain.org/reports/VFBseq_00003738 -->
 
-    <NamedIndividual rdf:about="http://virtualflybrain.org/reports/VFBseq_00003726">
+    <NamedIndividual rdf:about="http://virtualflybrain.org/reports/VFBseq_00003738">
         <rdf:type rdf:resource="http://purl.obolibrary.org/obo/FBcv_0003024"/>
         <rdf:type rdf:resource="http://virtualflybrain.org/reports/VFBexp_FBti0023258"/>
         <rdf:type>
@@ -417,29 +417,29 @@
             </Restriction>
         </rdf:type>
         <neo_property:nodeLabel>Sample</neo_property:nodeLabel>
-        <dc:source rdf:resource="http://virtualflybrain.org/reports/VFBseq_00003722"/>
+        <dc:source rdf:resource="http://virtualflybrain.org/reports/VFBseq_00003734"/>
         <oboInOwl:hasDbXref rdf:resource="http://virtualflybrain.org/reports/BioSample"/>
         <oboInOwl:hasDbXref rdf:resource="http://virtualflybrain.org/reports/GEO"/>
-        <rdfs:label>OK6&gt;mCherry-NLS,empty(attP2) type I MNs, bio rep 4 (Cypranowska 2025)</rdfs:label>
+        <rdfs:label>OK6&gt;mCherry-NLS,empty(attP2) type I MNs, bio rep 4 (Cypranowska 2025, GSE250462)</rdfs:label>
     </NamedIndividual>
     <Axiom>
-        <annotatedSource rdf:resource="http://virtualflybrain.org/reports/VFBseq_00003726"/>
+        <annotatedSource rdf:resource="http://virtualflybrain.org/reports/VFBseq_00003738"/>
         <annotatedProperty rdf:resource="http://www.geneontology.org/formats/oboInOwl#hasDbXref"/>
         <annotatedTarget rdf:resource="http://virtualflybrain.org/reports/BioSample"/>
-        <neo_custom:accession>SAMN49720642</neo_custom:accession>
+        <neo_custom:accession>SAMN38911168</neo_custom:accession>
     </Axiom>
     <Axiom>
-        <annotatedSource rdf:resource="http://virtualflybrain.org/reports/VFBseq_00003726"/>
+        <annotatedSource rdf:resource="http://virtualflybrain.org/reports/VFBseq_00003738"/>
         <annotatedProperty rdf:resource="http://www.geneontology.org/formats/oboInOwl#hasDbXref"/>
         <annotatedTarget rdf:resource="http://virtualflybrain.org/reports/GEO"/>
-        <neo_custom:accession>GSM9078880</neo_custom:accession>
+        <neo_custom:accession>GSM7979417</neo_custom:accession>
     </Axiom>
     
 
 
-    <!-- http://virtualflybrain.org/reports/VFBseq_00003727 -->
+    <!-- http://virtualflybrain.org/reports/VFBseq_00003739 -->
 
-    <NamedIndividual rdf:about="http://virtualflybrain.org/reports/VFBseq_00003727">
+    <NamedIndividual rdf:about="http://virtualflybrain.org/reports/VFBseq_00003739">
         <rdf:type rdf:resource="http://purl.obolibrary.org/obo/FBcv_0003024"/>
         <rdf:type rdf:resource="http://virtualflybrain.org/reports/VFBexp_FBti0023258"/>
         <rdf:type>
@@ -467,22 +467,72 @@
             </Restriction>
         </rdf:type>
         <neo_property:nodeLabel>Sample</neo_property:nodeLabel>
-        <dc:source rdf:resource="http://virtualflybrain.org/reports/VFBseq_00003722"/>
+        <dc:source rdf:resource="http://virtualflybrain.org/reports/VFBseq_00003734"/>
         <oboInOwl:hasDbXref rdf:resource="http://virtualflybrain.org/reports/BioSample"/>
         <oboInOwl:hasDbXref rdf:resource="http://virtualflybrain.org/reports/GEO"/>
-        <rdfs:label>OK6&gt;mCherry-NLS,empty(attP2) type I MNs, bio rep 5 (Cypranowska 2025)</rdfs:label>
+        <rdfs:label>OK6&gt;mCherry-NLS,empty(attP2) type I MNs, bio rep 5 (Cypranowska 2025, GSE250462)</rdfs:label>
     </NamedIndividual>
     <Axiom>
-        <annotatedSource rdf:resource="http://virtualflybrain.org/reports/VFBseq_00003727"/>
+        <annotatedSource rdf:resource="http://virtualflybrain.org/reports/VFBseq_00003739"/>
         <annotatedProperty rdf:resource="http://www.geneontology.org/formats/oboInOwl#hasDbXref"/>
         <annotatedTarget rdf:resource="http://virtualflybrain.org/reports/BioSample"/>
-        <neo_custom:accession>SAMN49720641</neo_custom:accession>
+        <neo_custom:accession>SAMN38911167</neo_custom:accession>
     </Axiom>
     <Axiom>
-        <annotatedSource rdf:resource="http://virtualflybrain.org/reports/VFBseq_00003727"/>
+        <annotatedSource rdf:resource="http://virtualflybrain.org/reports/VFBseq_00003739"/>
         <annotatedProperty rdf:resource="http://www.geneontology.org/formats/oboInOwl#hasDbXref"/>
         <annotatedTarget rdf:resource="http://virtualflybrain.org/reports/GEO"/>
-        <neo_custom:accession>GSM9078881</neo_custom:accession>
+        <neo_custom:accession>GSM7979418</neo_custom:accession>
+    </Axiom>
+    
+
+
+    <!-- http://virtualflybrain.org/reports/VFBseq_00003740 -->
+
+    <NamedIndividual rdf:about="http://virtualflybrain.org/reports/VFBseq_00003740">
+        <rdf:type rdf:resource="http://purl.obolibrary.org/obo/FBcv_0003024"/>
+        <rdf:type rdf:resource="http://virtualflybrain.org/reports/VFBexp_FBti0023258"/>
+        <rdf:type>
+            <Restriction>
+                <onProperty rdf:resource="http://purl.obolibrary.org/obo/GENO_0000222"/>
+                <someValuesFrom rdf:resource="http://flybase.org/reports/FBal0267792"/>
+            </Restriction>
+        </rdf:type>
+        <rdf:type>
+            <Restriction>
+                <onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002131"/>
+                <someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/FBbt_00001102"/>
+            </Restriction>
+        </rdf:type>
+        <rdf:type>
+            <Restriction>
+                <onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002473"/>
+                <someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/FBbt_00007675"/>
+            </Restriction>
+        </rdf:type>
+        <rdf:type>
+            <Restriction>
+                <onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002490"/>
+                <someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/FBdv_00005339"/>
+            </Restriction>
+        </rdf:type>
+        <neo_property:nodeLabel>Sample</neo_property:nodeLabel>
+        <dc:source rdf:resource="http://virtualflybrain.org/reports/VFBseq_00003734"/>
+        <oboInOwl:hasDbXref rdf:resource="http://virtualflybrain.org/reports/BioSample"/>
+        <oboInOwl:hasDbXref rdf:resource="http://virtualflybrain.org/reports/GEO"/>
+        <rdfs:label>OK6&gt;mCherry-NLS,empty(attP2) type I MNs, bio rep 6 (Cypranowska 2025, GSE250462)</rdfs:label>
+    </NamedIndividual>
+    <Axiom>
+        <annotatedSource rdf:resource="http://virtualflybrain.org/reports/VFBseq_00003740"/>
+        <annotatedProperty rdf:resource="http://www.geneontology.org/formats/oboInOwl#hasDbXref"/>
+        <annotatedTarget rdf:resource="http://virtualflybrain.org/reports/BioSample"/>
+        <neo_custom:accession>SAMN38911166</neo_custom:accession>
+    </Axiom>
+    <Axiom>
+        <annotatedSource rdf:resource="http://virtualflybrain.org/reports/VFBseq_00003740"/>
+        <annotatedProperty rdf:resource="http://www.geneontology.org/formats/oboInOwl#hasDbXref"/>
+        <annotatedTarget rdf:resource="http://virtualflybrain.org/reports/GEO"/>
+        <neo_custom:accession>GSM7979419</neo_custom:accession>
     </Axiom>
 </rdf:RDF>
 
