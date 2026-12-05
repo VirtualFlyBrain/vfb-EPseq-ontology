@@ -50,5 +50,5 @@ samples:
 expression:
   # GEO supplementary table, identical to the 2024 curation's input (PRJNA480794_tpm.tsv)
   tpm_file: GSE116969_dataTable2.genes_x_samples_TPM.all_genes.txt.gz
-  value: TPM          # expression_level; genes with TPM 0 are left out
+  author_values: TPM          # genes with TPM 0 are left out
   samples_per_file: 100

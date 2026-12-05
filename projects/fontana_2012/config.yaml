@@ -1,0 +1,60 @@
+# Fontana & Crews 2012 (Dev Biol 372:131), FACS-sorted CNS midline cells (3.7sim-GAL4 > UAS-mCD8::GFP) from
+# whole dissociated embryos, 6-8 h and 14-16 h after egg laying, two GFP+ midline samples per time point. The
+# GFP- "non-midline" sample of each time point (all other embryonic cells) is left out: it is not the driver's
+# expression pattern. The sorted cells are midline neurons and glia (and at 6-8 h their precursors), mostly
+# neurons, so typed as larval midline neuron (curator 2026-12-05; cell_types.tsv).
+# Not in a VFB release yet, so still open to change (docs/DESIGN.md).
+project: fontana_2012
+source:
+  geo_series: GSE41510
+  bioproject: PRJNA177341
+  publication: FlyBase:FBrf0219766
+  first_author: Fontana
+  year: 2012
+dataset:
+  label_prefix: Bulk RNA-seq data from   # -> "Bulk RNA-seq data from Fontana (2012)"
+  assay_type: FBcv:0009018    # cell type-specific RNA-sequencing analysis
+  title: >-
+    Transcriptome analysis of Drosophila CNS midline cells reveals diverse peptidergic properties and a role
+    for castor in neuronal differentiation
+  licence: CC-BY-4.0          # none stated with the data (Dev Biol; PMC author manuscript): the standard CC BY
+samples:
+  # embryos collected for 2 h, aged at 25 C, dechorionated and dissociated whole (paper methods)
+  tissue: FBbt:00000052       # embryo
+  # GEO "time-point"; stages from the paper ("6-8 hours after egg laying (AEL) (stages 11-12)", "14-16 hours
+  # AEL (stages 16-17)"): the narrowest FBdv term covering those stages, as vfb-scRNAseq's calderon_2022
+  stage_field: time-point
+  stages:
+    6-8 hours After Egg Laying: FBdv:00004450     # late extended germ band stage (stages 11-12)
+    14-16 hours After Egg Laying: FBdv:00005333   # late embryonic stage (stages 16-17)
+  # embryos not sexed
+  sex: mixed
+  drivers: drivers.tsv
+  driver_field: genotype
+  # GEO "cell type": CNS midline (GFP+) / Non-midline (GFP-, the rest of the embryo)
+  cell_types: cell_types.tsv
+  cell_type_field: cell type
+  driver_type_field: cell type
+  exclude_driver_types:
+    Non-midline: >-
+      GFP-negative cells (every embryonic cell outside the 3.7sim-GAL4 pattern): not the driver's expression
+      pattern
+  # reporter (GENO:0000222 has_genotype; the driver is the expression pattern class): "P{UAS-mCD8-GFP.L}LL6
+  # (Lee and Luo, 1999) [was] used to generate the w1118; 3.7sim-Gal4; UAS-mCD8.GFP strain" (methods)
+  genotype_includes: [FBal0097215]    # Mmus\Cd8a[UAS.cLa.EGFP], P{UAS-mCD8::GFP.L}LL6 (FBti0012686)
+expression:
+  # GEO RAW.tar: per-sample Cufflinks 1.0.3 genes.fpkm_tracking (FlyBase r5.39; rRNA, tRNA, snRNA, snoRNA,
+  # snmRNA and ribosomal protein genes masked), FPKM by FBgn. Rescaled per sample to TPM (exact within a
+  # sample). The ~90 rows keyed by a transcript id (FBtr) or by none are skipped and not in the totals.
+  # Not the series files 6Mid1+2 / 14Mid1+2, which pool the two replicates.
+  tpm_file: GSE41510_RAW.tar
+  tar:
+    member: '(?P<column>GSM\d+)_[^_]+_JF\d+_genes\.fpkm_tracking\.gz'
+    id_column: tracking_id
+    value_column: FPKM
+  column_key: gsm
+  # Cufflinks assigns each fragment once (probabilistically across overlapping genes), so merged genes'
+  # FPKMs add up
+  merged_genes: sum
+  author_values: FPKM
+  samples_per_file: 100

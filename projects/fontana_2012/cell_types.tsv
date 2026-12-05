@@ -1,0 +1,6 @@
+# Authors' cell type (GEO "cell type", samples.cell_type_field) -> FBbt cell type the sample is composed primarily
+# of. The sorted GFP+ cells are midline neurons and midline glia (and at 6-8 h their precursors); neurons are
+# most of them (about 18 per segment in the late embryo, FBbt:00016016's definition, citing this paper), so
+# typed as midline neurons (curator 2026-12-05).
+author_cell_type	cell_type	label	note
+CNS midline	FBbt:00016016	larval midline neuron	3.7sim-GAL4 GFP+ cells: mostly midline neurons, with midline glia

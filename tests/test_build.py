@@ -8,7 +8,7 @@ from vfb_scrnaseq.ingest import GeoSample, GeoSeries
 
 from vfb_epseq import build
 from vfb_epseq.project import (ENTITY_LIST, SCHEMA, Sample, flybase_entity_ids, sample_genotype, sample_sex,
-                               select_samples)
+                               sample_stage, select_samples)
 
 
 def _gsm(acc, title, dtype, driver):
@@ -28,7 +28,7 @@ def cfg(tmp_path):
             "samples": {"tissue": "FBbt:00000004", "stage": "FBdv:00005369", "drivers": "drivers.tsv",
                         "driver_field": "external driver id", "driver_type_field": "driver type",
                         "exclude_driver_types": {"control": "controls"}, "sex": "mixed"},
-            "expression": {"samples_per_file": 1}}
+            "expression": {"samples_per_file": 1, "author_values": "TPM"}}
 
 
 def test_select_samples(cfg):
@@ -135,6 +135,25 @@ def test_sample_sex():
         sample_sex(other, {"sex": "unknown"})
 
 
+def test_sample_stage(cfg):
+    """A stage per sample from a GEO characteristic (samples.stage_field, stages map), else
+    samples.stage; an unmapped value stops the build. The Sample's stage is emitted."""
+    sc = cfg["samples"]
+    gsm = _gsm("GSM1", "a_rep1", "single", "SS1")
+    gsm.characteristics["time-point"] = "6-8 hours After Egg Laying"
+    assert sample_stage(gsm, sc) == "FBdv:00005369"
+    sc.update(stage_field="time-point", stages={"6-8 hours After Egg Laying": "FBdv:00004450"})
+    assert sample_stage(gsm, sc) == "FBdv:00004450"
+    keep, _ = select_samples(GeoSeries("GSE1", samples=[gsm]), cfg)
+    assert keep[0].stage == "FBdv:00004450"
+    ent = build.entities(cfg, keep, build.IdLookup(cfg, {("Dataset", "GSE1"): "VFBseq_1",
+                                                          ("Sample", "GSE1:a_rep1"): "VFBseq_2"}))[2]
+    assert ent["stage"] == "FBdv:00004450"
+    gsm.characteristics["time-point"] = "14-16 hours After Egg Laying"
+    with pytest.raises(ValueError, match="14-16 hours"):
+        sample_stage(gsm, sc)
+
+
 def test_sample_genotype():
     """samples.genotype_includes for every sample, plus the sample's reporter
     (samples.reporter_field) from genotype_includes_by_reporter; [] leaves a reporter
@@ -210,7 +229,8 @@ def test_entities_emit(cfg, tmp_path):
     for label in ("DataSet", "BulkRNAseq_DataSet", "hasBulkRNAseq"):   # VFBquery gates on these
         assert f'AnnotationAssertion(neo_property:nodeLabel VFBseq:00000001 "{label}")' in text, label
     assert 'AnnotationAssertion(neo_custom:expression_unit VFBseq:00000001 "TPM")' in text
-    assert build.expression_unit({"expression": {"normalise": "cpm"}}) == "CPM"
+    assert build.expression_unit({"expression": {"author_values": "counts"}}) == "CPM"
+    assert f'AnnotationAssertion(IAO:0000115 VFBseq:00000001 "t")' in text      # no conversion note
     # the pub is declared as a :pub node, so the load links the Dataset to it
     pub = build.entities(cfg, SAMPLES, build.IdLookup(cfg, IDS))[1]
     assert pub == {"type": "Publication", "id": cfg["source"]["publication"], "neo_label": ["pub"]}
@@ -298,7 +318,7 @@ def test_pooled_libraries_and_cpm(cfg, tmp_path):
                           library_driver_row="driver line", library_cell_type_row="neuron_type/gene_id")
     cfg["expression"].update(xlsx={"sheet": "c", "column_row": 1, "header_row": 3,
                                    "gene_column": "neuron_type/gene_id"},
-                             sample_columns={"GSM1": "S_1"}, normalise="cpm")
+                             sample_columns={"GSM1": "S_1"}, author_values="counts")
     table = build.read_tpm(cfg, path)
     assert table.columns == ["S_1", "A1_pool", "A2_pool", "B1_pool"]
     assert table.meta["driver line"] == ["SS1", "SS1", "SS1", "SS2"]          # filled forward
@@ -320,6 +340,30 @@ def test_pooled_libraries_and_cpm(cfg, tmp_path):
     assert got == {("aIPgSS4_rep1", "FBgn1"): "250000", ("aIPgSS4_rep1", "FBgn2"): "750000",
                    ("pool_reps:A1", "FBgn1"): "750000", ("pool_reps:A1", "FBgn2"): "250000",
                    ("pool_reps:A2", "FBgn2"): "1000000", ("pool_reps:B1", "FBgn1"): "1000000"}
+
+
+def test_normalise_tpm(cfg, tmp_path):
+    """The authors' FPKM rescaled per sample to TPM (author_values: FPKM): each value over the
+    sample's total of FBgn rows, so ratios are kept; the unit is TPM, and the Dataset's
+    description says the values were converted. The scaling is never set by hand."""
+    path = tmp_path / "fpkm.txt.gz"
+    with gzip.open(path, "wt") as fh:
+        fh.write("gene_id\tgene_name\ta_rep1\tb_rep1\n"
+                    "FBgn1\tg1\t30\t1\nFBgn2\tg2\t10\t3\nFBtr9\tt9\t60\t60\n")  # no FBgn: not counted
+    cfg["expression"]["author_values"] = "FPKM"
+    genes = {"FBgn1": ("FBgn1", "g1"), "FBgn2": ("FBgn2", "g2")}
+    got = {(r[1], r[2]): r[4] for c in build.expression(cfg, build.read_tpm(cfg, path), SAMPLES,
+                                                         build.IdLookup(cfg, IDS), genes) for r in c}
+    assert got == {("a_rep1", "FBgn1"): "750000", ("a_rep1", "FBgn2"): "250000",
+                   ("b_rep1", "FBgn1"): "250000", ("b_rep1", "FBgn2"): "750000"}
+    assert build.expression_unit(cfg) == "TPM"
+    assert build.dataset_description(cfg) == "t. Expression levels are TPM, rescaled within each sample from the authors' FPKM."
+    cfg["expression"]["author_values"] = "fpkm"
+    with pytest.raises(ValueError, match="one of TPM, counts, FPKM, RPKM"):
+        list(build.expression(cfg, build.read_tpm(cfg, path), SAMPLES, build.IdLookup(cfg, IDS), genes))
+    cfg["expression"].update(author_values="FPKM", normalise="tpm")
+    with pytest.raises(ValueError, match="not set by hand"):
+        build.expression_unit(cfg)
 
 
 def test_tar_per_sample_files(cfg, tmp_path, monkeypatch):
@@ -346,7 +390,7 @@ def test_tar_per_sample_files(cfg, tmp_path, monkeypatch):
             tar.addfile(info, io.BytesIO(data))
     cfg["expression"].update(tar={"member": r"(?P<column>GSM\d+)_[^_]+_\d+_counts\.txt\.gz", "id_column": "Geneid",
                                   "value_column": "Counts", "gene_names_gtf": "https://example.org/g.gtf.gz"},
-                             column_key="gsm", normalise="cpm")
+                             column_key="gsm", author_values="counts")
     table = build.read_tpm(cfg, tar_path)
     assert table.columns == ["GSM1", "GSM2"]
     assert table.rows == [("FBgn1", "a", ["3", "0"]), ("FBgn2", "b", ["1", "5"])]

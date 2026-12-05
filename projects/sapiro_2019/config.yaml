@@ -38,8 +38,7 @@ expression:
     gene_names_gtf: https://ftp.ensembl.org/pub/release-88/gtf/drosophila_melanogaster/Drosophila_melanogaster.BDGP6.88.chr.gtf.gz
   column_key: gsm
   # raw counts only (the DESeq2-normalised values aren't in GEO): counts per million, as for scRNAseq
-  normalise: cpm
   # featureCounts gives each read to one gene (multi-overlap reads not counted), so a merged gene's count is the sum
   merged_genes: sum
-  value: CPM
+  author_values: counts
   samples_per_file: 100

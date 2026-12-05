@@ -102,6 +102,7 @@ class Sample:
     column: str = ""      # expression table column, where not derived from the title
     sex: str = ""         # female / male; '' for mixed sexes (`sample_sex`)
     genotype_includes: tuple[str, ...] = ()   # FlyBase reporter entities (`sample_genotype`)
+    stage: str = ""       # FBdv id (`sample_stage`)
 
     @property
     def name(self) -> str:
@@ -168,6 +169,19 @@ def sample_genotype(s, sc: dict) -> tuple[str, ...]:
                              f"samples.genotype_includes_by_reporter (curate it, or map it to [])")
         ids += [x for x in by_reporter[value] or [] if x not in ids]
     return tuple(ids)
+
+
+def sample_stage(s, sc: dict) -> str:
+    """The sample's FBdv stage: with samples.stage_field, that GEO characteristic's value
+    looked up in samples.stages (value -> FBdv id; raises on a value missing from the map,
+    so a new one is curated), else samples.stage."""
+    if not sc.get("stage_field"):
+        return sc["stage"]
+    value = (s.characteristic(sc["stage_field"]) or "").strip()
+    stages = sc.get("stages", {})
+    if value not in stages:
+        raise ValueError(f"{s.accession} {s.title!r}: {sc['stage_field']} {value!r} not in samples.stages (curate it)")
+    return stages[value]
 
 
 ENTITY_LIST = REPO_ROOT / "metadata" / "FlyBase_entity_list.txt"
@@ -243,7 +257,8 @@ def select_samples(series: GeoSeries, cfg: dict, table=None) -> tuple[list[Sampl
     column, driver and cell type (from the table's metadata rows; needs `table`): it gives
     one Sample per library. With samples.replicate_columns, a GEO sample whose biological
     replicates are separate table columns gives one Sample per replicate. Each Sample's sex
-    is from `sample_sex`, its reporter entities from `sample_genotype`. Raises on a driver missing from drivers.tsv or an author cell
+    is from `sample_sex`, its reporter entities from `sample_genotype`, its stage from
+    `sample_stage`. Raises on a driver missing from drivers.tsv or an author cell
     type missing from cell_types.tsv (new ones need curating), or a sample with no sex."""
     sc = cfg["samples"]
     columns = cfg.get("expression", {}).get("sample_columns", {})
@@ -264,6 +279,7 @@ def select_samples(series: GeoSeries, cfg: dict, table=None) -> tuple[list[Sampl
             parts = [("", columns.get(s.accession, ""), _driver_id(s, sc), None)]
         sex = sample_sex(s, sc)
         genotype = sample_genotype(s, sc)
+        stage = sample_stage(s, sc)
         for library, column, driver_id, author in parts:
             name = f"{s.title}:{library}" if library else s.title
             if driver_id not in drivers:
@@ -282,7 +298,7 @@ def select_samples(series: GeoSeries, cfg: dict, table=None) -> tuple[list[Sampl
                     continue
                 fbbt = cell_types[author]
             keep.append(Sample(s.title, s.accession, s.relations.get("BioSample", ""), driver_id, vfbexp,
-                               author or "", fbbt, library, column, sex, genotype))
+                               author or "", fbbt, library, column, sex, genotype, stage))
     if missing:
         raise ValueError(f"drivers not in {sc['drivers']} (curate them): {sorted(missing)}")
     if missing_types:

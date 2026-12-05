@@ -16,6 +16,9 @@ CLAUDE.md and docs/DESIGN.md *General curation rules*), which it installs as a p
 - Ids: `VFBseq_` ids are minted only in vfb-scRNAseq's registry
   (`scripts/mint_external_ids.py` there, from this repo's `id_keys.tsv`), in a PR there;
   commit the returned `ids.tsv` here. Accessions are xrefs, never IRIs.
+- Open the dataset PR here only after the registry PR in vfb-scRNAseq has merged (its CI's
+  `check_ids` fails until then). Build, test and commit on the branch meanwhile; check ids
+  locally with `scripts/check_ids.py --registry <the registry branch's registry.json>`.
 - Inputs (GEO SOFT, TPM tables / spreadsheets) go in `.cache/` (gitignored), never in git.
 - Commit on a branch and open a PR (no need to show the PR text first, as in
   vfb-scRNAseq); CI must pass.

@@ -1,0 +1,6 @@
+entity_type	natural_key	label	accession
+Dataset	GSE41510	Bulk RNA-seq data from Fontana (2012)	GSE41510
+Sample	GSE41510:6-8hr Midline Sample 1	6-8hr Midline Sample 1	SAMN01761192
+Sample	GSE41510:6-8hr Midline Sample 2	6-8hr Midline Sample 2	SAMN01761193
+Sample	GSE41510:14-16hr Midline Sample 1	14-16hr Midline Sample 1	SAMN01761195
+Sample	GSE41510:14-16hr Midline Sample 2	14-16hr Midline Sample 2	SAMN01761196

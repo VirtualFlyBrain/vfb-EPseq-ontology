@@ -53,8 +53,7 @@ expression:
     GSM4809506: Sample_18_7_1
     GSM4809507: Sample_18_7_2
   # counts only (no TPM): scaled to counts per million, as for scRNAseq (curator 2026-11-12)
-  normalise: cpm
   # RSEM assigns each read once and STARsolo each UMI once, so a merged gene's count is the sum
   merged_genes: sum
-  value: CPM
+  author_values: counts
   samples_per_file: 100

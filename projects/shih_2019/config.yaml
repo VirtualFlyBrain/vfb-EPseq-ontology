@@ -34,5 +34,5 @@ expression:
   tpm_file: GSE119629_table2_gene_x_sample.txt.gz
   # kallisto assigns each read once (EM over transcripts), so merged genes' TPMs add up
   merged_genes: sum
-  value: TPM
+  author_values: TPM
   samples_per_file: 100

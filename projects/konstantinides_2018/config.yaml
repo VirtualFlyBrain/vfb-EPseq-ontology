@@ -36,7 +36,6 @@ samples:
 expression:
   # GEO supplementary table: gene counts (integers), FBgn row names, one column per replicate
   tpm_file: GSE103772_FACS_sorted_cell_types_RNASeq.txt.gz
-  normalise: cpm
   merged_genes: sum
-  value: CPM
+  author_values: counts
   samples_per_file: 100

@@ -28,6 +28,7 @@ dropped, with its config, mappings and output files. Once it is live its id is f
 | `cypranowska_2025_gse301255` (not yet released) | Cypranowska et al. 2025 (FBrf0262952), FACS-sorted larval type I motor neurons: controls of the cac RNAi experiment | GEO GSE301255 / BioProject PRJNA1284346 | 5 | 1 |
 | `cypranowska_2025_gse250462` (not yet released) | Cypranowska et al. 2025 (FBrf0262952), as above: controls of the Rbp and unc-13 RNAi experiment | GEO GSE250462 / BioProject PRJNA1054107 | 6 | 1 |
 | `ozel_2021` (not yet released) | Özel et al. 2021 (FBrf0247762), bulk RNA-seq of FACS-sorted T4 and Pm2 optic lobe neurons | GEO GSE142788 / BioProject PRJNA598341 | 6 | 2 |
+| `fontana_2012` (not yet released) | Fontana & Crews 2012 (FBrf0219766), FACS-sorted embryonic CNS midline cells at 6-8 h and 14-16 h | GEO GSE41510 / BioProject PRJNA177341 | 4 | 1 |
 
 ## Outputs
 
