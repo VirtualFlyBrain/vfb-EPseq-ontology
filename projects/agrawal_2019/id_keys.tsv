@@ -1,0 +1,5 @@
+entity_type	natural_key	label	accession
+Dataset	GSE126186	Bulk RNA-seq data from Agrawal (2019)	GSE126186
+Sample	GSE126186:G2_GHRep1 Sample_635_PA_3_1	G2_GHRep1 Sample_635_PA_3_1	SAMN10881733
+Sample	GSE126186:G3_GHRep2 Sample_637_PA_5_1	G3_GHRep2 Sample_637_PA_5_1	SAMN10881731
+Sample	GSE126186:G4_GHRep3 Sample_639_PA_7_1	G4_GHRep3 Sample_639_PA_7_1	SAMN10881729

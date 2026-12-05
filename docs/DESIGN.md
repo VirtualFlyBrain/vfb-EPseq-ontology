@@ -94,7 +94,11 @@ pattern class).
 
 - **Driver -> VFBexp class** (`drivers.tsv`, keyed by the GEO characteristic
   `samples.driver_field`, or by the `driver` group of `samples.driver_pattern` on the title where
-  no characteristic names the driver). A split line can match several VFBexp classes: the same AD in
+  no characteristic names the driver, or `samples.driver` where neither names it and one driver
+  captured every sample, as stated in the GEO protocols). Samples to leave out (controls, perturbations,
+  other assays in the same series) are named by `exclude_driver_types`, keyed by the GEO characteristic
+  `samples.driver_type_field`, or, where only the title tells them apart, by the `type` group of
+  `samples.driver_type_pattern`, with the reason. A split line can match several VFBexp classes: the same AD in
   attP40 (`P{}`) and VK00027 (`PBac{}`), FBcos with the halves swapped, or later combined
   constructs. Take the line's AD and DBD insertions from Janelia's combinations file
   (`flylight-split-gal4-curation` `data/flylight_combination_lines_VFB.tsv`) and check them
@@ -172,7 +176,8 @@ pattern class).
   missing from the map stops the build); otherwise `samples.stage` for every sample.
 - **Cell types** (optional `cell_types.tsv`): the authors' type for each sample, matched
   from the title by `samples.cell_type_pattern` (or from a GEO characteristic,
-  `samples.cell_type_field`, with the pattern optional), mapped to one FBbt term (the common
+  `samples.cell_type_field`, with the pattern optional; or `samples.cell_type` where only the
+  protocols name it, one type for the series), mapped to one FBbt term (the common
   parent where the driver labels several types, as for a grouped cluster call in
   vfb-scRNAseq). Several terms are fine where each applies to most of the cells and
   they don't contradict one another, e.g. a type and its lineage or neurotransmitter
@@ -471,3 +476,30 @@ manuscript), so the standard CC BY 4.0. 6 GEO samples; 4 loaded. The first embry
   Checked: sim and the midline glia marker wrapper high, repo (lateral glia) near 0.
 - Build: 6 entities (VFBseq_00003748-00003752), 46,573 expression axioms, 12,867 genes. New for
   vfb-scRNAseq-gene-annotations: 23 genes and the reporter FBal0097215 (a genes release is needed).
+
+## Agrawal 2019 (`agrawal_2019`; ids minted, not yet released)
+
+GEO GSE126186 (BioProject PRJNA521256), FBrf0241967, BMC Biol 17:30, CC BY 4.0 (PMC6456965). 78 GEO samples;
+3 loaded.
+
+- **Method / tissue / stage / sex:** 24-48 h old males housed 4 days in groups of 20 or singly; brains
+  dissected, dissociated and FACS-sorted for TH-GAL4 > myr::GFP, nls-tdTomato cells (~1,500 from ~30 brains;
+  GEO extract protocol). Tissue *adult brain* (FBbt:00003624), *adult stage*, male. The paper's mini-INTACT
+  method is used for the ChIP-seq, not the RNA-seq.
+- **Driver:** named only in the protocols (TH-GAL4), so `samples.driver`: P{ple-GAL4.F} (FBtp0114847), the
+  GAL4 FlyBase curates for the paper; Sapiro 2019's TH-GAL4 class.
+- **Left out** (`samples.driver_type_pattern` on the title, as the characteristics are the same for every
+  sample): 72 ChIP-seq samples (H3K4me3 etc. and inputs) and the 3 single-housed RNA-seq samples (S2-S4:
+  social isolation, the experimental condition, which VFB cannot record on a sample; curator 2026-12-05).
+  Loaded: the group-housed G2-G4.
+- **Cell types:** *adult dopaminergic neuron* (FBbt:00058206; `samples.cell_type`); TH-GAL4 misses most PAM
+  neurons, so no narrower type.
+- **Reporters:** pJFRC29-10XUAS-IVS-myr::GFP-p10 (attP40) -> Avic\GFP[IVS.p10.10xUAS.Tag:Myr(Src64B)]
+  (FBal0270208) and pJFRC105-10XUAS-IVS-nlstdTomato (VK40) -> Disc\RFP[tdTomato.10xUAS.Tag:NLS(Unk)]
+  (FBal0368337); both names are FlyBase synonyms of the constructs.
+- **Expression:** GEO series file `GSE126186_RNAseq_edgeR_234_TPM.txt.gz`, edgeR TPM (STAR, Rsubread,
+  r6.02) by FBgn; columns G2-G4 matched by title prefix (`expression.sample_column`). Each sample sums to 1e6.
+  Gene ids (Chado, FB2026_03): 130 secondary ids replaced, 3 split and 1 withdrawn dropped, 5 merges summed.
+  Checked: ple, DAT, Vmat high; repo (glia) near 0.
+- Build: 4 entities (VFBseq_00003753-00003756), 32,251 expression axioms, 12,806 genes. New for
+  vfb-scRNAseq-gene-annotations: 1 gene and the reporter FBal0270208.

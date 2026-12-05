@@ -1,0 +1,55 @@
+# Agrawal et al. 2019 (BMC Biol 17:30), FACS-sorted dopaminergic neurons (TH-GAL4 > UAS-myr::GFP, UAS-nls-tdTomato)
+# from dissected brains of adult males housed for 4 days in groups of 20 or singly. GSE126186 also holds the
+# paper's mini-INTACT ChIP-seq (72 samples), left out. Only the 3 group-housed RNA-seq samples are loaded
+# (curator 2026-12-05): single housing is the experimental condition, and VFB cannot record housing on a sample.
+# Not in a VFB release yet, so still open to change (docs/DESIGN.md).
+project: agrawal_2019
+source:
+  geo_series: GSE126186
+  bioproject: PRJNA521256
+  publication: FlyBase:FBrf0241967
+  first_author: Agrawal
+  year: 2019
+dataset:
+  label_prefix: Bulk RNA-seq data from   # -> "Bulk RNA-seq data from Agrawal (2019)"
+  assay_type: FBcv:0009018    # cell type-specific RNA-sequencing analysis
+  # IAO:0000115 description: the GEO series title, plus which samples are included
+  title: >-
+    mini-INTACT reveals social isolation-induced epigenetic changes in Drosophila dopaminergic neurons. Only
+    the RNA-seq samples (FACS-sorted dopaminergic neurons) from group-housed males are included.
+  licence: CC-BY-4.0          # BMC Biology, CC BY (PMC6456965)
+samples:
+  # "brains were dissected" (GEO extract protocol); 24-48 h old males housed 4 days, so adult
+  tissue: FBbt:00003624       # adult brain
+  stage: FBdv:00005369        # adult stage
+  sex: male                   # "24-48 hour-old males" (GEO treatment protocol)
+  drivers: drivers.tsv
+  # no GEO characteristic or title names the driver (GEO "strain: canton-S" is the background); the extract
+  # protocol says TH-GAL4 for every RNA-seq sample
+  driver: TH-GAL4
+  # nothing but the title tells the ChIP-seq and single-housed samples apart (same characteristics as the
+  # RNA-seq samples): H3K4me3_GH_ChIPseq_rep1 ..., S2_SHRep1 ...; group-housed RNA-seq titles (G2_GHRep1 ...)
+  # match neither, so are kept
+  driver_type_pattern: '(?P<type>ChIPseq|SHRep)'
+  exclude_driver_types:
+    ChIPseq: ChIP-seq (mini-INTACT histone marks and inputs), not expression
+    SHRep: >-
+      single-housed males (social isolation, the paper's experimental condition); only the group-housed
+      samples are loaded (curator 2026-12-05)
+  # reporters (GEO extract protocol): pJFRC29-10XUAS-IVS-myr::GFP-p10 in attP40 and
+  # pJFRC105-10XUAS-IVS-nlstdTomato in VK40 (FlyBase synonyms of these constructs)
+  genotype_includes:
+    - FBal0270208    # Avic\GFP[IVS.p10.10xUAS.Tag:Myr(Src64B)]
+    - FBal0368337    # Disc\RFP[tdTomato.10xUAS.Tag:NLS(Unk)]
+  cell_types: cell_types.tsv
+  cell_type: dopaminergic neurons     # GEO extract protocol; not in the titles or characteristics
+expression:
+  # GEO series file: edgeR TPM (STAR, Rsubread on FlyBase r6.02) by FBgn, columns G2 G3 G4 S2 S3 S4 (R
+  # write.table: the header has no gene id field)
+  tpm_file: GSE126186_RNAseq_edgeR_234_TPM.txt.gz
+  # column: the title prefix, G2_GHRep1 Sample_635_PA_3_1 -> G2
+  sample_column: '^(?P<column>[GS]\d)_'
+  # Rsubread featureCounts counts each read at most once, so merged genes' values add up
+  merged_genes: sum
+  author_values: TPM
+  samples_per_file: 100

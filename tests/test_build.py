@@ -89,6 +89,24 @@ def test_select_samples_driver_pattern(cfg):
     assert [(s.driver_id, s.expression_pattern) for s in keep] == [("SS1", "VFBexp_FBtp1FBtp2")]
 
 
+def test_select_samples_series_driver(cfg):
+    """One driver and cell type for the whole series (samples.driver, cell_type), and samples told apart only by
+    their title left out by driver_type_pattern."""
+    for k in ("driver_field", "driver_type_field"):
+        del cfg["samples"][k]
+    cfg["samples"].update(driver="SS1", driver_type_pattern=r"(?P<type>ChIPseq|SHRep)",
+                          exclude_driver_types={"ChIPseq": "ChIP-seq", "SHRep": "single-housed"})
+    series = GeoSeries("GSE1", samples=[_gsm("GSM1", "H3K4me3_GH_ChIPseq_rep1 x", "", ""),
+                                        _gsm("GSM2", "G2_GHRep1 y", "", ""),
+                                        _gsm("GSM3", "S2_SHRep1 z", "", "")])
+    (cfg["_dir"] / "cell_types.tsv").write_text(
+        "author_cell_type\tcell_type\tlabel\tnote\ndopaminergic\tFBbt:00058206\t\t\n")
+    cfg["samples"].update(cell_types="cell_types.tsv", cell_type="dopaminergic")
+    keep, out = select_samples(series, cfg)
+    assert [(s.title, s.driver_id, s.cell_types) for s in keep] == [("G2_GHRep1 y", "SS1", ("FBbt:00058206",))]
+    assert {o["gsm"]: o["reason"] for o in out} == {"GSM1": "ChIP-seq", "GSM3": "single-housed"}
+
+
 def test_read_text_symbol_column(tmp_path):
     """A table of gene id then samples, with a full header (expression.symbol_column: false)."""
     path = tmp_path / "counts.txt.gz"
