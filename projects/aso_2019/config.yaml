@@ -49,5 +49,5 @@ expression:
   # RSEM assigns each read once (EM over transcripts), so a gene's TPM is the sum of its
   # transcripts', including those of genes FlyBase has since merged into it
   merged_genes: sum
-  value: TPM
+  author_values: TPM
   samples_per_file: 100

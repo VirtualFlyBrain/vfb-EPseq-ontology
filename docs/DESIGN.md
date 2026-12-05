@@ -149,10 +149,24 @@ pattern class).
   transcript- or exon-level values is not loaded (curator 2026-11-12: e.g. Abruzzi 2017,
   ESAT per-transcript values where isoforms sharing a 3' end get the same reads); summing
   transcripts is fine only where each read is assigned once (RSEM, Salmon), as the authors'
-  own gene value. Counts with no normalised values are scaled to counts per million
-  (`expression.normalise: cpm`, as for scRNAseq), over the sample's FBgn rows. FPKM / RPKM
-  are rescaled the same way to TPM (`expression.normalise: tpm`; exact within a sample, so
-  the authors' values keep their ratios and the unit matches the other datasets).
+  own gene value.
+- **Converting values: one method per kind of input** (curator 2026-12-05). Each project
+  declares what the authors gave, `expression.author_values`, and the build picks the
+  conversion from it (`AUTHOR_VALUES` in `src/vfb_epseq/build.py`); it is never chosen per
+  dataset:
+  - `TPM`: loaded as given.
+  - `counts` (no normalised values): scaled to counts per million (CPM), as for scRNAseq.
+  - `FPKM` / `RPKM`: rescaled to TPM (exact within a sample: the authors' values keep their
+    ratios, and the unit matches the other datasets).
+
+  Both scalings are per sample, over the sum of the sample's FBgn rows before id mapping
+  (rows with no FBgn, e.g. spike-ins, transgenes, transcript-keyed or unannotated loci, are
+  not counted; split and withdrawn ids are). Merged genes follow `expression.merged_genes`.
+  Every converted dataset is flagged in its Dataset description with fixed wording
+  (`CONVERSION_NOTES`): "Expression levels are TPM, rescaled within each sample from the
+  authors' FPKM." The unit loaded is the Dataset's `expression_unit`. Datasets converted so
+  far: Fontana 2012 (FPKM). CPM datasets are not flagged: the unit itself says the values
+  were scaled from counts.
 - **Stage per sample** (`samples.stage_field`, `samples.stages`): where a dataset's samples
   are from different stages, the GEO characteristic's value is mapped to FBdv (a value
   missing from the map stops the build); otherwise `samples.stage` for every sample.
@@ -449,7 +463,7 @@ manuscript), so the standard CC BY 4.0. 6 GEO samples; 4 loaded. The first embry
 - **Reporter:** P{UAS-mCD8-GFP.L}LL6 (methods; Lee & Luo 1999) -> Mmus\Cd8a[UAS.cLa.EGFP] (FBal0097215).
 - **Expression:** GEO RAW.tar, per-sample Cufflinks 1.0.3 `genes.fpkm_tracking` (r5.39; rRNA, tRNA, snRNA,
   snoRNA, snmRNA and ribosomal protein genes masked), FPKM by FBgn (`tar.value_column: FPKM`), rescaled per
-  sample to TPM (`expression.normalise: tpm`). Rows keyed by a transcript id (0.02% of a sample's FPKM) or
+  sample to TPM (`expression.author_values: FPKM`; flagged in the Dataset description). Rows keyed by a transcript id (0.02% of a sample's FPKM) or
   by none (Cufflinks loci with no reference gene, 0.4-0.7%) are skipped and not in the totals. Not the series files `6Mid1+2` / `14Mid1+2`, which pool the replicates. Cufflinks rows
   marked LOWDATA or FAIL are loaded as given (the authors' values; FAIL includes highly expressed genes such
   as Cam and cpx, 3.5-8% of a sample's FPKM, so dropping them would distort the rest). Gene ids (Chado, FB2026_03): 715 secondary

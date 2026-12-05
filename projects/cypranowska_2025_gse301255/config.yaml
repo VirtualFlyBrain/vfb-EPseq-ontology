@@ -57,8 +57,7 @@ expression:
     GSM9078879: OK6-ATTP2-205
     GSM9078880: OK6-ATTP2-206
     GSM9078881: OK6-ATTP2-208
-  normalise: cpm
   # featureCounts counts each read at most once, so merged genes' counts add up
   merged_genes: sum
-  value: CPM
+  author_values: counts
   samples_per_file: 100

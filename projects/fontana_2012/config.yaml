@@ -53,9 +53,8 @@ expression:
     id_column: tracking_id
     value_column: FPKM
   column_key: gsm
-  normalise: tpm
   # Cufflinks assigns each fragment once (probabilistically across overlapping genes), so merged genes'
   # FPKMs add up
   merged_genes: sum
-  value: TPM
+  author_values: FPKM
   samples_per_file: 100

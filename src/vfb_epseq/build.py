@@ -89,10 +89,42 @@ class IdLookup:
 # FBbt types get hasBulkRNAseq at release polishing, from the loaded Samples.
 DATASET_NEO_LABELS = ["DataSet", "BulkRNAseq_DataSet", "hasBulkRNAseq"]
 
+# What the authors' values are (expression.author_values) -> (scaling, unit loaded). One method
+# per kind of input, so every dataset with the same input is converted the same way
+# (docs/DESIGN.md "Expression values"): TPM as given; counts to counts per million; FPKM / RPKM
+# to TPM. Both scalings are per sample, over the sample's FBgn rows (`expression`).
+AUTHOR_VALUES = {"TPM": (None, "TPM"), "counts": ("cpm", "CPM"), "FPKM": ("tpm", "TPM"), "RPKM": ("tpm", "TPM")}
+# Where the unit loaded is not the authors' unit under another name, the Dataset's description says so,
+# always in these words.
+CONVERSION_NOTES = {v: f"Expression levels are TPM, rescaled within each sample from the authors' {v}."
+                    for v in ("FPKM", "RPKM")}
+
+
+def author_values(cfg: dict) -> str:
+    """expression.author_values, checked: one of AUTHOR_VALUES. The scaling follows from it and
+    is never set by hand (no expression.normalise)."""
+    x = cfg["expression"]
+    if "normalise" in x:
+        raise ValueError("expression.normalise is not set by hand: set expression.author_values "
+                         f"({', '.join(AUTHOR_VALUES)}) and the build scales accordingly")
+    v = x.get("author_values")
+    if v not in AUTHOR_VALUES:
+        raise ValueError(f"expression.author_values: {v!r} (one of {', '.join(AUTHOR_VALUES)})")
+    return v
+
+
 def expression_unit(cfg: dict) -> str:
-    """Unit of the expression levels: CPM where the table's counts are normalised, else
-    TPM (the authors' TPM, or their FPKM rescaled per sample, `normalise: tpm`)."""
-    return "CPM" if cfg["expression"].get("normalise") == "cpm" else "TPM"
+    """Unit of the expression levels loaded: CPM from the authors' counts, else TPM (the
+    authors' TPM, or their FPKM / RPKM rescaled per sample)."""
+    return AUTHOR_VALUES[author_values(cfg)][1]
+
+
+def dataset_description(cfg: dict) -> str:
+    """The Dataset's description: dataset.title, plus CONVERSION_NOTES where the values were
+    converted to another unit."""
+    title = cfg["dataset"]["title"].strip()
+    note = CONVERSION_NOTES.get(author_values(cfg))
+    return f"{title}{'' if title.endswith('.') else '.'} {note}" if note else title
 
 
 # Sex as the FBbt organism a Sample is part of (vfb-scRNAseq schema `sex`, sex_options).
@@ -103,7 +135,7 @@ def entities(cfg: dict, samples: list[Sample], ids: IdLookup) -> list[dict]:
     src, ds, sc = cfg["source"], cfg["dataset"], cfg["samples"]
     ds_iri = VFB + ids.dataset()
     out = [{
-        "type": "EPseqDataset", "id": ds_iri, "name": dataset_label(cfg), "title": ds["title"],
+        "type": "EPseqDataset", "id": ds_iri, "name": dataset_label(cfg), "title": dataset_description(cfg),
         "neo_label": DATASET_NEO_LABELS, "site": "vfb:GEO", "accession": src["geo_series"],
         "publication": src["publication"], "expression_unit": expression_unit(cfg),
         "licence": LICENCES[ds["licence"]],   # the stated one, else the standard CC BY (required)
@@ -332,12 +364,12 @@ def expression(cfg: dict, table: TpmTable, samples: list[Sample], ids: IdLookup,
     differ is dropped, since the overlap between the old models is unknown; `sum`: for
     tables where each read is assigned once (e.g. RSEM's EM), the rows are summed.
 
-    `expression.normalise: cpm` (for tables of counts) scales each sample to counts per
-    million: the value over the sum of the sample's gene rows in the table (every FBgn row,
-    before id mapping, so dropped ids don't rescale the rest; spike-ins and transgenes,
-    which have no FBgn, are not counted). `normalise: tpm` (for FPKM / RPKM) scales the
-    same way to a million: within a sample TPM is FPKM over the sample's FPKM total, so
-    the authors' values keep their ratios."""
+    The scaling follows from `expression.author_values` (AUTHOR_VALUES): counts are scaled
+    to counts per million, FPKM / RPKM to TPM (within a sample TPM is FPKM over the sample's
+    FPKM total, so the authors' values keep their ratios), TPM is loaded as given. Both
+    scalings divide by the sum of the sample's gene rows in the table: every FBgn row,
+    before id mapping, so dropped ids don't rescale the rest; rows with no FBgn (spike-ins,
+    transgenes, transcript-keyed or unannotated loci) are not counted."""
     col = {t: i for i, t in enumerate(table.columns)}
     scol = {s.name: sample_column(cfg, s) for s in samples}
     missing = [t for t, c in scol.items() if c not in col]
@@ -359,9 +391,7 @@ def expression(cfg: dict, table: TpmTable, samples: list[Sample], ids: IdLookup,
                 kept[cur] = vs[0]
         else:
             raise ValueError(f"expression.merged_genes: {mode!r} (identical or sum)")
-    norm = cfg["expression"].get("normalise")
-    if norm not in (None, "cpm", "tpm"):
-        raise ValueError(f"expression.normalise: {norm!r} (cpm, tpm or unset)")
+    norm = AUTHOR_VALUES[author_values(cfg)][0]
     scale = [1.0] * len(table.columns)
     if norm:
         totals = [sum(float(v or 0) for v in t) for t in zip(*(vals for _, _, vals in table.rows))]

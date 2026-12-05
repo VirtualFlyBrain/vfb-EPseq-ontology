@@ -47,8 +47,7 @@ expression:
     PP2A-B_: "PP2A-B'"
     beta_COP: "beta'COP"
   sample_column: '(?P<column>.+)_RNAseq$'
-  normalise: cpm
   # HTSeq (union mode) counts each read at most once, so merged genes' counts add up
   merged_genes: sum
-  value: CPM
+  author_values: counts
   samples_per_file: 100

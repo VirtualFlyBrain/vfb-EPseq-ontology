@@ -228,7 +228,7 @@
         <neo_property:nodeLabel>BulkRNAseq_DataSet</neo_property:nodeLabel>
         <neo_property:nodeLabel>DataSet</neo_property:nodeLabel>
         <neo_property:nodeLabel>hasBulkRNAseq</neo_property:nodeLabel>
-        <obo:IAO_0000115>Transcriptome analysis of Drosophila CNS midline cells reveals diverse peptidergic properties and a role for castor in neuronal differentiation</obo:IAO_0000115>
+        <obo:IAO_0000115>Transcriptome analysis of Drosophila CNS midline cells reveals diverse peptidergic properties and a role for castor in neuronal differentiation. Expression levels are TPM, rescaled within each sample from the authors&apos; FPKM.</obo:IAO_0000115>
         <dc:licence rdf:resource="http://virtualflybrain.org/reports/VFBlicense_CC_BY_4_0"/>
         <dc:references rdf:resource="http://flybase.org/reports/FBrf0219766"/>
         <oboInOwl:hasDbXref rdf:resource="http://virtualflybrain.org/reports/GEO"/>
