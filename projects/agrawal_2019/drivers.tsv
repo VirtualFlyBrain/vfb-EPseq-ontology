@@ -1,0 +1,4 @@
+# Driver -> VFB expression pattern class. TH-GAL4 = P{ple-GAL4.F} (FBtp0114847; allele Scer\GAL4[ple.PF]
+# FBal0322968), the one GAL4 FlyBase curates for FBrf0241967 (checked 2026-12-05); same class as Sapiro 2019's TH-GAL4.
+driver	expression_pattern	note
+TH-GAL4	VFBexp_FBtp0114847	P{ple-GAL4.F}

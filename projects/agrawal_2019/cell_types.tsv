@@ -1,0 +1,4 @@
+# Authors' cell type (samples.cell_type, from the GEO extract protocol) -> FBbt cell type the sample is composed
+# primarily of. Dissected brains, so the adult term (as Sapiro 2019's TH-GAL4 samples). Checked against FBbt 2026-12-05.
+author_cell_type	cell_type	label	note
+dopaminergic neurons	FBbt:00058206	adult dopaminergic neuron	TH-GAL4 > GFP+ cells; TH-GAL4 misses most PAM neurons, so no narrower type

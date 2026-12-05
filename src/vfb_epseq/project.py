@@ -113,7 +113,10 @@ class Sample:
 def _author_cell_type(sc: dict, s, driver: str) -> str | None:
     """The authors' cell type: the GEO characteristic samples.cell_type_field where set,
     else the sample title; matched by samples.cell_type_pattern where set (a regex with a
-    `cell_type` group; `{driver}` stands for the sample's driver), else taken whole."""
+    `cell_type` group; `{driver}` stands for the sample's driver), else taken whole; or,
+    where neither names it (one cell type for the whole series), samples.cell_type."""
+    if sc.get("cell_type"):
+        return sc["cell_type"]
     text = (s.characteristic(sc["cell_type_field"]) or "") if sc.get("cell_type_field") else s.title
     if not sc.get("cell_type_pattern"):
         return text.strip() or None
@@ -125,11 +128,27 @@ def _author_cell_type(sc: dict, s, driver: str) -> str | None:
 def _driver_id(s, sc: dict) -> str:
     """The sample's driver name: the GEO characteristic samples.driver_field, or, where no
     characteristic names it, the `driver` group of samples.driver_pattern matched against
-    the title ('' if neither gives one; a missing driver stops select_samples)."""
+    the title, or, where neither names it (one driver for the whole series), samples.driver
+    ('' if none gives one; a missing driver stops select_samples)."""
+    if sc.get("driver"):
+        return sc["driver"]
     if sc.get("driver_field"):
         return (s.characteristic(sc["driver_field"]) or "").strip()
     m = re.search(sc["driver_pattern"], s.title)
     return m.group("driver").strip() if m else ""
+
+
+def _driver_type(s, sc: dict) -> str:
+    """The sample's driver type, matched against exclude_driver_types: the GEO
+    characteristic samples.driver_type_field, or the `type` group of
+    samples.driver_type_pattern searched in the title, where no characteristic tells the
+    samples apart ('' if neither gives one)."""
+    if sc.get("driver_type_field"):
+        return (s.characteristic(sc["driver_type_field"]) or "").strip()
+    if sc.get("driver_type_pattern"):
+        m = re.search(sc["driver_type_pattern"], s.title)
+        return m.group("type").strip() if m else ""
+    return ""
 
 
 SEXES = ("female", "male", "mixed")
@@ -250,8 +269,9 @@ def select_samples(series: GeoSeries, cfg: dict, table=None) -> tuple[list[Sampl
     """(samples to load, [{title, gsm, reason}] left out), in GEO order.
 
     The driver is the GEO characteristic samples.driver_field (or samples.driver_pattern
-    on the title, `_driver_id`); samples whose
-    samples.driver_type_field value is in exclude_driver_types are left out. With
+    on the title, or samples.driver: `_driver_id`); samples whose driver type
+    (samples.driver_type_field or driver_type_pattern, `_driver_type`) is in
+    exclude_driver_types are left out. With
     samples.cell_types, each sample's author cell type (from its title) is mapped to FBbt.
     A GEO sample in samples.libraries pools several libraries, each with its own table
     column, driver and cell type (from the table's metadata rows; needs `table`): it gives
@@ -267,7 +287,7 @@ def select_samples(series: GeoSeries, cfg: dict, table=None) -> tuple[list[Sampl
     exclude = sc.get("exclude_driver_types", {})
     keep, left_out, missing, missing_types = [], [], set(), set()
     for s in series.samples:
-        dtype = (s.characteristic(sc["driver_type_field"]) or "").strip() if sc.get("driver_type_field") else ""
+        dtype = _driver_type(s, sc)
         if dtype in exclude:
             left_out.append({"title": s.title, "gsm": s.accession, "reason": exclude[dtype].strip()})
             continue
