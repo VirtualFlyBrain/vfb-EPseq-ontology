@@ -1,8 +1,8 @@
 # Fontana & Crews 2012 (Dev Biol 372:131), FACS-sorted CNS midline cells (3.7sim-GAL4 > UAS-mCD8::GFP) from
 # whole dissociated embryos, 6-8 h and 14-16 h after egg laying, two GFP+ midline samples per time point. The
 # GFP- "non-midline" sample of each time point (all other embryonic cells) is left out: it is not the driver's
-# expression pattern. The sorted cells are midline neurons and glia (and at 6-8 h their precursors), so the
-# Samples are not typed by an FBbt cell type: their common parent would be no narrower than "cell".
+# expression pattern. The sorted cells are midline neurons and glia (and at 6-8 h their precursors), mostly
+# neurons, so typed as larval midline neuron (curator 2026-12-05; cell_types.tsv).
 # Not in a VFB release yet, so still open to change (docs/DESIGN.md).
 project: fontana_2012
 source:
@@ -32,6 +32,8 @@ samples:
   drivers: drivers.tsv
   driver_field: genotype
   # GEO "cell type": CNS midline (GFP+) / Non-midline (GFP-, the rest of the embryo)
+  cell_types: cell_types.tsv
+  cell_type_field: cell type
   driver_type_field: cell type
   exclude_driver_types:
     Non-midline: >-

@@ -118,6 +118,12 @@
     
 
 
+    <!-- http://purl.obolibrary.org/obo/RO_0002473 -->
+
+    <ObjectProperty rdf:about="http://purl.obolibrary.org/obo/RO_0002473"/>
+    
+
+
     <!-- http://purl.obolibrary.org/obo/RO_0002490 -->
 
     <ObjectProperty rdf:about="http://purl.obolibrary.org/obo/RO_0002490"/>
@@ -144,6 +150,12 @@
     <!-- http://purl.obolibrary.org/obo/FBbt_00000052 -->
 
     <Class rdf:about="http://purl.obolibrary.org/obo/FBbt_00000052"/>
+    
+
+
+    <!-- http://purl.obolibrary.org/obo/FBbt_00016016 -->
+
+    <Class rdf:about="http://purl.obolibrary.org/obo/FBbt_00016016"/>
     
 
 
@@ -250,6 +262,12 @@
         </rdf:type>
         <rdf:type>
             <Restriction>
+                <onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002473"/>
+                <someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/FBbt_00016016"/>
+            </Restriction>
+        </rdf:type>
+        <rdf:type>
+            <Restriction>
                 <onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002490"/>
                 <someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/FBdv_00004450"/>
             </Restriction>
@@ -290,6 +308,12 @@
             <Restriction>
                 <onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002131"/>
                 <someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/FBbt_00000052"/>
+            </Restriction>
+        </rdf:type>
+        <rdf:type>
+            <Restriction>
+                <onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002473"/>
+                <someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/FBbt_00016016"/>
             </Restriction>
         </rdf:type>
         <rdf:type>
@@ -338,6 +362,12 @@
         </rdf:type>
         <rdf:type>
             <Restriction>
+                <onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002473"/>
+                <someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/FBbt_00016016"/>
+            </Restriction>
+        </rdf:type>
+        <rdf:type>
+            <Restriction>
                 <onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002490"/>
                 <someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/FBdv_00005333"/>
             </Restriction>
@@ -378,6 +408,12 @@
             <Restriction>
                 <onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002131"/>
                 <someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/FBbt_00000052"/>
+            </Restriction>
+        </rdf:type>
+        <rdf:type>
+            <Restriction>
+                <onProperty rdf:resource="http://purl.obolibrary.org/obo/RO_0002473"/>
+                <someValuesFrom rdf:resource="http://purl.obolibrary.org/obo/FBbt_00016016"/>
             </Restriction>
         </rdf:type>
         <rdf:type>

@@ -443,14 +443,16 @@ manuscript), so the standard CC BY 4.0. 6 GEO samples; 4 loaded. The first embry
   P{GAL4-sim.3.7} (FBtp0007877), whose allele FlyBase curates for the paper.
 - **Left out:** the GFP- "non-midline" sample of each time point (GEO `cell type: Non-midline`): every other
   embryonic cell, not the driver's pattern.
-- **Cell types:** none. The sorted cells are midline neurons and midline glia (and, at 6-8 h, their
-  precursors); their common parent is no narrower than *cell*, and the paper types no sample further.
+- **Cell types:** GEO `cell type: CNS midline` -> *larval midline neuron* (FBbt:00016016; curator
+  2026-12-05). The sorted cells are midline neurons and midline glia (and, at 6-8 h, their precursors);
+  neurons are most of them (about 18 per segment in the late embryo, the term's definition, citing this paper).
 - **Reporter:** P{UAS-mCD8-GFP.L}LL6 (methods; Lee & Luo 1999) -> Mmus\Cd8a[UAS.cLa.EGFP] (FBal0097215).
 - **Expression:** GEO RAW.tar, per-sample Cufflinks 1.0.3 `genes.fpkm_tracking` (r5.39; rRNA, tRNA, snRNA,
   snoRNA, snmRNA and ribosomal protein genes masked), FPKM by FBgn (`tar.value_column: FPKM`), rescaled per
-  sample to TPM (`expression.normalise: tpm`). About 90 rows keyed by a transcript id or none are skipped
-  (not in the totals). Not the series files `6Mid1+2` / `14Mid1+2`, which pool the replicates. Cufflinks rows
-  marked LOWDATA or FAIL are loaded as given (the authors' values). Gene ids (Chado, FB2026_03): 715 secondary
+  sample to TPM (`expression.normalise: tpm`). Rows keyed by a transcript id (0.02% of a sample's FPKM) or
+  by none (Cufflinks loci with no reference gene, 0.4-0.7%) are skipped and not in the totals. Not the series files `6Mid1+2` / `14Mid1+2`, which pool the replicates. Cufflinks rows
+  marked LOWDATA or FAIL are loaded as given (the authors' values; FAIL includes highly expressed genes such
+  as Cam and cpx, 3.5-8% of a sample's FPKM, so dropping them would distort the rest). Gene ids (Chado, FB2026_03): 715 secondary
   ids replaced, 42 split and 7 withdrawn dropped, 115 merges summed (Cufflinks assigns each fragment once).
   Checked: sim and the midline glia marker wrapper high, repo (lateral glia) near 0.
 - Build: 6 entities (VFBseq_00003748-00003752), 46,573 expression axioms, 12,867 genes. New for
