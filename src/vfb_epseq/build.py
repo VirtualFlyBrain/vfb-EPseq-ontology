@@ -91,7 +91,7 @@ DATASET_NEO_LABELS = ["DataSet", "BulkRNAseq_DataSet", "hasBulkRNAseq"]
 
 def expression_unit(cfg: dict) -> str:
     """Unit of the expression levels: CPM where the table's counts are normalised, else
-    the authors' TPM."""
+    TPM (the authors' TPM, or their FPKM rescaled per sample, `normalise: tpm`)."""
     return "CPM" if cfg["expression"].get("normalise") == "cpm" else "TPM"
 
 
@@ -120,7 +120,7 @@ def entities(cfg: dict, samples: list[Sample], ids: IdLookup) -> list[dict]:
             "type": "DriverSample", "id": VFB + ids.sample(s), "name": sample_label(cfg, s),
             "associated_dataset": ds_iri, "neo_label": ["Sample"],
             "sample_tissue": sc.get("tissue_by_cell_type", {}).get(s.author_cell_type, [sc["tissue"]]),
-            "stage": sc["stage"],
+            "stage": s.stage or sc["stage"],
             **({"sex": SEX_ORGANISM[s.sex]} if s.sex else {}),   # none for mixed sexes
             "expression_pattern": f"vfb:{s.expression_pattern}",
             **({"cell_type": list(s.cell_types)} if s.cell_types else {}),
@@ -335,7 +335,9 @@ def expression(cfg: dict, table: TpmTable, samples: list[Sample], ids: IdLookup,
     `expression.normalise: cpm` (for tables of counts) scales each sample to counts per
     million: the value over the sum of the sample's gene rows in the table (every FBgn row,
     before id mapping, so dropped ids don't rescale the rest; spike-ins and transgenes,
-    which have no FBgn, are not counted)."""
+    which have no FBgn, are not counted). `normalise: tpm` (for FPKM / RPKM) scales the
+    same way to a million: within a sample TPM is FPKM over the sample's FPKM total, so
+    the authors' values keep their ratios."""
     col = {t: i for i, t in enumerate(table.columns)}
     scol = {s.name: sample_column(cfg, s) for s in samples}
     missing = [t for t, c in scol.items() if c not in col]
@@ -358,10 +360,10 @@ def expression(cfg: dict, table: TpmTable, samples: list[Sample], ids: IdLookup,
         else:
             raise ValueError(f"expression.merged_genes: {mode!r} (identical or sum)")
     norm = cfg["expression"].get("normalise")
-    if norm not in (None, "cpm"):
-        raise ValueError(f"expression.normalise: {norm!r} (cpm or unset)")
+    if norm not in (None, "cpm", "tpm"):
+        raise ValueError(f"expression.normalise: {norm!r} (cpm, tpm or unset)")
     scale = [1.0] * len(table.columns)
-    if norm == "cpm":
+    if norm:
         totals = [sum(float(v or 0) for v in t) for t in zip(*(vals for _, _, vals in table.rows))]
         scale = [1e6 / t if t else 0.0 for t in totals]
     symbols = {cur: sym for cur, sym in genes.values()}

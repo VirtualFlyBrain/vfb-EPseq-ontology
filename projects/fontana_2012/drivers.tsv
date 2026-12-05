@@ -1,0 +1,5 @@
+# GEO "genotype" -> VFB expression pattern class. 3.7sim-GAL4 (Xiao et al. 1996) = P{GAL4-sim.3.7}
+# (FBtp0007877; allele Scer\GAL4[sim.P3.7] FBal0060666, which FlyBase curates for FBrf0219766). VFB has the class,
+# with FlyBase expression in ventral midline of embryo from this paper (checked 2026-12-05).
+driver	expression_pattern	note
+w1118 ; 3.7sim-GAL4 ; UAS-mCD8.GFP	VFBexp_FBtp0007877	P{GAL4-sim.3.7}

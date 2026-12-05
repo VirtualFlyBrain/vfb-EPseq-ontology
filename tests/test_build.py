@@ -8,7 +8,7 @@ from vfb_scrnaseq.ingest import GeoSample, GeoSeries
 
 from vfb_epseq import build
 from vfb_epseq.project import (ENTITY_LIST, SCHEMA, Sample, flybase_entity_ids, sample_genotype, sample_sex,
-                               select_samples)
+                               sample_stage, select_samples)
 
 
 def _gsm(acc, title, dtype, driver):
@@ -133,6 +133,25 @@ def test_sample_sex():
         sample_sex(other, {})
     with pytest.raises(ValueError, match="not one of"):
         sample_sex(other, {"sex": "unknown"})
+
+
+def test_sample_stage(cfg):
+    """A stage per sample from a GEO characteristic (samples.stage_field, stages map), else
+    samples.stage; an unmapped value stops the build. The Sample's stage is emitted."""
+    sc = cfg["samples"]
+    gsm = _gsm("GSM1", "a_rep1", "single", "SS1")
+    gsm.characteristics["time-point"] = "6-8 hours After Egg Laying"
+    assert sample_stage(gsm, sc) == "FBdv:00005369"
+    sc.update(stage_field="time-point", stages={"6-8 hours After Egg Laying": "FBdv:00004450"})
+    assert sample_stage(gsm, sc) == "FBdv:00004450"
+    keep, _ = select_samples(GeoSeries("GSE1", samples=[gsm]), cfg)
+    assert keep[0].stage == "FBdv:00004450"
+    ent = build.entities(cfg, keep, build.IdLookup(cfg, {("Dataset", "GSE1"): "VFBseq_1",
+                                                          ("Sample", "GSE1:a_rep1"): "VFBseq_2"}))[2]
+    assert ent["stage"] == "FBdv:00004450"
+    gsm.characteristics["time-point"] = "14-16 hours After Egg Laying"
+    with pytest.raises(ValueError, match="14-16 hours"):
+        sample_stage(gsm, sc)
 
 
 def test_sample_genotype():
@@ -320,6 +339,25 @@ def test_pooled_libraries_and_cpm(cfg, tmp_path):
     assert got == {("aIPgSS4_rep1", "FBgn1"): "250000", ("aIPgSS4_rep1", "FBgn2"): "750000",
                    ("pool_reps:A1", "FBgn1"): "750000", ("pool_reps:A1", "FBgn2"): "250000",
                    ("pool_reps:A2", "FBgn2"): "1000000", ("pool_reps:B1", "FBgn1"): "1000000"}
+
+
+def test_normalise_tpm(cfg, tmp_path):
+    """FPKM rescaled per sample to TPM (normalise: tpm): each value over the sample's total
+    of FBgn rows, so ratios are kept; the unit is TPM."""
+    path = tmp_path / "fpkm.txt.gz"
+    with gzip.open(path, "wt") as fh:
+        fh.write("gene_id\tgene_name\ta_rep1\tb_rep1\n"
+                    "FBgn1\tg1\t30\t1\nFBgn2\tg2\t10\t3\nFBtr9\tt9\t60\t60\n")  # no FBgn: not counted
+    cfg["expression"]["normalise"] = "tpm"
+    genes = {"FBgn1": ("FBgn1", "g1"), "FBgn2": ("FBgn2", "g2")}
+    got = {(r[1], r[2]): r[4] for c in build.expression(cfg, build.read_tpm(cfg, path), SAMPLES,
+                                                         build.IdLookup(cfg, IDS), genes) for r in c}
+    assert got == {("a_rep1", "FBgn1"): "750000", ("a_rep1", "FBgn2"): "250000",
+                   ("b_rep1", "FBgn1"): "250000", ("b_rep1", "FBgn2"): "750000"}
+    assert build.expression_unit(cfg) == "TPM"
+    cfg["expression"]["normalise"] = "fpkm"
+    with pytest.raises(ValueError, match="cpm, tpm or unset"):
+        list(build.expression(cfg, build.read_tpm(cfg, path), SAMPLES, build.IdLookup(cfg, IDS), genes))
 
 
 def test_tar_per_sample_files(cfg, tmp_path, monkeypatch):

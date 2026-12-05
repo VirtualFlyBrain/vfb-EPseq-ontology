@@ -34,7 +34,7 @@ previously by BioProject). The vfb-k8s `epseq-publish` Argo workflow (run on dem
 unzipped as `VFB_EPseq_exp_<project>_<n>.owl`:
 
     argo -n pipeline submit --from wftmpl/epseq-publish -p layout=project \
-      -p projects="davis_2020 aso_2019 schretter_2020 sapiro_2019 konstantinides_2018 shih_2019 cypranowska_2025_gse301255 cypranowska_2025_gse250462 ozel_2021"
+      -p projects="davis_2020 aso_2019 schretter_2020 sapiro_2019 konstantinides_2018 shih_2019 cypranowska_2025_gse301255 cypranowska_2025_gse250462 ozel_2021 fontana_2012"
 
 The next data release loads them. collectdata's `vfb_fullontologies.txt` matches
 `VFB_EPseq_metadata_*`; the dumps `PDB_EXTERNAL_ONTS` and vfb-data-release globs match
@@ -150,7 +150,12 @@ pattern class).
   ESAT per-transcript values where isoforms sharing a 3' end get the same reads); summing
   transcripts is fine only where each read is assigned once (RSEM, Salmon), as the authors'
   own gene value. Counts with no normalised values are scaled to counts per million
-  (`expression.normalise: cpm`, as for scRNAseq), over the sample's FBgn rows.
+  (`expression.normalise: cpm`, as for scRNAseq), over the sample's FBgn rows. FPKM / RPKM
+  are rescaled the same way to TPM (`expression.normalise: tpm`; exact within a sample, so
+  the authors' values keep their ratios and the unit matches the other datasets).
+- **Stage per sample** (`samples.stage_field`, `samples.stages`): where a dataset's samples
+  are from different stages, the GEO characteristic's value is mapped to FBdv (a value
+  missing from the map stops the build); otherwise `samples.stage` for every sample.
 - **Cell types** (optional `cell_types.tsv`): the authors' type for each sample, matched
   from the title by `samples.cell_type_pattern` (or from a GEO characteristic,
   `samples.cell_type_field`, with the pattern optional), mapped to one FBbt term (the common
@@ -422,3 +427,31 @@ optic lobe scRNA-seq atlas (not in VFB).
   (FB2026_03): 244 retired ids replaced, 9 split dropped, 8 merges summed (HTSeq counts each read once).
 - Build: 8 entities (VFBseq_00003741-00003747), 60,611 expression axioms, 12,301 genes. `FBgn_list.txt`
   unchanged.
+
+## Fontana 2012 (`fontana_2012`; ids minted, not yet released)
+
+GEO GSE41510 (BioProject PRJNA177341), FBrf0219766, Dev Biol 372:131. No licence stated (Elsevier; PMC author
+manuscript), so the standard CC BY 4.0. 6 GEO samples; 4 loaded. The first embryonic EPseq dataset.
+
+- **Method / tissue / stage:** 3.7sim-GAL4 > UAS-mCD8::GFP embryos collected for 2 h, aged at 25 C,
+  dissociated whole and FACS-sorted into GFP+ CNS midline cells and GFP- non-midline cells (methods); tissue
+  *embryo* (FBbt:00000052); embryos not sexed (mixed). Stage per sample from GEO `time-point`
+  (`samples.stage_field`): the paper gives 6-8 h AEL as stages 11-12 -> *late extended germ band stage*
+  (FBdv:00004450) and 14-16 h AEL as stages 16-17 -> *late embryonic stage* (FBdv:00005333), the narrowest FBdv
+  terms covering them, as vfb-scRNAseq's calderon_2022.
+- **Driver** (GEO `genotype`, `w1118 ; 3.7sim-GAL4 ; UAS-mCD8.GFP`): 3.7sim-GAL4 (Xiao et al. 1996) =
+  P{GAL4-sim.3.7} (FBtp0007877), whose allele FlyBase curates for the paper.
+- **Left out:** the GFP- "non-midline" sample of each time point (GEO `cell type: Non-midline`): every other
+  embryonic cell, not the driver's pattern.
+- **Cell types:** none. The sorted cells are midline neurons and midline glia (and, at 6-8 h, their
+  precursors); their common parent is no narrower than *cell*, and the paper types no sample further.
+- **Reporter:** P{UAS-mCD8-GFP.L}LL6 (methods; Lee & Luo 1999) -> Mmus\Cd8a[UAS.cLa.EGFP] (FBal0097215).
+- **Expression:** GEO RAW.tar, per-sample Cufflinks 1.0.3 `genes.fpkm_tracking` (r5.39; rRNA, tRNA, snRNA,
+  snoRNA, snmRNA and ribosomal protein genes masked), FPKM by FBgn (`tar.value_column: FPKM`), rescaled per
+  sample to TPM (`expression.normalise: tpm`). About 90 rows keyed by a transcript id or none are skipped
+  (not in the totals). Not the series files `6Mid1+2` / `14Mid1+2`, which pool the replicates. Cufflinks rows
+  marked LOWDATA or FAIL are loaded as given (the authors' values). Gene ids (Chado, FB2026_03): 715 secondary
+  ids replaced, 42 split and 7 withdrawn dropped, 115 merges summed (Cufflinks assigns each fragment once).
+  Checked: sim and the midline glia marker wrapper high, repo (lateral glia) near 0.
+- Build: 6 entities (VFBseq_00003748-00003752), 46,573 expression axioms, 12,867 genes. New for
+  vfb-scRNAseq-gene-annotations: 23 genes and the reporter FBal0097215 (a genes release is needed).
