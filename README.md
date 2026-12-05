@@ -30,6 +30,7 @@ dropped, with its config, mappings and output files. Once it is live its id is f
 | `ozel_2021` (not yet released) | Özel et al. 2021 (FBrf0247762), bulk RNA-seq of FACS-sorted T4 and Pm2 optic lobe neurons | GEO GSE142788 / BioProject PRJNA598341 | 6 | 2 |
 | `fontana_2012` (not yet released) | Fontana & Crews 2012 (FBrf0219766), FACS-sorted embryonic CNS midline cells at 6-8 h and 14-16 h | GEO GSE41510 / BioProject PRJNA177341 | 4 | 1 |
 | `agrawal_2019` (not yet released) | Agrawal et al. 2019 (FBrf0241967), FACS-sorted dopaminergic neurons (TH-GAL4) from brains of group-housed adult males | GEO GSE126186 / BioProject PRJNA521256 | 3 | 1 |
+| `pankova_2016` (not yet released) | Pankova & Borst 2016 (FBrf0233600), INTACT RNA-seq of T4 and T5 neuron nuclei from adult heads | GEO GSE77198 / BioProject PRJNA309690 | 2 | 1 |
 
 ## Outputs
 

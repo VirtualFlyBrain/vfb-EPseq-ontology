@@ -1,0 +1,42 @@
+# Pankova & Borst 2016 (PLoS ONE 11:e0163986), INTACT RNA-seq of nuclei of T4 and T5 neurons (split-GAL4
+# GMRSS00324 > 10xUAS-UNC-84::2xGFP) immunoprecipitated from adult heads, two biological replicates.
+# Not in a VFB release yet, so still open to change (docs/DESIGN.md).
+project: pankova_2016
+source:
+  geo_series: GSE77198
+  bioproject: PRJNA309690
+  publication: FlyBase:FBrf0233600
+  first_author: Pankova
+  year: 2016
+dataset:
+  label_prefix: Bulk RNA-seq data from   # -> "Bulk RNA-seq data from Pankova (2016)"; INTACT in the description
+  assay_type: FBcv:0009018    # cell type-specific RNA-sequencing analysis
+  title: mRNA-seq of nuclear RNA extracted from T4 and T5 neurons of D. melanogaster
+  licence: CC-BY-4.0          # PLoS ONE, CC BY
+samples:
+  # "Flies were decapitated by vigorous vortexing. Heads were smashed ..." (GEO extract protocol); adults,
+  # age not given
+  tissue: FBbt:00000004       # head
+  stage: FBdv:00005369        # adult stage
+  # "50-60 mL of flies" (GEO, paper methods); not sexed
+  sex: mixed
+  drivers: drivers.tsv
+  driver_field: genotype
+  # reporter: "10xUAS-unc84::2xGFP (provided by F. Schnorrer)" (paper methods), Henry et al. 2012's 10xUAS
+  # construct, allele level as Davis 2020
+  genotype_includes: [FBal0351231]    # Cele\unc-84[10xUAS.sfGFP]
+  # GEO source "Nuclei of T4 and T5 neurons"; not in a characteristic or the titles
+  cell_types: cell_types.tsv
+  cell_type: T4 and T5 neurons
+expression:
+  # GEO RAW.tar: per-sample RPKM (featureCounts on FlyBase r6.04 exons, normalised by exon length and the
+  # reads assigned to exons), no header line, quoted FBgn then value. Rescaled per sample to TPM.
+  tpm_file: GSE77198_RAW.tar
+  tar:
+    member: '(?P<column>GSM\d+)_T4T5_replicate\d\.txt\.gz'
+    header: false
+  column_key: gsm
+  # featureCounts counts each read at most once, so merged genes' values add up
+  merged_genes: sum
+  author_values: RPKM
+  samples_per_file: 100
