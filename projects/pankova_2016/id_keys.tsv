@@ -1,0 +1,4 @@
+entity_type	natural_key	label	accession
+Dataset	GSE77198	Bulk RNA-seq data from Pankova (2016)	GSE77198
+Sample	GSE77198:T4T5 replicate1 mRNA-Seq	T4T5 replicate1 mRNA-Seq	SAMN04438277
+Sample	GSE77198:T4T5 replicate2 mRNA-Seq	T4T5 replicate2 mRNA-Seq	SAMN04438279

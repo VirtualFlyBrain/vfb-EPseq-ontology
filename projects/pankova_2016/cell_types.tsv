@@ -1,0 +1,4 @@
+# Authors' cell type (samples.cell_type, GEO source name) -> FBbt cell type, as Davis 2020's T4.T5.
+# Checked against FBbt 2026-12-05.
+author_cell_type	cell_type	label	note
+T4 and T5 neurons	FBbt:00003726	T neuron	T4 and T5: their common parent (no line labels only one; paper)

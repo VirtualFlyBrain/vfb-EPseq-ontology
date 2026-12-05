@@ -503,3 +503,24 @@ GEO GSE126186 (BioProject PRJNA521256), FBrf0241967, BMC Biol 17:30, CC BY 4.0 (
   Checked: ple, DAT, Vmat high; repo (glia) near 0.
 - Build: 4 entities (VFBseq_00003753-00003756), 32,251 expression axioms, 12,806 genes. New for
   vfb-scRNAseq-gene-annotations: 1 gene and the reporter FBal0270208.
+
+## Pankova 2016 (`pankova_2016`; ids minted, not yet released)
+
+GEO GSE77198 (BioProject PRJNA309690), FBrf0233600, PLoS ONE 11:e0163986, CC BY 4.0. 2 GEO samples; both
+loaded.
+
+- **Method / tissue / stage / sex:** INTACT (after Henry et al. 2012): heads of 50-60 ml of flies, nuclei
+  immunoprecipitated with anti-GFP (94% of the nuclei GFP+, paper). Tissue *head* (FBbt:00000004), *adult
+  stage* (age not given), mixed (not sexed).
+- **Driver** (GEO `genotype`, `w-; R59E08-AD/+; R42F06-DBD/10xUAS-UNC-84::2xGFP`): GMRSS00324 (paper), the
+  AD and DBD FlyBase curates for the paper (FBtp0118967, FBtp0121740); class
+  `VFBexp_FBtp0121740FBtp0118967`, as Davis 2020's SS00324.
+- **Cell types:** GEO source "Nuclei of T4 and T5 neurons" (`samples.cell_type`) -> *T neuron*
+  (FBbt:00003726), their common parent, as Davis's T4.T5; no line labels only one (paper).
+- **Reporter:** "10xUAS-unc84::2xGFP" (paper) -> Cele\unc-84[10xUAS.sfGFP] (FBal0351231), as Davis.
+- **Expression:** GEO RAW.tar, per-sample RPKM (featureCounts, r6.04), no header line, quoted FBgn
+  (`tar.header: false`), rescaled per sample to TPM (`expression.author_values: RPKM`; flagged in the Dataset
+  description). Gene ids (Chado, FB2026_03): 229 secondary ids replaced, 8 split and 1 withdrawn dropped, 10
+  merges summed. Checked: repo (glia) and ninaE (photoreceptors) low.
+- Build: 3 entities (VFBseq_00003757-00003759), 32,544 expression axioms, 16,600 genes. New for
+  vfb-scRNAseq-gene-annotations: 113 genes, no new FlyBase entities.

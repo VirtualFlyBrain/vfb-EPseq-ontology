@@ -276,7 +276,9 @@ def _read_tar(path: Path, t: dict, cfg: dict) -> TpmTable:
     """A GEO RAW.tar of per-sample files (gzipped, tab-separated, '#' lines skipped, one
     header line): the members matching `member` (a regex whose `column` group is the
     sample's column key, e.g. its GSM), gene ids from column `id_column`, values from
-    `value_column` (default the last column). With `gene_names_gtf` (a URL), the ids are
+    `value_column` (default the last column). With `header: false` (no header line), gene
+    ids are the first column and values the last. Quotes around a field (R's write.table)
+    are dropped. With `gene_names_gtf` (a URL), the ids are
     gene names, mapped to the GTF's gene ids (the annotation the authors counted against);
     names not in it stop the read. Genes missing from a sample's file count as 0."""
     import tarfile
@@ -292,10 +294,14 @@ def _read_tar(path: Path, t: dict, cfg: dict) -> TpmTable:
             col = mm["column"]
             cols.append(col)
             with gzip.open(tar.extractfile(m), "rt") as fh:
-                lines = (ln.rstrip("\n").split("\t") for ln in fh if not ln.startswith("#"))
-                header = next(lines)
-                gi = header.index(t["id_column"])
-                vi = header.index(t["value_column"]) if t.get("value_column") else len(header) - 1
+                lines = ([f.strip('"') for f in ln.rstrip("\n").split("\t")]
+                         for ln in fh if not ln.startswith("#"))
+                if t.get("header", True):
+                    header = next(lines)
+                    gi = header.index(t["id_column"])
+                    vi = header.index(t["value_column"]) if t.get("value_column") else len(header) - 1
+                else:
+                    gi, vi = 0, -1
                 for r in lines:
                     vals.setdefault(r[gi], {})[col] = r[vi]
     if not cols:

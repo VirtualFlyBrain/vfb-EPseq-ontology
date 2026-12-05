@@ -1,0 +1,5 @@
+# GEO "genotype" -> VFB expression pattern class. GMRSS00324 (paper methods; R59E08-AD; R42F06-DBD): FlyBase
+# curates P{R59E08-p65.AD} (FBtp0118967) and P{R42F06-GAL4.DBD} (FBtp0121740) for FBrf0233600; the same pair as
+# Davis 2020's SS00324, whose class this is.
+driver	expression_pattern	note
+w-; R59E08-AD/+; R42F06-DBD/10xUAS-UNC-84::2xGFP	VFBexp_FBtp0121740FBtp0118967	GMRSS00324: P{R59E08-p65.AD} ∩ P{R42F06-GAL4.DBD}

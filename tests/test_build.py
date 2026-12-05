@@ -423,6 +423,24 @@ def test_tar_per_sample_files(cfg, tmp_path, monkeypatch):
         build.read_tpm(cfg, tar_path)
 
 
+def test_tar_no_header(cfg, tmp_path):
+    """Per-sample files with no header line (tar.header: false): quoted ids first, values last."""
+    import io
+    import tarfile
+    tar_path = tmp_path / "GSE1_RAW.tar"
+    with tarfile.open(tar_path, "w") as tar:
+        for name, text in [("GSM1_r1.txt.gz", '"FBgn1"\t1.5\n"FBgn2"\t0\n'),
+                           ("GSM2_r2.txt.gz", '"FBgn1"\t2\n"FBgn2"\t3\n')]:
+            data = gzip.compress(text.encode())
+            info = tarfile.TarInfo(name)
+            info.size = len(data)
+            tar.addfile(info, io.BytesIO(data))
+    cfg["expression"].update(tar={"member": r"(?P<column>GSM\d+)_r\d\.txt\.gz", "header": False})
+    table = build.read_tpm(cfg, tar_path)
+    assert table.columns == ["GSM1", "GSM2"]
+    assert table.rows == [("FBgn1", "FBgn1", ["1.5", "2"]), ("FBgn2", "FBgn2", ["0", "3"])]
+
+
 def test_replicate_columns_and_row_names(cfg, tmp_path):
     """A GEO sample whose biological replicates are separate table columns gives one Sample
     per replicate; a table whose header lacks the gene id column (R row names) is read."""
