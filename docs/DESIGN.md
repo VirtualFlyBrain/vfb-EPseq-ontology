@@ -524,3 +524,27 @@ loaded.
   merges summed. Checked: repo (glia) and ninaE (photoreceptors) low.
 - Build: 3 entities (VFBseq_00003757-00003759), 32,544 expression axioms, 16,600 genes. New for
   vfb-scRNAseq-gene-annotations: 113 genes, no new FlyBase entities.
+
+## Boiko 2017 (`boiko_2017`; ids minted, not yet released)
+
+GEO GSE99711 (BioProject PRJNA389392), FBrf0266906, PLoS ONE 12:e0186888, CC BY 4.0 (PMC5662086). 9 GEO
+samples; 4 loaded. FBrf0266906 is public from the FlyBase release after FB2026_03 (expected 2026-12-17):
+publish after it.
+
+- **Method / tissue / stage / sex:** third instar ppk-Gal4/+; UAS-RedStinger/+ larvae dissociated and class IV
+  da neurons FACS-sorted, 100 per sample (paper methods; GEO). Tissue *larva* (FBbt:00001727), *third instar
+  larval stage* (FBdv:00005339), mixed (not sexed).
+- **Driver** (GEO `genotype`, `ppk-Gal4 > UAS-Red Stinger`): the paper cites Kuo et al. 2005 (FBrf0191447) for
+  the stock, which made P{ppk-GAL4.G} (FBtp0039691); class `VFBexp_FBtp0039691`.
+- **Left out** (GEO `quantity: Single larva`, `samples.driver_type_field`): the 5 whole-larva samples, every
+  larval cell rather than the driver's pattern.
+- **Cell types:** GEO source "class IV da sensory neurons" (`samples.cell_type`) -> *larval multidendritic
+  class IV neuron* (FBbt:00007275).
+- **Reporter:** "UAS-Red Stinger" = P{UAS-RedStinger} (FBtp0018199) -> Disc\RFP[DsRedT4.UAS.Tag:NLS(tra)]
+  (FBal0156731).
+- **Expression:** GEO RAW.tar, per-sample gene TPM (STAR 2.5.2b, Salmon 0.7.2, transcripts summed per gene;
+  r6.10), header `FBgn gene <title>`; each sample sums to 1e6, loaded as given. Gene ids (Chado, FB2026_03):
+  185 secondary ids replaced, 5 split and 1 withdrawn dropped, 5 merges summed. Checked: ppk 5,900-9,200 TPM,
+  TrpA1 290-550 and Gr28b 130-350 (whole larvae ~0); repo 0; Mhc and Act57B far below the whole larvae.
+- Build: 5 entities (VFBseq_00004568-00004572), 31,431 expression axioms, 10,708 genes. New for
+  vfb-scRNAseq-gene-annotations: 17 genes, no new FlyBase entities (FBal0156731 already listed).

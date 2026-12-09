@@ -1,0 +1,3 @@
+# Authors' cell type (samples.cell_type, GEO source name) -> FBbt cell type. Checked against FBbt 2026-12-09.
+author_cell_type	cell_type	label	note
+class IV da sensory neurons	FBbt:00007275	larval multidendritic class IV neuron	ppk-Gal4 > RedStinger+ cells sorted from dissociated larvae
