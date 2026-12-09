@@ -1,0 +1,6 @@
+id	entity_type	natural_key	label	accession
+VFBseq_00004568	Dataset	GSE99711	Bulk RNA-seq data from Boiko (2017)	GSE99711
+VFBseq_00004569	Sample	GSE99711:c4da1	c4da1	SAMN07197183
+VFBseq_00004570	Sample	GSE99711:c4da2	c4da2	SAMN07197182
+VFBseq_00004571	Sample	GSE99711:c4da3	c4da3	SAMN07197181
+VFBseq_00004572	Sample	GSE99711:c4da4	c4da4	SAMN07197180

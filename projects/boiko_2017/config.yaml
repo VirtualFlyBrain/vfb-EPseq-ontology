@@ -1,0 +1,50 @@
+# Boiko et al. 2017 (PLoS ONE 12:e0186888), FACS-sorted class IV da sensory neurons (ppk-Gal4 > UAS-RedStinger)
+# from dissociated third instar larvae, four samples of 100 neurons. The five whole-larva samples are left out:
+# not the driver's expression pattern.
+# FBrf0266906 is not public until the FlyBase release after FB2026_03 (expected 2026-12-17): publish after it.
+# Not in a VFB release yet, so still open to change (docs/DESIGN.md).
+project: boiko_2017
+source:
+  geo_series: GSE99711
+  bioproject: PRJNA389392
+  publication: FlyBase:FBrf0266906
+  first_author: Boiko
+  year: 2017
+dataset:
+  label_prefix: Bulk RNA-seq data from   # -> "Bulk RNA-seq data from Boiko (2017)"
+  assay_type: FBcv:0009018    # cell type-specific RNA-sequencing analysis
+  title: >-
+    TrpA1 activation in peripheral sensory neurons underlies the ionic basis of pain hypersensitivity in
+    response to vinca alkaloids
+  licence: CC-BY-4.0          # PLoS ONE, CC BY
+samples:
+  # "third instar larvae (ppk-Gal4/+; UAS-Red Stinger/+) were dissociated and C4da neurons were isolated by
+  # flow cytometry" (paper methods)
+  tissue: FBbt:00001727       # larva
+  stage: FBdv:00005339        # third instar larval stage (GEO "developmental stage: third instar")
+  # larvae not sexed (paper, GEO)
+  sex: mixed
+  drivers: drivers.tsv
+  driver_field: genotype
+  # GEO "quantity": 100 neurons (sorted) / Single larva (whole, homogenised)
+  driver_type_field: quantity
+  exclude_driver_types:
+    Single larva: >-
+      whole larva (homogenised, not sorted): every larval cell, not the driver's expression pattern
+  # reporter: "UAS-Red Stinger" (paper methods) = P{UAS-RedStinger} (FBtp0018199)
+  genotype_includes: [FBal0156731]    # Disc\RFP[DsRedT4.UAS.Tag:NLS(tra)]
+  # GEO source "class IV da sensory neurons"; not in a characteristic or the titles
+  cell_types: cell_types.tsv
+  cell_type: class IV da sensory neurons
+expression:
+  # GEO RAW.tar: per-sample gene TPM (STAR 2.5.2b to the transcriptome, Salmon 0.7.2, transcripts summed per
+  # gene; FlyBase r6.10), header "FBgn gene <title>"; each sample sums to 1e6.
+  tpm_file: GSE99711_RAW.tar
+  tar:
+    member: '(?P<column>GSM\d+)_\w+Genes\.txt\.gz'
+    id_column: FBgn
+  column_key: gsm
+  # Salmon assigns each read once (probabilistically across overlapping genes), so merged genes' TPMs add up
+  merged_genes: sum
+  author_values: TPM
+  samples_per_file: 100

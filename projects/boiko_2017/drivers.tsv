@@ -1,0 +1,4 @@
+# GEO "genotype" -> VFB expression pattern class. "ppk-Gal4" is from Kuo et al. 2005 (paper ref. 45, FBrf0191447),
+# which made P{ppk-GAL4.G} (FBtp0039691; allele Scer\GAL4[ppk.PG] FBal0217476); checked 2026-12-09.
+driver	expression_pattern	note
+ppk-Gal4 > UAS-Red Stinger	VFBexp_FBtp0039691	P{ppk-GAL4.G}
