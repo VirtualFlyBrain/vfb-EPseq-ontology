@@ -25,6 +25,21 @@ dropped, with its config, mappings and output files. Once it is live its id is f
 Before the migration, samples and the dataset had NCBI BioSample / BioProject IRIs
 (`http://www.ncbi.nlm.nih.gov/biosample/SAMN...`); these are now xrefs.
 
+## Source check
+
+`scripts/check_sources_online.py` (weekly, `.github/workflows/source-check.yml`; run it by
+hand on a new config) checks each config's `source` and `dataset.title` against FlyBase
+Chado (the FBrf exists; its year and first author), PubMed (the FBrf's PMID: year, first
+author) and GEO (the series exists; its BioProject; it lists the FBrf's PMID if it lists
+any). `dataset.title` (the Dataset's description) must be GEO's series title, optionally
+followed by a note, or the paper's title; anything else needs `dataset.title_source`
+saying where it is from (Aso 2019: GEO's title with its typo corrected; Davis 2020:
+FlyBase dataset FBlc0005772's description). `source.publication_pending: true` marks an
+FBrf not yet in a FlyBase release (Boiko 2017): reported, not failed, and PubMed is then
+checked with the PMID GEO lists. vfb-scRNAseq has the same check plus an offline one
+against its provenance files; EPseq has no provenance files. First run (2026-12-10):
+all 13 projects agree.
+
 ## Publishing
 
 Output files are named by project (`<author>_<year>`), as in vfb-scRNAseq (2026-11-11;

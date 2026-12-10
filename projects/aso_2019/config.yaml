@@ -13,6 +13,7 @@ dataset:
   # collectdata's FBcv slice, so it comes in with the load
   assay_type: FBcv:0009018
   title: Bulk RNA-seq data from the dopaminergic neurons, MB output neurons, Kenyon cells, APL and DPM neurons in adult Drosophila.
+  title_source: GEO series title with its typo corrected (neurrons -> neurons)
   licence: CC-BY-4.0
 samples:
   # dissected adult brains (paper methods; GEO has no tissue field), adult females

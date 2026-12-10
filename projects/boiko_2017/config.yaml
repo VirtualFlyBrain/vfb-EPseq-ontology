@@ -8,6 +8,7 @@ source:
   geo_series: GSE99711
   bioproject: PRJNA389392
   publication: FlyBase:FBrf0266906
+  publication_pending: true     # check_sources_online.py: not failed while absent from Chado
   first_author: Boiko
   year: 2017
 dataset:

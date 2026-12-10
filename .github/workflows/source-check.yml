@@ -1,0 +1,31 @@
+name: Source check
+
+# Weekly: each project's config source / dataset blocks (FBrf, year, first author,
+# GEO series, BioProject, dataset title) against FlyBase Chado, PubMed and GEO
+# (scripts/check_sources_online.py). Fails on a mismatch.
+
+on:
+  schedule:
+    - cron: "30 6 * * 1"   # Mondays 06:30 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  sources:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: astral-sh/setup-uv@v6
+        with:
+          python-version: "3.14"
+
+      - name: Install locked environment
+        run: uv sync --locked
+
+      - name: Check paper and dataset identifiers against FlyBase, PubMed and GEO
+        # psql ships with the Ubuntu runner image (VFB's Chado on 443 needs psql 17+;
+        # vfb_scrnaseq.chado falls back to chado.flybase.org)
+        run: uv run python scripts/check_sources_online.py

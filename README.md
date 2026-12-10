@@ -55,6 +55,7 @@ Needs `uv`, ROBOT on `PATH`, and for gene ids `psql` (FlyBase Chado).
 ```sh
 uv sync --extra dev
 uv run python scripts/fetch_inputs.py    --project davis_2020   # GEO SOFT + TPM table -> .cache/
+uv run python scripts/check_sources_online.py --project davis_2020   # config source/title vs FlyBase, PubMed, GEO (also weekly)
 uv run python scripts/write_keys.py      --project davis_2020   # entities needing ids -> id_keys.tsv
 #   mint new ids in vfb-scRNAseq (see scripts/write_keys.py), commit ids.tsv here
 uv run python scripts/update_gene_ids.py --project davis_2020   # -> gene_id_map.tsv (Chado)
