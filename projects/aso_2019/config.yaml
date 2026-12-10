@@ -5,6 +5,11 @@ source:
   geo_series: GSE139889
   bioproject: PRJNA587485
   publication: FlyBase:FBrf0244530
+  pmid: "31724947"
+  doi: 10.7554/eLife.49257
+  pmcid: PMC6948953
+  title: "Nitric oxide acts as a cotransmitter in a subset of dopaminergic neurons to diversify memory dynamics"
+  journal: eLife
   first_author: Aso
   year: 2019
 dataset:

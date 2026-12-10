@@ -14,6 +14,8 @@ Usage: uv run python scripts/build.py --project davis_2020 [--metadata-only]
 import argparse
 import csv
 import re
+import subprocess
+import sys
 import tempfile
 from pathlib import Path
 
@@ -64,3 +66,6 @@ if not args.metadata_only:
     union = sorted({ln for f in exp_dir.glob("FBgn_list_*.txt") for ln in f.read_text().split()})
     (exp_dir / "FBgn_list.txt").write_text("".join(f"{g}\n" for g in union))
     print(f"{len(fbgns)} genes -> FBgn_list_{name}.txt; {len(union)} in FBgn_list.txt (all projects)")
+
+# provenance.json: its generated parts (summary, data sources, software) follow the build
+subprocess.run([sys.executable, str(REPO_ROOT / "scripts" / "write_provenance.py"), "--project", name], check=True)

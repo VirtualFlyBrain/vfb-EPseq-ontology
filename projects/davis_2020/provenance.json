@@ -1,0 +1,231 @@
+{
+  "project": "davis_2020",
+  "created_at": "2026-11-10",
+  "updated_at": "2026-12-10",
+  "summary": "Davis et al. 2020 (eLife): driver-sorted bulk RNA-seq from GEO GSE116969 (BioProject PRJNA480794). 242 Samples loaded, each an instance of its driver's expression pattern class (114 classes in drivers.tsv); 24 GEO samples left out (samples_left_out.tsv, with reasons). 97 author cell types mapped to FBbt (cell_types.tsv). Expression as TPM: 16,632 genes (FBgn_list_davis_2020.txt).",
+  "decisions": [
+    {
+      "date": "2026-11-10",
+      "by": "pipeline",
+      "decision": "Back-filled 2026-12-10 from docs/DESIGN.md and git history: this record was not kept when the project was built. Decisions the docs do not date carry the date of the project's first commit."
+    },
+    {
+      "date": "2026-11-10",
+      "by": "curator",
+      "decision": "Each sample is an instance of its driver's VFBexp_ expression pattern class (drivers.tsv); drivers are identified by FBtp / FBti (split lines by their AD + DBD pair), never guessed from a line name; a driver with no class leaves its samples out."
+    },
+    {
+      "date": "2026-11-10",
+      "by": "curator",
+      "decision": "Cell types (cell_types.tsv) come from the authors' stated type for the driver, never from our reading of the expression; several terms only where each applies to most of the cells and they do not contradict one another."
+    },
+    {
+      "date": "2026-11-10",
+      "by": "curator",
+      "decision": "Rebuilt from the 2024 curation: same 238 driver-typed samples, drivers, tissue, stage and dataset links; new VFBseq_ ids; GEO and BioSample xrefs on samples."
+    },
+    {
+      "date": "2026-11-10",
+      "by": "curator",
+      "decision": "Method TAPIN-seq / INTACT (nuclei affinity-purified by the driver's UNC84-GFP); tissue head, stage adult (FBdv:00005369)."
+    },
+    {
+      "date": "2026-11-10",
+      "by": "curator",
+      "decision": "Left out: 16 TAPIN controls and 8 lamina / optic lobe dissections (bulk RNA from dissected tissue, not captured by the driver)."
+    },
+    {
+      "date": "2026-11-10",
+      "by": "curator",
+      "decision": "Reporters: 10XUAS_UNC84_attP2 -> FBal0351231, 5XUAS_UNC84_attP18 -> FBal0351230; the LexAop reporter has no FlyBase construct, so not linked."
+    },
+    {
+      "date": "2026-11-10",
+      "by": "pipeline",
+      "decision": "Gene ids mapped to current FlyBase genes; split and withdrawn ids dropped; ERCC spike-ins skipped; merged genes counted once where their rows are identical in every sample, else dropped."
+    },
+    {
+      "date": "2026-11-11",
+      "by": "curator",
+      "decision": "Dataset label 'Bulk RNA-seq data from Davis (2020)', assay type FBcv:0009018; sample cell types from the title (supplementary table A); combination drivers to the common parent, broad drivers to the neurotransmitter / peptide class."
+    },
+    {
+      "date": "2026-11-11",
+      "by": "curator",
+      "decision": "Muscles_App samples are appendage (FBbt:00007000), not head: the paper made them from appendages after the heads were removed."
+    },
+    {
+      "date": "2026-11-12",
+      "by": "curator",
+      "decision": "Only the authors' gene-level values are loaded (transcript- or exon-level values only where each read is assigned once and summing gives the gene)."
+    },
+    {
+      "date": "2026-11-12",
+      "by": "curator",
+      "decision": "PB_3 typed adult neuron (optic lobe cells outnumber the PB cells); Kdm2 left untyped (the authors do not say which cells)."
+    },
+    {
+      "date": "2026-11-15",
+      "by": "curator",
+      "decision": "R1-6 samples loaded once the ninaE driver (FBtp0092375) had a VFBexp class (curation new_eps)."
+    },
+    {
+      "date": "2026-12-03",
+      "by": "curator",
+      "decision": "A reporter is linked (has_genotype) only where it identifies one FlyBase allele unambiguously."
+    },
+    {
+      "date": "2026-12-05",
+      "by": "curator",
+      "decision": "Values converted by one method per kind of input (expression.author_values): the authors' TPM, loaded as TPM."
+    }
+  ],
+  "checks": [
+    {
+      "date": "2026-11-10",
+      "check": "Rebuild against the 2025 VFB release.",
+      "result": "Same 238 samples and links; 2,717,993 expression axioms for them (was 2,718,789): Iyd dropped as a split, 3 merged genes with differing rows dropped, 5 renamed genes moved to their new ids, other values identical."
+    },
+    {
+      "date": "2026-12-10",
+      "check": "Every FBbt / FBdv / FBcv term in the metadata OWL looked up in OLS.",
+      "result": "All current, none obsolete (98 FBbt, 3 FBcv, 1 FBdv; FBbt 2026-11-26, FBdv 2026-11-26, FBcv 2026-11-27)."
+    },
+    {
+      "date": "2026-12-10",
+      "check": "scripts/check_sources_online.py: config source against FlyBase, PubMed and GEO.",
+      "result": "Agrees."
+    }
+  ],
+  "people": [
+    {
+      "id": "ORCID:0000-0002-1373-1705",
+      "label": "Clare Pilgrim",
+      "role": "curator",
+      "username": "Clare72"
+    }
+  ],
+  "pipeline": {
+    "id": "vfb-epseq-ontology",
+    "url": "https://github.com/VirtualFlyBrain/vfb-EPseq-ontology",
+    "commit": "f63beb4",
+    "uncommitted_changes": true
+  },
+  "ontologies": [
+    {
+      "id": "FBbt",
+      "label": "Drosophila gross anatomy ontology",
+      "version": "2026-11-26",
+      "version_iri": "http://purl.obolibrary.org/obo/fbbt/releases/2026-11-26/fbbt.owl",
+      "accessed_via": "OLS4 API",
+      "url": "https://www.ebi.ac.uk/ols4/api/ontologies/fbbt",
+      "accessed_at": "2026-12-10",
+      "description": "The release the terms were verified against on 2026-12-10; the release used when the project was built was not recorded."
+    },
+    {
+      "id": "FBdv",
+      "label": "Drosophila developmental ontology",
+      "version": "2026-11-26",
+      "version_iri": "http://purl.obolibrary.org/obo/fbdv/releases/2026-11-26/fbdv.owl",
+      "accessed_via": "OLS4 API",
+      "url": "https://www.ebi.ac.uk/ols4/api/ontologies/fbdv",
+      "accessed_at": "2026-12-10",
+      "description": "The release the terms were verified against on 2026-12-10; the release used when the project was built was not recorded."
+    },
+    {
+      "id": "FBcv",
+      "label": "FlyBase controlled vocabulary",
+      "version": "2026-11-27",
+      "version_iri": "http://purl.obolibrary.org/obo/fbcv/releases/2026-11-27/fbcv.owl",
+      "accessed_via": "OLS4 API",
+      "url": "https://www.ebi.ac.uk/ols4/api/ontologies/fbcv",
+      "accessed_at": "2026-12-10",
+      "description": "The release the terms were verified against on 2026-12-10; the release used when the project was built was not recorded."
+    }
+  ],
+  "data_sources": [
+    {
+      "id": "10.7554/eLife.50901",
+      "type": "publication",
+      "label": "A genetic, genomic, and computational resource for exploring neural circuit function",
+      "xrefs": [
+        "PMID:31939737",
+        "PMCID:PMC7034979",
+        "FlyBase:FBrf0244935"
+      ],
+      "description": "Davis et al. 2020, eLife.",
+      "url": "https://doi.org/10.7554/eLife.50901"
+    },
+    {
+      "id": "GSE116969",
+      "type": "dataset",
+      "label": "A GENETIC, GENOMIC, AND COMPUTATIONAL RESOURCE FOR EXPLORING NEURAL CIRCUIT FUNCTION",
+      "xrefs": [
+        "BioProject:PRJNA480794",
+        "ExpressionAtlas:E-GEOD-116969"
+      ],
+      "description": "GEO series: sample metadata (drivers, reporters, stage, sex) and the authors' expression values.",
+      "url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE116969",
+      "files": [
+        {
+          "path": "GSE116969_family.soft.gz",
+          "description": "GEO SOFT file (series and sample metadata).",
+          "url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE116969&targ=all&form=text&view=full",
+          "sha256": "9cf961f310fb49d1d1a0e40a5a571f6d93503442e16ba8849bf32df4fa7db91c",
+          "bytes": 83338,
+          "accessed_at": "2026-11-10"
+        },
+        {
+          "path": "GSE116969_dataTable2.genes_x_samples_TPM.all_genes.txt.gz",
+          "description": "The authors' expression values (expression.author_values: TPM).",
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE116nnn/GSE116969/suppl/GSE116969_dataTable2.genes_x_samples_TPM.all_genes.txt.gz",
+          "sha256": "115497e3d60fe1a051e910e84ea29814543c6348b0a32b85a3ada507aed04686",
+          "bytes": 7203098,
+          "accessed_at": "2026-11-10"
+        }
+      ]
+    }
+  ],
+  "software": [
+    {
+      "id": "vfb-scrnaseq",
+      "type": "library",
+      "label": "vfb-scrnaseq",
+      "commit": "a20b136d356354990a79613a038571c2f026121d",
+      "url": "https://github.com/VirtualFlyBrain/vfb-scRNAseq",
+      "description": "Shared schema, OWL emission, gene-id mapping and GEO ingest (pinned rev)."
+    },
+    {
+      "id": "flybase-chado",
+      "type": "service",
+      "label": "FlyBase Chado",
+      "version": "FB2026_03 (data last modified 2026-08-29)",
+      "url": "https://chado.flybase.org",
+      "description": "Gene ids mapped to current FlyBase genes (update_gene_ids.py).",
+      "accessed_at": "2026-11-10"
+    },
+    {
+      "id": "ncbi-geo",
+      "type": "service",
+      "label": "NCBI GEO",
+      "url": "https://www.ncbi.nlm.nih.gov/geo/",
+      "description": "Series SOFT metadata and supplementary files."
+    },
+    {
+      "id": "robot",
+      "type": "tool",
+      "label": "ROBOT",
+      "url": "https://robot.obolibrary.org",
+      "description": "OWL functional syntax to OWL/XML conversion (scripts/build.py)."
+    }
+  ],
+  "models": [
+    {
+      "id": "claude-opus-5-5",
+      "role": "orchestrator",
+      "label": "Claude Opus 5.5",
+      "provider": "Anthropic",
+      "description": "Claude Code sessions that built the project (per the commits' Co-Authored-By trailers)."
+    }
+  ]
+}

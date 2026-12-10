@@ -1,0 +1,210 @@
+{
+  "project": "schretter_2020",
+  "created_at": "2026-11-12",
+  "updated_at": "2026-12-10",
+  "summary": "Schretter et al. 2020 (eLife): driver-sorted bulk RNA-seq from GEO GSE158748 (BioProject PRJNA666415). 20 Samples loaded, each an instance of its driver's expression pattern class (6 classes in drivers.tsv); 0 GEO samples left out (samples_left_out.tsv, with reasons). 4 author cell types mapped to FBbt (cell_types.tsv). Expression as CPM, converted from the authors' counts: 13,725 genes (FBgn_list_schretter_2020.txt).",
+  "decisions": [
+    {
+      "date": "2026-11-12",
+      "by": "pipeline",
+      "decision": "Back-filled 2026-12-10 from docs/DESIGN.md and git history: this record was not kept when the project was built. Decisions the docs do not date carry the date of the project's first commit."
+    },
+    {
+      "date": "2026-11-12",
+      "by": "curator",
+      "decision": "Each sample is an instance of its driver's VFBexp_ expression pattern class (drivers.tsv); drivers are identified by FBtp / FBti (split lines by their AD + DBD pair), never guessed from a line name; a driver with no class leaves its samples out."
+    },
+    {
+      "date": "2026-11-12",
+      "by": "curator",
+      "decision": "Cell types (cell_types.tsv) come from the authors' stated type for the driver, never from our reading of the expression; several terms only where each applies to most of the cells and they do not contradict one another."
+    },
+    {
+      "date": "2026-11-12",
+      "by": "curator",
+      "decision": "Only the authors' gene-level values are loaded (transcript- or exon-level values only where each read is assigned once and summing gives the gene)."
+    },
+    {
+      "date": "2026-11-12",
+      "by": "curator",
+      "decision": "Tissue adult brain, adult females; label 'Bulk RNA-seq data from Schretter (2020)', assay type FBcv:0009018."
+    },
+    {
+      "date": "2026-11-12",
+      "by": "curator",
+      "decision": "GSM4809508 pools 15 low-cell libraries with their own columns, lines and cell types: one Sample per library (samples.libraries)."
+    },
+    {
+      "date": "2026-11-12",
+      "by": "curator",
+      "decision": "Gene counts only (RSEM expected counts, STARsolo UMIs), scaled to CPM over each sample's FBgn rows; ERCC and transgene rows skipped."
+    },
+    {
+      "date": "2026-11-12",
+      "by": "curator",
+      "decision": "aIPg lines to their common parent (FBbt:00052698); SS43274 (pC1d + pC1e) to adult doublesex pC1 (female) neuron."
+    },
+    {
+      "date": "2026-11-12",
+      "by": "curator",
+      "decision": "Reporters FBal0248301 (pJFRC12) and FBal0368337 (pJFRC105) on every sample (methods)."
+    },
+    {
+      "date": "2026-11-16",
+      "by": "curator",
+      "decision": "Replicates and libraries are never averaged or summed."
+    },
+    {
+      "date": "2026-12-03",
+      "by": "curator",
+      "decision": "A reporter is linked (has_genotype) only where it identifies one FlyBase allele unambiguously."
+    },
+    {
+      "date": "2026-12-05",
+      "by": "curator",
+      "decision": "Values converted by one method per kind of input (expression.author_values): the authors' counts, loaded as CPM (counts scaled to CPM per sample)."
+    }
+  ],
+  "checks": [
+    {
+      "date": "2026-12-10",
+      "check": "Every FBbt / FBdv / FBcv term in the metadata OWL looked up in OLS.",
+      "result": "All current, none obsolete (6 FBbt, 3 FBcv, 1 FBdv; FBbt 2026-11-26, FBdv 2026-11-26, FBcv 2026-11-27)."
+    },
+    {
+      "date": "2026-12-10",
+      "check": "scripts/check_sources_online.py: config source against FlyBase, PubMed and GEO.",
+      "result": "Agrees."
+    }
+  ],
+  "people": [
+    {
+      "id": "ORCID:0000-0002-1373-1705",
+      "label": "Clare Pilgrim",
+      "role": "curator",
+      "username": "Clare72"
+    }
+  ],
+  "pipeline": {
+    "id": "vfb-epseq-ontology",
+    "url": "https://github.com/VirtualFlyBrain/vfb-EPseq-ontology",
+    "commit": "f63beb4",
+    "uncommitted_changes": true
+  },
+  "ontologies": [
+    {
+      "id": "FBbt",
+      "label": "Drosophila gross anatomy ontology",
+      "version": "2026-11-26",
+      "version_iri": "http://purl.obolibrary.org/obo/fbbt/releases/2026-11-26/fbbt.owl",
+      "accessed_via": "OLS4 API",
+      "url": "https://www.ebi.ac.uk/ols4/api/ontologies/fbbt",
+      "accessed_at": "2026-12-10",
+      "description": "The release the terms were verified against on 2026-12-10; the release used when the project was built was not recorded. cell_types.tsv was checked against the FBbt release current on 2026-11-02."
+    },
+    {
+      "id": "FBdv",
+      "label": "Drosophila developmental ontology",
+      "version": "2026-11-26",
+      "version_iri": "http://purl.obolibrary.org/obo/fbdv/releases/2026-11-26/fbdv.owl",
+      "accessed_via": "OLS4 API",
+      "url": "https://www.ebi.ac.uk/ols4/api/ontologies/fbdv",
+      "accessed_at": "2026-12-10",
+      "description": "The release the terms were verified against on 2026-12-10; the release used when the project was built was not recorded."
+    },
+    {
+      "id": "FBcv",
+      "label": "FlyBase controlled vocabulary",
+      "version": "2026-11-27",
+      "version_iri": "http://purl.obolibrary.org/obo/fbcv/releases/2026-11-27/fbcv.owl",
+      "accessed_via": "OLS4 API",
+      "url": "https://www.ebi.ac.uk/ols4/api/ontologies/fbcv",
+      "accessed_at": "2026-12-10",
+      "description": "The release the terms were verified against on 2026-12-10; the release used when the project was built was not recorded."
+    }
+  ],
+  "data_sources": [
+    {
+      "id": "10.7554/eLife.58942",
+      "type": "publication",
+      "label": "Cell types and neuronal circuitry underlying female aggression in Drosophila",
+      "xrefs": [
+        "PMID:33141021",
+        "PMCID:PMC7787668",
+        "FlyBase:FBrf0247707"
+      ],
+      "description": "Schretter et al. 2020, eLife.",
+      "url": "https://doi.org/10.7554/eLife.58942"
+    },
+    {
+      "id": "GSE158748",
+      "type": "dataset",
+      "label": "Bulk RNA-seq data from the aIPg, pC1d, and pC1e neurons in adult Drosophila",
+      "xrefs": [
+        "BioProject:PRJNA666415"
+      ],
+      "description": "GEO series: sample metadata (drivers, reporters, stage, sex) and the authors' expression values.",
+      "url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE158748",
+      "files": [
+        {
+          "path": "GSE158748_family.soft.gz",
+          "description": "GEO SOFT file (series and sample metadata).",
+          "url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE158748&targ=all&form=text&view=full",
+          "sha256": "33e17e82dbd31d1f6af48f5e9f5e7051f3af00850755f50f02f5b41c19728ff5",
+          "bytes": 17998,
+          "accessed_at": "2026-11-12"
+        },
+        {
+          "path": "GSE158748_Schretter_et_al_2020_Supplementary_File_1.xlsx",
+          "description": "The authors' expression values (expression.author_values: counts).",
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE158nnn/GSE158748/suppl/GSE158748_Schretter_et_al_2020_Supplementary_File_1.xlsx",
+          "sha256": "bb8033cf27ca85094a8af3eabcfa9332b060bf5e593b2a3bce61ef212d203d61",
+          "bytes": 1715205,
+          "accessed_at": "2026-11-12"
+        }
+      ]
+    }
+  ],
+  "software": [
+    {
+      "id": "vfb-scrnaseq",
+      "type": "library",
+      "label": "vfb-scrnaseq",
+      "commit": "a20b136d356354990a79613a038571c2f026121d",
+      "url": "https://github.com/VirtualFlyBrain/vfb-scRNAseq",
+      "description": "Shared schema, OWL emission, gene-id mapping and GEO ingest (pinned rev)."
+    },
+    {
+      "id": "flybase-chado",
+      "type": "service",
+      "label": "FlyBase Chado",
+      "version": "FB2026_03 (data last modified 2026-08-29)",
+      "url": "https://chado.flybase.org",
+      "description": "Gene ids mapped to current FlyBase genes (update_gene_ids.py).",
+      "accessed_at": "2026-11-12"
+    },
+    {
+      "id": "ncbi-geo",
+      "type": "service",
+      "label": "NCBI GEO",
+      "url": "https://www.ncbi.nlm.nih.gov/geo/",
+      "description": "Series SOFT metadata and supplementary files."
+    },
+    {
+      "id": "robot",
+      "type": "tool",
+      "label": "ROBOT",
+      "url": "https://robot.obolibrary.org",
+      "description": "OWL functional syntax to OWL/XML conversion (scripts/build.py)."
+    }
+  ],
+  "models": [
+    {
+      "id": "claude-opus-5-5",
+      "role": "orchestrator",
+      "label": "Claude Opus 5.5",
+      "provider": "Anthropic",
+      "description": "Claude Code sessions that built the project (per the commits' Co-Authored-By trailers)."
+    }
+  ]
+}

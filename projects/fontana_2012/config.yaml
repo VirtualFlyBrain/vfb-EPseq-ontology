@@ -9,6 +9,11 @@ source:
   geo_series: GSE41510
   bioproject: PRJNA177341
   publication: FlyBase:FBrf0219766
+  pmid: "23010511"
+  doi: 10.1016/j.ydbio.2012.09.010
+  pmcid: PMC3479357
+  title: "Transcriptome analysis of Drosophila CNS midline cells reveals diverse peptidergic properties and a role for castor in neuronal differentiation"
+  journal: Developmental Biology
   first_author: Fontana
   year: 2012
 dataset:

@@ -1,0 +1,215 @@
+{
+  "project": "boiko_2017",
+  "created_at": "2026-12-09",
+  "updated_at": "2026-12-10",
+  "summary": "Boiko et al. 2017 (PLoS ONE): driver-sorted bulk RNA-seq from GEO GSE99711 (BioProject PRJNA389392). 4 Samples loaded, each an instance of its driver's expression pattern class (1 class in drivers.tsv); 5 GEO samples left out (samples_left_out.tsv, with reasons). 1 author cell type mapped to FBbt (cell_types.tsv). Expression as TPM: 10,708 genes (FBgn_list_boiko_2017.txt).",
+  "decisions": [
+    {
+      "date": "2026-11-12",
+      "by": "curator",
+      "decision": "Only the authors' gene-level values are loaded (transcript- or exon-level values only where each read is assigned once and summing gives the gene)."
+    },
+    {
+      "date": "2026-12-03",
+      "by": "curator",
+      "decision": "A reporter is linked (has_genotype) only where it identifies one FlyBase allele unambiguously."
+    },
+    {
+      "date": "2026-12-05",
+      "by": "curator",
+      "decision": "Values converted by one method per kind of input (expression.author_values): the authors' TPM, loaded as TPM."
+    },
+    {
+      "date": "2026-12-09",
+      "by": "pipeline",
+      "decision": "Back-filled 2026-12-10 from docs/DESIGN.md and git history: this record was not kept when the project was built. Decisions the docs do not date carry the date of the project's first commit."
+    },
+    {
+      "date": "2026-12-09",
+      "by": "curator",
+      "decision": "Each sample is an instance of its driver's VFBexp_ expression pattern class (drivers.tsv); drivers are identified by FBtp / FBti (split lines by their AD + DBD pair), never guessed from a line name; a driver with no class leaves its samples out."
+    },
+    {
+      "date": "2026-12-09",
+      "by": "curator",
+      "decision": "Cell types (cell_types.tsv) come from the authors' stated type for the driver, never from our reading of the expression; several terms only where each applies to most of the cells and they do not contradict one another."
+    },
+    {
+      "date": "2026-12-09",
+      "by": "curator",
+      "decision": "Tissue larva (FBbt:00001727), third instar larval stage, mixed sex."
+    },
+    {
+      "date": "2026-12-09",
+      "by": "curator",
+      "decision": "Driver ppk-Gal4 = P{ppk-GAL4.G} (FBtp0039691), from the stock the paper cites (Kuo et al. 2005)."
+    },
+    {
+      "date": "2026-12-09",
+      "by": "curator",
+      "decision": "Left out: the 5 whole-larva samples (every larval cell rather than the driver's pattern)."
+    },
+    {
+      "date": "2026-12-09",
+      "by": "curator",
+      "decision": "Cell type larval multidendritic class IV neuron (FBbt:00007275); reporter UAS-RedStinger -> FBal0156731."
+    },
+    {
+      "date": "2026-12-09",
+      "by": "curator",
+      "decision": "Publish after the FlyBase release that makes FBrf0266906 public."
+    },
+    {
+      "date": "2026-12-09",
+      "by": "pipeline",
+      "decision": "Per-sample Salmon gene TPM loaded as given; merged genes summed."
+    }
+  ],
+  "checks": [
+    {
+      "date": "2026-12-09",
+      "check": "Marker spot check.",
+      "result": "ppk 5,900-9,200 TPM, TrpA1 290-550 and Gr28b 130-350 (whole larvae ~0); repo 0; muscle genes far below the whole larvae."
+    },
+    {
+      "date": "2026-12-10",
+      "check": "Every FBbt / FBdv / FBcv term in the metadata OWL looked up in OLS.",
+      "result": "All current, none obsolete (2 FBbt, 3 FBcv, 1 FBdv; FBbt 2026-11-26, FBdv 2026-11-26, FBcv 2026-11-27)."
+    },
+    {
+      "date": "2026-12-10",
+      "check": "scripts/check_sources_online.py: config source against FlyBase, PubMed and GEO.",
+      "result": "Agrees (FBrf0266906 pending: not yet in a FlyBase release)."
+    }
+  ],
+  "people": [
+    {
+      "id": "ORCID:0000-0002-1373-1705",
+      "label": "Clare Pilgrim",
+      "role": "curator",
+      "username": "Clare72"
+    }
+  ],
+  "pipeline": {
+    "id": "vfb-epseq-ontology",
+    "url": "https://github.com/VirtualFlyBrain/vfb-EPseq-ontology",
+    "commit": "f63beb4",
+    "uncommitted_changes": true
+  },
+  "ontologies": [
+    {
+      "id": "FBbt",
+      "label": "Drosophila gross anatomy ontology",
+      "version": "2026-11-26",
+      "version_iri": "http://purl.obolibrary.org/obo/fbbt/releases/2026-11-26/fbbt.owl",
+      "accessed_via": "OLS4 API",
+      "url": "https://www.ebi.ac.uk/ols4/api/ontologies/fbbt",
+      "accessed_at": "2026-12-10",
+      "description": "The release the terms were verified against on 2026-12-10; the release used when the project was built was not recorded. cell_types.tsv was checked against the FBbt release current on 2026-12-09."
+    },
+    {
+      "id": "FBdv",
+      "label": "Drosophila developmental ontology",
+      "version": "2026-11-26",
+      "version_iri": "http://purl.obolibrary.org/obo/fbdv/releases/2026-11-26/fbdv.owl",
+      "accessed_via": "OLS4 API",
+      "url": "https://www.ebi.ac.uk/ols4/api/ontologies/fbdv",
+      "accessed_at": "2026-12-10",
+      "description": "The release the terms were verified against on 2026-12-10; the release used when the project was built was not recorded."
+    },
+    {
+      "id": "FBcv",
+      "label": "FlyBase controlled vocabulary",
+      "version": "2026-11-27",
+      "version_iri": "http://purl.obolibrary.org/obo/fbcv/releases/2026-11-27/fbcv.owl",
+      "accessed_via": "OLS4 API",
+      "url": "https://www.ebi.ac.uk/ols4/api/ontologies/fbcv",
+      "accessed_at": "2026-12-10",
+      "description": "The release the terms were verified against on 2026-12-10; the release used when the project was built was not recorded."
+    }
+  ],
+  "data_sources": [
+    {
+      "id": "10.1371/journal.pone.0186888",
+      "type": "publication",
+      "label": "TrpA1 activation in peripheral sensory neurons underlies the ionic basis of pain hypersensitivity in response to vinca alkaloids",
+      "xrefs": [
+        "PMID:29084244",
+        "PMCID:PMC5662086",
+        "FlyBase:FBrf0266906"
+      ],
+      "description": "Boiko et al. 2017, PLoS ONE.",
+      "url": "https://doi.org/10.1371/journal.pone.0186888"
+    },
+    {
+      "id": "GSE99711",
+      "type": "dataset",
+      "label": "Whole larvae and nociceptive neuron RNA-Seq samples",
+      "xrefs": [
+        "BioProject:PRJNA389392"
+      ],
+      "description": "GEO series: sample metadata (drivers, reporters, stage, sex) and the authors' expression values.",
+      "url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE99711",
+      "files": [
+        {
+          "path": "GSE99711_family.soft.gz",
+          "description": "GEO SOFT file (series and sample metadata).",
+          "url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE99711&targ=all&form=text&view=full",
+          "sha256": "1b76048fb99eaca75ae69bc30e7a1ab71698abc50688f2d35017c81dbe2f9554",
+          "bytes": 2707,
+          "accessed_at": "2026-12-09"
+        },
+        {
+          "path": "GSE99711_RAW.tar",
+          "description": "The authors' expression values (expression.author_values: TPM).",
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE99nnn/GSE99711/suppl/GSE99711_RAW.tar",
+          "sha256": "377f161e60a852fd2398cea0a33aed197bac56c89af33d393f448fa5804e2828",
+          "bytes": 1372160,
+          "accessed_at": "2026-12-09"
+        }
+      ]
+    }
+  ],
+  "software": [
+    {
+      "id": "vfb-scrnaseq",
+      "type": "library",
+      "label": "vfb-scrnaseq",
+      "commit": "a20b136d356354990a79613a038571c2f026121d",
+      "url": "https://github.com/VirtualFlyBrain/vfb-scRNAseq",
+      "description": "Shared schema, OWL emission, gene-id mapping and GEO ingest (pinned rev)."
+    },
+    {
+      "id": "flybase-chado",
+      "type": "service",
+      "label": "FlyBase Chado",
+      "version": "FB2026_03 (data last modified 2026-08-29)",
+      "url": "https://chado.flybase.org",
+      "description": "Gene ids mapped to current FlyBase genes (update_gene_ids.py).",
+      "accessed_at": "2026-12-09"
+    },
+    {
+      "id": "ncbi-geo",
+      "type": "service",
+      "label": "NCBI GEO",
+      "url": "https://www.ncbi.nlm.nih.gov/geo/",
+      "description": "Series SOFT metadata and supplementary files."
+    },
+    {
+      "id": "robot",
+      "type": "tool",
+      "label": "ROBOT",
+      "url": "https://robot.obolibrary.org",
+      "description": "OWL functional syntax to OWL/XML conversion (scripts/build.py)."
+    }
+  ],
+  "models": [
+    {
+      "id": "claude-opus-5-5",
+      "role": "orchestrator",
+      "label": "Claude Opus 5.5",
+      "provider": "Anthropic",
+      "description": "Claude Code sessions that built the project (per the commits' Co-Authored-By trailers)."
+    }
+  ]
+}

@@ -8,6 +8,11 @@ source:
   geo_series: GSE301255
   bioproject: PRJNA1284346
   publication: FlyBase:FBrf0262952
+  pmid: "40729383"
+  doi: 10.1073/pnas.2322714122
+  pmcid: PMC12337328
+  title: "Deficiency in transmitter release triggers homeostatic transcriptional changes that increase presynaptic excitability"
+  journal: Proceedings of the National Academy of Sciences of the United States of America
   first_author: Cypranowska
   year: 2025
   # two series from one paper, with identically titled control samples: the series in every label

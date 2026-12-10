@@ -29,16 +29,36 @@ Before the migration, samples and the dataset had NCBI BioSample / BioProject IR
 
 `scripts/check_sources_online.py` (weekly, `.github/workflows/source-check.yml`; run it by
 hand on a new config) checks each config's `source` and `dataset.title` against FlyBase
-Chado (the FBrf exists; its year and first author), PubMed (the FBrf's PMID: year, first
-author) and GEO (the series exists; its BioProject; it lists the FBrf's PMID if it lists
-any). `dataset.title` (the Dataset's description) must be GEO's series title, optionally
-followed by a note, or the paper's title; anything else needs `dataset.title_source`
-saying where it is from (Aso 2019: GEO's title with its typo corrected; Davis 2020:
-FlyBase dataset FBlc0005772's description). `source.publication_pending: true` marks an
-FBrf not yet in a FlyBase release (Boiko 2017): reported, not failed, and PubMed is then
-checked with the PMID GEO lists. vfb-scRNAseq has the same check plus an offline one
-against its provenance files; EPseq has no provenance files. First run (2026-12-10):
-all 13 projects agree.
+Chado (the FBrf exists, links `source.pmid`; its title, year and first author), PubMed
+(`source.pmid`: title, DOI, PMCID, journal, year, first author) and GEO (the series exists;
+its BioProject; it lists the PMID if it lists any). `dataset.title` (the Dataset's
+description) must be GEO's series title, optionally followed by a note, or the paper's
+title; anything else needs `dataset.title_source` saying where it is from (Aso 2019: GEO's
+title with its typo corrected; Davis 2020: FlyBase dataset FBlc0005772's description).
+`source.publication_pending: true` marks an FBrf not yet in a FlyBase release (Boiko 2017):
+reported, not failed. First run (2026-12-10): all 13 projects agree. The paper's `pmid`,
+`doi`, `pmcid`, `title` and `journal` were added to every config then, from FlyBase and
+PubMed.
+
+## Provenance
+
+Each project has a `provenance.json` in vfb-scRNAseq's provenance schema (2026-12-10).
+`scripts/write_provenance.py` writes its generated parts, never typed by hand: the summary
+(counts from `ids.tsv`, `samples_left_out.tsv`, `drivers.tsv`, `cell_types.tsv` and the
+project's FBgn list), the data sources (the publication from the config's `source`; the GEO
+series with its input files in `.cache/`: URL, and sha256 / size / download date where
+cached), the software (the pinned vfb-scrnaseq rev, the FlyBase release from
+`gene_id_map.tsv`) and the pipeline commit. `scripts/build.py` runs it at the end of every
+build. The curated parts are kept as written: decisions, checks, people, ontologies, model.
+`write_provenance.py --check` (CI) fails if the generated parts are out of date or the file
+does not validate; checksums and the GEO title need `.cache/`, so they are compared only
+where it is present.
+
+The first records were back-filled on 2026-12-10 from this document and git history (each
+says so): decisions the document does not date carry the date of the project's first
+commit. The FBbt / FBdv / FBcv releases used at build time were never recorded, so
+`ontologies` gives the releases every term was verified against on 2026-12-10 (all current,
+none obsolete). From now on, add each new decision and check to the record as it is made.
 
 ## Publishing
 

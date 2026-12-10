@@ -6,6 +6,11 @@ source:
   geo_series: GSE77198
   bioproject: PRJNA309690
   publication: FlyBase:FBrf0233600
+  pmid: "27684367"
+  doi: 10.1371/journal.pone.0163986
+  pmcid: PMC5042512
+  title: "RNA-Seq Transcriptome Analysis of Direction-Selective T4/T5 Neurons in Drosophila"
+  journal: PLoS ONE
   first_author: Pankova
   year: 2016
 dataset:

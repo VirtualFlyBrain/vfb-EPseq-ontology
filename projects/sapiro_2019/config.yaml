@@ -5,6 +5,11 @@ source:
   geo_series: GSE113661
   bioproject: PRJNA453551
   publication: FlyBase:FBrf0241444
+  pmid: "30659150"
+  doi: 10.1073/pnas.1811768116
+  pmcid: PMC6369821
+  title: "Illuminating spatial A-to-I RNA editing signatures within the Drosophila brain"
+  journal: Proceedings of the National Academy of Sciences of the United States of America
   first_author: Sapiro
   year: 2019
 dataset:

@@ -8,6 +8,11 @@ source:
   geo_series: GSE142788
   bioproject: PRJNA598341
   publication: FlyBase:FBrf0247762
+  pmid: "33149298"
+  doi: 10.1038/s41586-020-2879-3
+  pmcid: PMC7790857
+  title: "Neuronal diversity and convergence in a visual system developmental atlas"
+  journal: Nature
   first_author: Özel
   year: 2021
 dataset:

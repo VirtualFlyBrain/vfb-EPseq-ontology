@@ -6,6 +6,11 @@ source:
   bioproject: PRJNA480794
   expression_atlas: E-GEOD-116969
   publication: FlyBase:FBrf0244935
+  pmid: "31939737"
+  doi: 10.7554/eLife.50901
+  pmcid: PMC7034979
+  title: "A genetic, genomic, and computational resource for exploring neural circuit function"
+  journal: eLife
   first_author: Davis
   year: 2020
 dataset:
