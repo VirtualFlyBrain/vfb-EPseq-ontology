@@ -24,6 +24,9 @@ jobs:
       - name: Tests
         run: uv run pytest
 
+      - name: provenance.json current with the config and outputs, and valid
+        run: uv run python scripts/write_provenance.py --check
+
       - name: Ids match vfb-scRNAseq's registry (main)
         run: uv run python scripts/check_ids.py
 

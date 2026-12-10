@@ -5,6 +5,11 @@ source:
   geo_series: GSE158748
   bioproject: PRJNA666415
   publication: FlyBase:FBrf0247707
+  pmid: "33141021"
+  doi: 10.7554/eLife.58942
+  pmcid: PMC7787668
+  title: "Cell types and neuronal circuitry underlying female aggression in Drosophila"
+  journal: eLife
   first_author: Schretter
   year: 2020
 dataset:
