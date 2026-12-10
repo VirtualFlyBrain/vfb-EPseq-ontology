@@ -20,6 +20,8 @@ CLAUDE.md and docs/DESIGN.md *General curation rules*), which it installs as a p
   `check_ids` fails until then). Build, test and commit on the branch meanwhile; check ids
   locally with `scripts/check_ids.py --registry <the registry branch's registry.json>`.
 - Inputs (GEO SOFT, TPM tables / spreadsheets) go in `.cache/` (gitignored), never in git.
+- Copy a config's `source` ids and `dataset.title` from the source records, then run
+  `uv run python scripts/check_sources_online.py --project <p>` (FlyBase, PubMed, GEO).
 - Commit on a branch and open a PR (no need to show the PR text first, as in
   vfb-scRNAseq); CI must pass.
 - Ids are not final until published on the live VFB site: until a dataset is in a VFB

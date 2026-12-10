@@ -12,6 +12,7 @@ dataset:
   label_prefix: Bulk RNA-seq data from   # -> "Bulk RNA-seq data from Davis (2020)"; TAPIN-seq / INTACT in the title
   assay_type: FBcv:0009018    # cell type-specific RNA-sequencing analysis
   title: A study using TAPIN RNA sequencing to build high resolution transcriptomes from selected adult optic lobe neurons.
+  title_source: FlyBase dataset FBlc0005772 (RNAseq_2020_Davis) description; GEO's series title covers the whole resource
   licence: CC-BY-4.0
 samples:
   # every loaded sample: whole heads (GEO "tissue: head"), adult
