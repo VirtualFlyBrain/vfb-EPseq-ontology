@@ -59,7 +59,7 @@ uv run python scripts/check_sources_online.py --project davis_2020   # config so
 uv run python scripts/write_keys.py      --project davis_2020   # entities needing ids -> id_keys.tsv
 #   mint new ids in vfb-scRNAseq (see scripts/write_keys.py), commit ids.tsv here
 uv run python scripts/update_gene_ids.py --project davis_2020   # -> gene_id_map.tsv (Chado)
-ROBOT_JAVA_ARGS=-Xmx12g uv run python scripts/build.py --project davis_2020
+ROBOT_JAVA_ARGS=-Xmx12g uv run python scripts/build.py --project davis_2020   # also refreshes provenance.json
 uv run pytest
 ```
 

@@ -1,0 +1,210 @@
+{
+  "project": "pankova_2016",
+  "created_at": "2026-12-05",
+  "updated_at": "2026-12-10",
+  "summary": "Pankova et al. 2016 (PLoS ONE): driver-sorted bulk RNA-seq from GEO GSE77198 (BioProject PRJNA309690). 2 Samples loaded, each an instance of its driver's expression pattern class (1 class in drivers.tsv); 0 GEO samples left out (samples_left_out.tsv, with reasons). 1 author cell type mapped to FBbt (cell_types.tsv). Expression as TPM, converted from the authors' RPKM: 16,600 genes (FBgn_list_pankova_2016.txt).",
+  "decisions": [
+    {
+      "date": "2026-11-12",
+      "by": "curator",
+      "decision": "Only the authors' gene-level values are loaded (transcript- or exon-level values only where each read is assigned once and summing gives the gene)."
+    },
+    {
+      "date": "2026-12-03",
+      "by": "curator",
+      "decision": "A reporter is linked (has_genotype) only where it identifies one FlyBase allele unambiguously."
+    },
+    {
+      "date": "2026-12-05",
+      "by": "pipeline",
+      "decision": "Back-filled 2026-12-10 from docs/DESIGN.md and git history: this record was not kept when the project was built. Decisions the docs do not date carry the date of the project's first commit."
+    },
+    {
+      "date": "2026-12-05",
+      "by": "curator",
+      "decision": "Each sample is an instance of its driver's VFBexp_ expression pattern class (drivers.tsv); drivers are identified by FBtp / FBti (split lines by their AD + DBD pair), never guessed from a line name; a driver with no class leaves its samples out."
+    },
+    {
+      "date": "2026-12-05",
+      "by": "curator",
+      "decision": "Cell types (cell_types.tsv) come from the authors' stated type for the driver, never from our reading of the expression; several terms only where each applies to most of the cells and they do not contradict one another."
+    },
+    {
+      "date": "2026-12-05",
+      "by": "curator",
+      "decision": "Values converted by one method per kind of input (expression.author_values): the authors' RPKM, loaded as TPM (rescaled per sample to TPM; flagged in the Dataset description)."
+    },
+    {
+      "date": "2026-12-05",
+      "by": "curator",
+      "decision": "INTACT from heads: tissue head (FBbt:00000004), adult (age not given), mixed sex."
+    },
+    {
+      "date": "2026-12-05",
+      "by": "curator",
+      "decision": "Driver GMRSS00324: AD + DBD curated by FlyBase for the paper (FBtp0118967, FBtp0121740)."
+    },
+    {
+      "date": "2026-12-05",
+      "by": "curator",
+      "decision": "Cell type T neuron (FBbt:00003726), the common parent of T4 and T5 (no line labels only one)."
+    },
+    {
+      "date": "2026-12-05",
+      "by": "curator",
+      "decision": "Reporter 10xUAS-unc84::2xGFP -> FBal0351231."
+    },
+    {
+      "date": "2026-12-05",
+      "by": "pipeline",
+      "decision": "Per-sample featureCounts RPKM rescaled to TPM; merged genes summed."
+    }
+  ],
+  "checks": [
+    {
+      "date": "2026-12-05",
+      "check": "Marker spot check.",
+      "result": "repo (glia) and ninaE (photoreceptors) low."
+    },
+    {
+      "date": "2026-12-10",
+      "check": "Every FBbt / FBdv / FBcv term in the metadata OWL looked up in OLS.",
+      "result": "All current, none obsolete (2 FBbt, 3 FBcv, 1 FBdv; FBbt 2026-11-26, FBdv 2026-11-26, FBcv 2026-11-27)."
+    },
+    {
+      "date": "2026-12-10",
+      "check": "scripts/check_sources_online.py: config source against FlyBase, PubMed and GEO.",
+      "result": "Agrees."
+    }
+  ],
+  "people": [
+    {
+      "id": "ORCID:0000-0002-1373-1705",
+      "label": "Clare Pilgrim",
+      "role": "curator",
+      "username": "Clare72"
+    }
+  ],
+  "pipeline": {
+    "id": "vfb-epseq-ontology",
+    "url": "https://github.com/VirtualFlyBrain/vfb-EPseq-ontology",
+    "commit": "f63beb4",
+    "uncommitted_changes": true
+  },
+  "ontologies": [
+    {
+      "id": "FBbt",
+      "label": "Drosophila gross anatomy ontology",
+      "version": "2026-11-26",
+      "version_iri": "http://purl.obolibrary.org/obo/fbbt/releases/2026-11-26/fbbt.owl",
+      "accessed_via": "OLS4 API",
+      "url": "https://www.ebi.ac.uk/ols4/api/ontologies/fbbt",
+      "accessed_at": "2026-12-10",
+      "description": "The release the terms were verified against on 2026-12-10; the release used when the project was built was not recorded. cell_types.tsv was checked against the FBbt release current on 2026-12-05."
+    },
+    {
+      "id": "FBdv",
+      "label": "Drosophila developmental ontology",
+      "version": "2026-11-26",
+      "version_iri": "http://purl.obolibrary.org/obo/fbdv/releases/2026-11-26/fbdv.owl",
+      "accessed_via": "OLS4 API",
+      "url": "https://www.ebi.ac.uk/ols4/api/ontologies/fbdv",
+      "accessed_at": "2026-12-10",
+      "description": "The release the terms were verified against on 2026-12-10; the release used when the project was built was not recorded."
+    },
+    {
+      "id": "FBcv",
+      "label": "FlyBase controlled vocabulary",
+      "version": "2026-11-27",
+      "version_iri": "http://purl.obolibrary.org/obo/fbcv/releases/2026-11-27/fbcv.owl",
+      "accessed_via": "OLS4 API",
+      "url": "https://www.ebi.ac.uk/ols4/api/ontologies/fbcv",
+      "accessed_at": "2026-12-10",
+      "description": "The release the terms were verified against on 2026-12-10; the release used when the project was built was not recorded."
+    }
+  ],
+  "data_sources": [
+    {
+      "id": "10.1371/journal.pone.0163986",
+      "type": "publication",
+      "label": "RNA-Seq Transcriptome Analysis of Direction-Selective T4/T5 Neurons in Drosophila",
+      "xrefs": [
+        "PMID:27684367",
+        "PMCID:PMC5042512",
+        "FlyBase:FBrf0233600"
+      ],
+      "description": "Pankova et al. 2016, PLoS ONE.",
+      "url": "https://doi.org/10.1371/journal.pone.0163986"
+    },
+    {
+      "id": "GSE77198",
+      "type": "dataset",
+      "label": "mRNA-seq of nuclear RNA extracted from T4 and T5 neurons of D. melanogaster",
+      "xrefs": [
+        "BioProject:PRJNA309690"
+      ],
+      "description": "GEO series: sample metadata (drivers, reporters, stage, sex) and the authors' expression values.",
+      "url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE77198",
+      "files": [
+        {
+          "path": "GSE77198_family.soft.gz",
+          "description": "GEO SOFT file (series and sample metadata).",
+          "url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE77198&targ=all&form=text&view=full",
+          "sha256": "9ecccd745c5e13f088359f1bcdf374e0570dc3c943c9dd4b2c7c6ce98abe6d39",
+          "bytes": 2654,
+          "accessed_at": "2026-12-05"
+        },
+        {
+          "path": "GSE77198_RAW.tar",
+          "description": "The authors' expression values (expression.author_values: RPKM).",
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE77nnn/GSE77198/suppl/GSE77198_RAW.tar",
+          "sha256": "d9ef3224dcd5a9e18b3a2aef97a39677939c689162e067d64dd2ba4c659b80e7",
+          "bytes": 389120,
+          "accessed_at": "2026-12-05"
+        }
+      ]
+    }
+  ],
+  "software": [
+    {
+      "id": "vfb-scrnaseq",
+      "type": "library",
+      "label": "vfb-scrnaseq",
+      "commit": "a20b136d356354990a79613a038571c2f026121d",
+      "url": "https://github.com/VirtualFlyBrain/vfb-scRNAseq",
+      "description": "Shared schema, OWL emission, gene-id mapping and GEO ingest (pinned rev)."
+    },
+    {
+      "id": "flybase-chado",
+      "type": "service",
+      "label": "FlyBase Chado",
+      "version": "FB2026_03 (data last modified 2026-08-29)",
+      "url": "https://chado.flybase.org",
+      "description": "Gene ids mapped to current FlyBase genes (update_gene_ids.py).",
+      "accessed_at": "2026-12-05"
+    },
+    {
+      "id": "ncbi-geo",
+      "type": "service",
+      "label": "NCBI GEO",
+      "url": "https://www.ncbi.nlm.nih.gov/geo/",
+      "description": "Series SOFT metadata and supplementary files."
+    },
+    {
+      "id": "robot",
+      "type": "tool",
+      "label": "ROBOT",
+      "url": "https://robot.obolibrary.org",
+      "description": "OWL functional syntax to OWL/XML conversion (scripts/build.py)."
+    }
+  ],
+  "models": [
+    {
+      "id": "claude-opus-5-5",
+      "role": "orchestrator",
+      "label": "Claude Opus 5.5",
+      "provider": "Anthropic",
+      "description": "Claude Code sessions that built the project (per the commits' Co-Authored-By trailers)."
+    }
+  ]
+}

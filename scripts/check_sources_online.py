@@ -5,14 +5,13 @@ Online (weekly workflow .github/workflows/source-check.yml, or by hand after wri
 new project's config). The config is where a dataset's identifiers and description are
 written by hand:
 
-- FlyBase Chado (`source.publication`, FlyBase:FBrf...): the FBrf exists and its year
-  and first author's surname are `source.year` / `source.first_author`.
-  `source.publication_pending: true` marks an FBrf not yet in a public FlyBase release
-  (reported, not failed);
-- PubMed (the FBrf's PMID; while the FBrf is pending, the PMID GEO lists if it lists
-  one): the same year and first author;
+- FlyBase Chado (`source.publication`, FlyBase:FBrf...): the FBrf exists, links
+  `source.pmid`, and its title, year and first author's surname are `source.title` /
+  `source.year` / `source.first_author`. `source.publication_pending: true` marks an
+  FBrf not yet in a public FlyBase release (reported, not failed);
+- PubMed (`source.pmid`): title, DOI, PMCID, journal, year and first author;
 - GEO (GDS esummary of `source.geo_series`): the series exists, its BioProject is
-  `source.bioproject`, and it lists the FBrf's PMID if it lists any;
+  `source.bioproject`, and it lists `source.pmid` if it lists any;
 - `dataset.title` (the Dataset's description) is GEO's series title, optionally
   followed by a note (e.g. which samples are included), or the paper's title (PubMed).
   Any other text needs `dataset.title_source` saying where it is from (e.g. a GEO typo
@@ -123,19 +122,31 @@ def check(cfg: dict, fb: dict, pm: dict, gd: dict) -> tuple[list[str], list[str]
     acc = str(src.get("geo_series") or "")
     g = gd.get(acc) if acc else None
     geo_pmids = {str(p) for p in (g or {}).get("pubmedids", [])}
-    pmid = (pub or {}).get("pmid", "")
-    if not pub and pending and len(geo_pmids) == 1:
-        pmid = next(iter(geo_pmids))
-        notes.append(f"PubMed checked with GEO's PMID {pmid}")
+    pmid = str(src.get("pmid") or "")
     paper = pm.get(pmid) if pmid else None
+    if pmid and (not paper or "error" in paper):
+        probs.append(f"PMID {pmid} not found in PubMed")
     if pub:
+        if pmid and pub["pmid"] != pmid:
+            probs.append(f"pmid: FlyBase {fbrf} links {pub['pmid'] or 'none'}, config {pmid}")
+        if src.get("title") and norm(pub["title"]) != norm(src["title"]):
+            probs.append(f"title: FlyBase {fbrf} {pub['title']!r}, config {src['title']!r}")
         if src.get("year") and str(src["year"]) != pub["year"]:
             probs.append(f"year: FlyBase {fbrf} {pub['year']}, config {src['year']}")
         if src.get("first_author") and norm(pub["first_author"]) != norm(src["first_author"]):
             probs.append(f"first author: FlyBase {fbrf} {pub['first_author']}, config {src['first_author']}")
-        if not pmid:
-            notes.append(f"{fbrf} has no PMID in FlyBase: PubMed not checked")
     if paper and "error" not in paper:
+        ids = {a["idtype"]: a["value"] for a in paper.get("articleids", [])}
+        if src.get("title") and norm(paper["title"]) != norm(src["title"]):
+            probs.append(f"title: PubMed {paper['title']!r}, config {src['title']!r}")
+        if src.get("doi") and ids.get("doi", "").lower() != str(src["doi"]).lower():
+            probs.append(f"doi: PubMed {ids.get('doi')}, config {src['doi']}")
+        if src.get("pmcid") and ids.get("pmc") != src["pmcid"]:
+            probs.append(f"pmcid: PubMed {ids.get('pmc')}, config {src['pmcid']}")
+        j = norm(src.get("journal"))
+        if j and not any(norm(paper.get(k)).startswith(j) or j.startswith(norm(paper.get(k)))
+                         for k in ("source", "fulljournalname")):
+            probs.append(f"journal: PubMed {paper.get('fulljournalname')}, config {src['journal']}")
         years = {paper.get("pubdate", "")[:4], paper.get("epubdate", "")[:4]} - {""}
         if src.get("year") and str(src["year"]) not in years:
             probs.append(f"year: PubMed {pmid} {sorted(years)}, config {src['year']}")
@@ -148,17 +159,15 @@ def check(cfg: dict, fb: dict, pm: dict, gd: dict) -> tuple[list[str], list[str]
     if g:
         if src.get("bioproject") and g.get("bioproject") != src["bioproject"]:
             probs.append(f"bioproject: GEO {acc} {g.get('bioproject') or 'none'}, config {src['bioproject']}")
-        if pub and pmid and geo_pmids and pmid not in geo_pmids:
-            probs.append(f"pmid: GEO {acc} lists {sorted(geo_pmids)}, FlyBase {fbrf} has {pmid}")
+        if pmid and geo_pmids and pmid not in geo_pmids:
+            probs.append(f"pmid: GEO {acc} lists {sorted(geo_pmids)}, config {pmid}")
     title = norm(ds.get("title"))
     if title and not ds.get("title_source"):
         ok = []
         if g:
             ok.append(title.startswith(norm(g.get("title"))))
-        if paper and "error" not in paper:
-            ok.append(title == norm(paper.get("title")))
-        if pub and pub.get("title"):
-            ok.append(title == norm(pub["title"]))
+        if src.get("title"):
+            ok.append(title == norm(src["title"]))
         if ok and not any(ok):
             probs.append("dataset.title is neither GEO's series title (plus a note) nor the paper's "
                          "title; set dataset.title_source to say where it is from")
@@ -174,8 +183,7 @@ def main() -> int:
     srcs = [c.get("source") or {} for c in cfgs.values()]
     fb = chado(sorted({fbrf_of(s) for s in srcs if s.get("publication")}))
     gd = geo(sorted({s["geo_series"] for s in srcs if str(s.get("geo_series", "")).startswith("GSE")}))
-    geo_pmids = {str(p) for r in gd.values() for p in r.get("pubmedids", [])}
-    pm = pubmed(sorted({p["pmid"] for p in fb.values() if p["pmid"]} | geo_pmids))
+    pm = pubmed(sorted({str(s["pmid"]) for s in srcs if s.get("pmid")}))
     failed = 0
     for n, cfg in cfgs.items():
         probs, notes = check(cfg, fb, pm, gd)

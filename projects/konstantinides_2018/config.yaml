@@ -7,6 +7,11 @@ source:
   geo_series: GSE103772
   bioproject: PRJNA406954
   publication: FlyBase:FBrf0239558
+  pmid: "29909983"
+  doi: 10.1016/j.cell.2018.05.021
+  pmcid: PMC6082168
+  title: "Phenotypic Convergence: Distinct Transcription Factors Regulate Common Terminal Features"
+  journal: Cell
   first_author: Konstantinides
   year: 2018
 dataset:

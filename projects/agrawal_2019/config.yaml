@@ -8,6 +8,11 @@ source:
   geo_series: GSE126186
   bioproject: PRJNA521256
   publication: FlyBase:FBrf0241967
+  pmid: "30967153"
+  doi: 10.1186/s12915-019-0646-4
+  pmcid: PMC6456965
+  title: "Enabling cell-type-specific behavioral epigenetics in Drosophila: a modified high-yield INTACT method reveals the impact of social environment on the epigenetic landscape in dopaminergic neurons"
+  journal: BMC Biology
   first_author: Agrawal
   year: 2019
 dataset:

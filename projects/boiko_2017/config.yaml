@@ -9,6 +9,11 @@ source:
   bioproject: PRJNA389392
   publication: FlyBase:FBrf0266906
   publication_pending: true     # check_sources_online.py: not failed while absent from Chado
+  pmid: "29084244"
+  doi: 10.1371/journal.pone.0186888
+  pmcid: PMC5662086
+  title: "TrpA1 activation in peripheral sensory neurons underlies the ionic basis of pain hypersensitivity in response to vinca alkaloids"
+  journal: PLoS ONE
   first_author: Boiko
   year: 2017
 dataset:

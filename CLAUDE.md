@@ -5,7 +5,11 @@ Read `README.md`, then `docs/DESIGN.md`. Works like `../vfb-scRNAseq` (read its
 CLAUDE.md and docs/DESIGN.md *General curation rules*), which it installs as a package.
 
 - Environment: `uv`. Before committing: `uv run pytest`, `uv run python scripts/check_ids.py`,
-  `uv run python scripts/write_keys.py --project <p> --check`.
+  `uv run python scripts/write_keys.py --project <p> --check`,
+  `uv run python scripts/write_provenance.py --check`.
+- `projects/<p>/provenance.json`: `scripts/write_provenance.py` (run by `build.py`) writes
+  the summary, data sources and software; never edit those by hand. Add each curator
+  decision and check to it, dated, as it is made.
 - Shared code (schema, emit, gene ids, GEO ingest) lives in vfb-scRNAseq: change it
   there, then bump the pinned `rev` in `pyproject.toml` (`uv lock`). EPseq-only schema
   goes in `schema/VFB_EPseq_schema.yaml` (an extension importing `vfb_scrnaseq`), never

@@ -1,0 +1,220 @@
+{
+  "project": "konstantinides_2018",
+  "created_at": "2026-11-16",
+  "updated_at": "2026-12-10",
+  "summary": "Konstantinides et al. 2018 (Cell): driver-sorted bulk RNA-seq from GEO GSE103772 (BioProject PRJNA406954). 54 Samples loaded, each an instance of its driver's expression pattern class (18 classes in drivers.tsv); 3 GEO samples left out (samples_left_out.tsv, with reasons). 18 author cell types mapped to FBbt (cell_types.tsv). Expression as CPM, converted from the authors' counts: 16,344 genes (FBgn_list_konstantinides_2018.txt).",
+  "decisions": [
+    {
+      "date": "2026-11-12",
+      "by": "curator",
+      "decision": "Only the authors' gene-level values are loaded (transcript- or exon-level values only where each read is assigned once and summing gives the gene)."
+    },
+    {
+      "date": "2026-11-16",
+      "by": "pipeline",
+      "decision": "Back-filled 2026-12-10 from docs/DESIGN.md and git history: this record was not kept when the project was built. Decisions the docs do not date carry the date of the project's first commit."
+    },
+    {
+      "date": "2026-11-16",
+      "by": "curator",
+      "decision": "Each sample is an instance of its driver's VFBexp_ expression pattern class (drivers.tsv); drivers are identified by FBtp / FBti (split lines by their AD + DBD pair), never guessed from a line name; a driver with no class leaves its samples out."
+    },
+    {
+      "date": "2026-11-16",
+      "by": "curator",
+      "decision": "Cell types (cell_types.tsv) come from the authors' stated type for the driver, never from our reading of the expression; several terms only where each applies to most of the cells and they do not contradict one another."
+    },
+    {
+      "date": "2026-11-16",
+      "by": "curator",
+      "decision": "No licence stated; the author is happy for VFB to use the data: the standard CC BY 4.0."
+    },
+    {
+      "date": "2026-11-16",
+      "by": "curator",
+      "decision": "Tissue adult brain (dissected brains dissociated, labelled cells FACS-sorted), adult."
+    },
+    {
+      "date": "2026-11-16",
+      "by": "curator",
+      "decision": "One Sample per replicate column (samples.replicate_columns); replicates are never averaged or summed."
+    },
+    {
+      "date": "2026-11-16",
+      "by": "curator",
+      "decision": "Drivers from the key resources table, FlyBase's curation and FlyBase stocks (Dm2 = GMR26H07-GAL4 per RRID:BDSC_49204); 4 classes loaded to kbw were already in pdb from the FlyBase import, so the kbw copies were deleted."
+    },
+    {
+      "date": "2026-11-16",
+      "by": "curator",
+      "decision": "Driver class conventions: no synonyms for single drivers; dbxrefs only to sites showing the line; no direct pub link on the class."
+    },
+    {
+      "date": "2026-11-16",
+      "by": "curator",
+      "decision": "Left out: the pan-neuronal Elav control (driver not in the key resources table, none linked by FlyBase)."
+    },
+    {
+      "date": "2026-11-16",
+      "by": "curator",
+      "decision": "Reporter UAS-RedStinger -> FBal0156731 on every sample."
+    },
+    {
+      "date": "2026-11-16",
+      "by": "pipeline",
+      "decision": "HTSeq counts (Ensembl 81) scaled to CPM; merged genes summed."
+    },
+    {
+      "date": "2026-12-03",
+      "by": "curator",
+      "decision": "A reporter is linked (has_genotype) only where it identifies one FlyBase allele unambiguously."
+    },
+    {
+      "date": "2026-12-05",
+      "by": "curator",
+      "decision": "Values converted by one method per kind of input (expression.author_values): the authors' counts, loaded as CPM (counts scaled to CPM per sample)."
+    }
+  ],
+  "checks": [
+    {
+      "date": "2026-12-10",
+      "check": "Every FBbt / FBdv / FBcv term in the metadata OWL looked up in OLS.",
+      "result": "All current, none obsolete (20 FBbt, 3 FBcv, 1 FBdv; FBbt 2026-11-26, FBdv 2026-11-26, FBcv 2026-11-27)."
+    },
+    {
+      "date": "2026-12-10",
+      "check": "scripts/check_sources_online.py: config source against FlyBase, PubMed and GEO.",
+      "result": "Agrees."
+    }
+  ],
+  "people": [
+    {
+      "id": "ORCID:0000-0002-1373-1705",
+      "label": "Clare Pilgrim",
+      "role": "curator",
+      "username": "Clare72"
+    }
+  ],
+  "pipeline": {
+    "id": "vfb-epseq-ontology",
+    "url": "https://github.com/VirtualFlyBrain/vfb-EPseq-ontology",
+    "commit": "f63beb4",
+    "uncommitted_changes": true
+  },
+  "ontologies": [
+    {
+      "id": "FBbt",
+      "label": "Drosophila gross anatomy ontology",
+      "version": "2026-11-26",
+      "version_iri": "http://purl.obolibrary.org/obo/fbbt/releases/2026-11-26/fbbt.owl",
+      "accessed_via": "OLS4 API",
+      "url": "https://www.ebi.ac.uk/ols4/api/ontologies/fbbt",
+      "accessed_at": "2026-12-10",
+      "description": "The release the terms were verified against on 2026-12-10; the release used when the project was built was not recorded. cell_types.tsv was checked against the FBbt release current on 2026-11-16."
+    },
+    {
+      "id": "FBdv",
+      "label": "Drosophila developmental ontology",
+      "version": "2026-11-26",
+      "version_iri": "http://purl.obolibrary.org/obo/fbdv/releases/2026-11-26/fbdv.owl",
+      "accessed_via": "OLS4 API",
+      "url": "https://www.ebi.ac.uk/ols4/api/ontologies/fbdv",
+      "accessed_at": "2026-12-10",
+      "description": "The release the terms were verified against on 2026-12-10; the release used when the project was built was not recorded."
+    },
+    {
+      "id": "FBcv",
+      "label": "FlyBase controlled vocabulary",
+      "version": "2026-11-27",
+      "version_iri": "http://purl.obolibrary.org/obo/fbcv/releases/2026-11-27/fbcv.owl",
+      "accessed_via": "OLS4 API",
+      "url": "https://www.ebi.ac.uk/ols4/api/ontologies/fbcv",
+      "accessed_at": "2026-12-10",
+      "description": "The release the terms were verified against on 2026-12-10; the release used when the project was built was not recorded."
+    }
+  ],
+  "data_sources": [
+    {
+      "id": "10.1016/j.cell.2018.05.021",
+      "type": "publication",
+      "label": "Phenotypic Convergence: Distinct Transcription Factors Regulate Common Terminal Features",
+      "xrefs": [
+        "PMID:29909983",
+        "PMCID:PMC6082168",
+        "FlyBase:FBrf0239558"
+      ],
+      "description": "Konstantinides et al. 2018, Cell.",
+      "url": "https://doi.org/10.1016/j.cell.2018.05.021"
+    },
+    {
+      "id": "GSE103772",
+      "type": "dataset",
+      "label": "RNA sequencing of Drosophila melanogaster optic lobe cell types",
+      "xrefs": [
+        "BioProject:PRJNA406954"
+      ],
+      "description": "GEO series: sample metadata (drivers, reporters, stage, sex) and the authors' expression values.",
+      "url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE103772",
+      "files": [
+        {
+          "path": "GSE103772_family.soft.gz",
+          "description": "GEO SOFT file (series and sample metadata).",
+          "url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE103772&targ=all&form=text&view=full",
+          "sha256": "8cd05a1b2e2a8772b024d7f21ac14c195bed44a74d21c48f10219462080e3bb3",
+          "bytes": 3415,
+          "accessed_at": "2026-11-16"
+        },
+        {
+          "path": "GSE103772_FACS_sorted_cell_types_RNASeq.txt.gz",
+          "description": "The authors' expression values (expression.author_values: counts).",
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE103nnn/GSE103772/suppl/GSE103772_FACS_sorted_cell_types_RNASeq.txt.gz",
+          "sha256": "bf178c3579b2375ef83e2f06b408aaeca5adfb0121af7bdb1bf1624ce60aab38",
+          "bytes": 1165840,
+          "accessed_at": "2026-11-16"
+        }
+      ]
+    }
+  ],
+  "software": [
+    {
+      "id": "vfb-scrnaseq",
+      "type": "library",
+      "label": "vfb-scrnaseq",
+      "commit": "a20b136d356354990a79613a038571c2f026121d",
+      "url": "https://github.com/VirtualFlyBrain/vfb-scRNAseq",
+      "description": "Shared schema, OWL emission, gene-id mapping and GEO ingest (pinned rev)."
+    },
+    {
+      "id": "flybase-chado",
+      "type": "service",
+      "label": "FlyBase Chado",
+      "version": "FB2026_03 (data last modified 2026-08-29)",
+      "url": "https://chado.flybase.org",
+      "description": "Gene ids mapped to current FlyBase genes (update_gene_ids.py).",
+      "accessed_at": "2026-11-16"
+    },
+    {
+      "id": "ncbi-geo",
+      "type": "service",
+      "label": "NCBI GEO",
+      "url": "https://www.ncbi.nlm.nih.gov/geo/",
+      "description": "Series SOFT metadata and supplementary files."
+    },
+    {
+      "id": "robot",
+      "type": "tool",
+      "label": "ROBOT",
+      "url": "https://robot.obolibrary.org",
+      "description": "OWL functional syntax to OWL/XML conversion (scripts/build.py)."
+    }
+  ],
+  "models": [
+    {
+      "id": "claude-opus-5-5",
+      "role": "orchestrator",
+      "label": "Claude Opus 5.5",
+      "provider": "Anthropic",
+      "description": "Claude Code sessions that built the project (per the commits' Co-Authored-By trailers)."
+    }
+  ]
+}

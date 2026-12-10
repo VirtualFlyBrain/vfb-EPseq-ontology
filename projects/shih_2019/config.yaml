@@ -6,6 +6,11 @@ source:
   geo_series: GSE119629
   bioproject: PRJNA489789
   publication: FlyBase:FBrf0241144
+  pmid: "30397017"
+  doi: 10.1534/g3.118.200726
+  pmcid: PMC6325895
+  title: "Nuclear Transcriptomes of the Seven Neuronal Cell Types That Constitute the Drosophila Mushroom Bodies"
+  journal: G3
   first_author: Shih
   year: 2019
 dataset:
